@@ -1,5 +1,5 @@
 // Offline cache: the app files are stored on first visit; afterwards pages open from
-// the cache at once and are refreshed in the background when the network is there.
+// the network when it is there (cache when offline); other files from the cache, refreshed in the background.
 const CACHE = 'session-__VERSION__';
 const SHELL = ['/', '/search/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
@@ -24,6 +24,8 @@ self.addEventListener('fetch', e => {
       if (res.ok || res.type === 'opaque') c.put(req, res.clone());
       return res;
     }).catch(() => hit || (req.mode === 'navigate' ? c.match('/') : Response.error()));
+    // pages: network first, so an update shows on the next open; cache only when offline
+    if (req.mode === 'navigate') return net;
     if (hit) { try { e.waitUntil(net); } catch {} return hit; }
     return net;
   }));
