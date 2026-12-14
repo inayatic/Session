@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поиск по базе вопросов</title>
+<meta name="claude:search" content="Поиск ответов по базе тестовых вопросов: загружаешь .txt файлы с тегами variant и variantright, вводишь часть вопроса и сразу видишь вопрос со всеми вариантами и подсвеченным правильным ответом. Похоже на шпаргалку или поисковик по тестам.">
+<style>
+/* VOICE: fast lookup, nothing in the way
+   IDEA: an index of an exam answer book
+   PICTURE: the search box and the result cards themselves
+   COLOUR/TYPE: white, ink, signal green; Space Grotesk + Inter
+   LAYOUT: one column, sticky search on top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ee);--mute:light-dark(#5b6168,#9fb3a9);--line:light-dark(#e3e6e8,#1d3027);--mist:light-dark(#eafaf2,#0d2419);--g:#00a862;--okbg:light-dark(#d9f5e7,#0f3a25);--hl:light-dark(#fff1a8,#5a4b00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 64px}
+h1{font:700 clamp(30px,6vw,44px)/1.05 'Space Grotesk',Inter,sans-serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 16px}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:1;display:grid;gap:8px}
+#q{font:inherit;font-size:18px;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--g)}
+.files{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn,.chip{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.btn:focus-within,.chip:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.chip{font-size:14px;min-height:40px;padding:0;gap:0;overflow:hidden}.chip button{font:inherit;color:inherit;background:none;border:0;min-height:40px;padding:6px 12px;cursor:pointer}.chip .x{color:var(--mute);padding:6px 12px 6px 4px}
+.chip.on{border-color:var(--g);background:var(--g);color:#fff}.chip.on .x{color:#fff}.chip button:focus-visible{outline:3px solid var(--g);outline-offset:-3px}
+input[type=file]{position:absolute;opacity:0;width:1px}
+.count{color:var(--mute);font-size:14px}
+.res{display:grid;gap:12px;margin-top:8px}
+.card{background:var(--mist);border-radius:14px;padding:16px 18px}
+.card .src{font-size:13px;color:var(--mute);margin-bottom:4px}
+.card p{margin:0 0 10px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.card li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card li.ok{border:2px solid var(--g);background:var(--okbg);font-weight:600}
+.card li.ok::before{content:'✓ ';color:var(--g)}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.empty{color:var(--mute);padding:24px 0}
+#msg{color:#e0364b;margin:0}
+.navlink{color:var(--g);font-weight:600;text-decoration:none;display:inline-block;padding:8px 0;margin-bottom:8px}.navlink:focus-visible{outline:3px solid var(--g)}
+</style><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00a862">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сессия">
+</head><body>
+<main>
+<a class="navlink" href="/">← Тренажёр</a>
+<h1>Поиск по базе вопросов</h1>
+<p class="sub">Загрузи .txt с вопросами и выбери файл и набери несколько слов из вопроса или ответа. Поиск идёт только по выбранному файлу. Регистр и порядок слов не важны.</p>
+<div class="bar">
+  <input id="q" type="search" placeholder="Например: atomicity transaction" autocomplete="off" aria-label="Поиск">
+  <div class="files"><label class="btn">+ Загрузить .txt<input id="file" type="file" accept=".txt,text/plain" multiple></label><span id="chips" class="files"></span></div>
+  <p id="msg"></p><span id="count" class="count"></span>
+</div>
+<div id="res" class="res"></div>
+</main>
+<script>{
+// Format: question lines, then <variant>/<variantright> options; option text may span lines until a blank line.
+function parse(txt){
+  const qs=[];let cur=null,inOpt=true,blank=false;
+  // each tag on its own line, so files with several tags per line also parse
+  txt=txt.replace(/^﻿/,'').replace(/([^\s])[ \t]*(<(?:variantright|variant|question\d*)>)/gi,'$1\n$2');
+  // few blank lines => the file doesn't separate questions by them, so text after options starts a new question
+  const noSep=(txt.match(/\n[ \t]*\r?\n/g)||[]).length<(txt.match(/<variantright>/gi)||[]).length/2;
+  for(const raw of txt.split(/\r?\n/)){
+    let s=raw.replace(/\s+$/,'');
+    if(!s.trim()){blank=true;continue}
+    // a new question starts after a blank line, at a <question> tag, or at a numbered line ("12." / "12)")
+    const qt=/^\s*<question\d*>/i.test(s);
+    if(qt){s=s.replace(/^\s*<question\d*>\s*/i,'');inOpt=true;blank=true;if(!s)continue}
+    if(noSep||/^\s*\d+\s*[.)]/.test(s))blank=true;
+    const m=s.match(/^\s*<(variantright|variant)>(.*)$/i);
+    if(m&&cur){cur.o.push({t:m[2].trim(),ok:m[1].toLowerCase()==='variantright'});inOpt=true}
+    else if(m)continue;
+    else if(inOpt&&(blank||!cur)){cur={q:s.replace(/^\s*\d+\s*[.)]\s*/,''),o:[]};qs.push(cur);inOpt=false}
+    else if(inOpt)cur.o[cur.o.length-1].t+='\n'+s;
+    else cur.q+='\n'+s;
+    blank=false;
+  }
+  return qs.filter(q=>q.o.length>1&&q.o.some(o=>o.ok));
+}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{document.getElementById('msg').textContent='Файл не поместился в память браузера: после перезагрузки его придётся загрузить снова.'}};
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+const $=id=>document.getElementById(id),q=$('q'),res=$('res');
+let files=load('srch-files',{}); // {name: text}
+let all=[],active=load('srch-active',null);
+function rebuild(){
+  all=[];for(const [name,txt] of Object.entries(files))parse(txt).forEach((x,i)=>all.push({...x,src:name,n:i+1,hay:norm(x.q+'\n'+x.o.map(o=>o.t).join('\n'))}));
+  if(!(active in files))active=Object.keys(files)[0]??null;
+  $('chips').innerHTML=Object.keys(files).map(n=>`<span class="chip${n===active?' on':''}"><button data-pick="${esc(n)}" aria-pressed="${n===active}">${esc(n)}</button><button class="x" data-del="${esc(n)}" aria-label="Убрать файл ${esc(n)}">×</button></span>`).join('');
+  search();
+}
+function hl(text,words){
+  let h=esc(text);
+  for(const w of words){const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('('+e+')(?![^<]*>)','gi'),'<mark>$1</mark>')}
+  return h;
+}
+function search(){
+  const words=norm(q.value).split(/\s+/).filter(w=>w.length>0);
+  if(!all.length){$('count').textContent='';res.innerHTML='<p class="empty">Пока нет загруженных файлов.</p>';return}
+  if(!words.length){$('count').textContent=`${active}: ${all.filter(x=>x.src===active).length} вопросов`;res.innerHTML='';return}
+  const found=all.filter(x=>x.src===active&&words.every(w=>x.hay.includes(w)));
+  $('count').textContent=`Найдено: ${found.length}`+(found.length>50?' · показаны первые 50, уточни запрос':'');
+  res.innerHTML=found.length?found.slice(0,50).map(x=>`<div class="card"><div class="src">вопрос ${x.n}</div><p>${hl(x.q,words)}</p><ul>${x.o.map(o=>`<li class="${o.ok?'ok':''}">${hl(o.t,words)}</li>`).join('')}</ul></div>`).join(''):'<p class="empty">Ничего не найдено. Попробуй меньше слов или другое слово из вопроса.</p>';
+}
+q.addEventListener('input',search);
+$('file').addEventListener('change',async e=>{
+  $('msg').textContent='';const bad=[];
+  for(const f of e.target.files){const t=await f.text();if(parse(t).length){files[f.name]=t;active=f.name}else bad.push(f.name)}
+  save('srch-active',active);
+  if(bad.length)$('msg').textContent='Не нашлось вопросов с <variantright> в: '+bad.join(', ');
+  save('srch-files',files);e.target.value='';rebuild();q.focus();
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick!==undefined){active=b.dataset.pick;save('srch-active',active);rebuild();q.focus()}
+  else{delete files[b.dataset.del];save('srch-files',files);rebuild()}});
+rebuild();q.focus();
+}</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</body></html>

@@ -1,0 +1,825 @@
+1.which component of a DBMS interprets SQL queries and determines how they should be executed efficiently?
+<variant>transaction manager
+<variantright>query processor
+<variant>database catalog
+<variant>security manager
+<variant>storage manager
+
+2.which DBMS component controls how data is stored and retrieved from physical storage?
+<variant>query processor
+<variantright>storage manager
+<variant>authorization subsystem
+<variant>metadata manager
+<variant>transaction manager
+
+3.which property of a database transaction means that all operations are completed or none of them are applied?
+<variant>isolation
+<variant>durability
+<variant>consistency
+<variant>availability
+<variantright>atomicity
+
+4.which ACID property ensures that a transaction changes the database from one valid state to another valid state?
+<variant>durability
+<variant>isolation
+<variant>availability
+<variant>atomicity
+<variantright>consistency
+
+5.which ACID property prevents simultaneously executing transactions from incorrectly interfering with each other?
+<variant>durability
+<variant>consistency
+<variantright>isolation
+<variant>integrity
+<variant>atomicity
+
+6.which DBMS component maintains information about tables, columns, data types, indexes, and constraints?
+<variant>query processor
+<variantright>database catalog
+<variant>application interface
+<variant>storage manager
+<variant>transaction manager
+
+7.which database role is primarily responsible for backup, recovery, access control, performance monitoring, and database configuration?
+<variant>system analyst
+<variant>database designer
+<variant>application developer
+<variantright>database administrator
+<variant>end user
+
+8.which stage of the database lifecycle identifies the required data, users, operations, security requirements, and performance requirements?
+<variant>testing
+<variant>logical design
+<variantright>requirements analysis
+<variant>physical design
+<variant>implementation
+
+9.which level of the three-level DBMS architecture describes how data is physically stored using files, indexes, pages, and storage structures?
+<variantright>internal level
+<variant>conceptual level
+<variant>external level
+<variant>logical level
+<variant>application level
+
+10.which level of DBMS architecture represents the complete logical structure of the database, including entities, relationships, attributes, and constraints?
+<variantright>conceptual level
+<variant>storage level
+<variant>internal level
+<variant>physical level
+<variant>external level
+
+11.the ability to change the physical storage of a database without requiring changes to the logical database structure is called:
+<variantright>physical data independence
+<variant>physical data integration
+<variant>database normalization
+<variant>logical data independence
+<variant>schema independence
+
+12.which database architecture places the user interface, application logic, and database within the same system or application environment?
+<variant>distributed architecture
+<variant>3-tier architecture
+<variantright>1-tier architecture
+<variant>client-server architecture
+<variant>2-tier architecture
+
+13.which architecture separates a database system into a client and a database server, with the client communicating directly with the DBMS server?
+<variant>1-tier architecture
+<variant>web-based architecture
+<variantright>2-tier architecture
+<variant>3-tier architecture
+<variant>distributed architecture
+
+14.which architecture divides a database system into presentation, application/business logic, and data layers?
+<variant>2-tier architecture
+<variant>centralized architecture
+<variant>client-server architecture
+<variant>1-tier architecture
+<variantright>3-tier architecture
+
+15.which layer of a 3-tier architecture is responsible for interaction with the user and may include a web browser, mobile application, or desktop interface?
+<variant>server layer
+<variantright>presentation layer
+<variant>application layer
+<variant>data layer
+<variant>database layer
+
+16.which layer of a 3-tier architecture contains business logic and determines how business rules are applied?
+<variantright>application layer
+<variant>presentation layer
+<variant>data layer
+<variant>database storage layer
+<variant>client layer
+
+17.which layer of a 3-tier architecture contains the DBMS and database?
+<variant>client layer
+<variantright>data layer
+<variant>presentation layer
+<variant>application layer
+<variant>business logic layer
+
+18.which statement correctly describes a web-based database system?
+<variant>users must always install a special database client
+<variant>the database can only be accessed from the same computer
+<variant>users communicate directly with the database without an application layer
+<variantright>users can access the database application through a web browser
+<variant>the database cannot use an application server
+
+19.which sequence represents the typical architecture of a web-based database system?
+<variant>Database → Browser → Web Server → User
+<variant>User → Database → Web Browser → Application Server
+<variant>Browser → Database → Web Server → User
+<variantright>User → Web Browser → Web/Application Server → Database Server → Database
+<variant>Database → Web Server → Browser → User
+
+20.which is a major disadvantage of a centralized database?
+<variantright>the central database server can become a single point of failure
+<variant>local access can be faster
+<variant>data cannot be managed centrally
+<variant>database administration is distributed
+<variant>data is stored at multiple locations
+
+21.what does data replication mean in a distributed database?
+<variant>the database is converted into a 1-tier architecture
+<variant>business logic is divided between client computers
+<variant>all data is deleted from the original database
+<variantright>copies of the same data are stored at several locations
+<variant>different parts of the database are stored at different locations
+
+22.what does data fragmentation mean in a distributed database?
+<variant>the database is accessed only through a web browser
+<variant>copies of the same data are stored at several locations
+<variant>all database data is stored at one central location
+<variantright>different parts of a database are stored at different locations
+<variant>the application and database are placed on the same computer
+
+23.how is a many-to-many relationship normally implemented in a relational database?
+<variant>by deleting one of the related entities
+<variant>by converting the tables into a hierarchical structure
+<variant>by placing all related records into one column
+<variantright>by using an associative or junction table
+<variant>by using only a primary key in one table
+
+24.what is the main purpose of conceptual database design?
+<variant>to configure DBMS performance settings
+<variantright>to identify entities, attributes, relationships, and business rules at a high level
+<variant>to select physical storage locations
+<variant>to create indexes for faster queries
+<variant>to define specific database storage parameters
+
+25.what is the main purpose of physical database design?
+<variant>to identify the real-world objects in an organization
+<variant>to create the initial ER model
+<variant>to define business requirements
+<variant>to identify entities and their attributes
+<variantright>to determine how the logical database will actually be stored and optimized in a specific DBMS
+
+26.what is a tuple in the relational model?
+<variant>a column in a relation
+<variant>a primary key of a table
+<variant>a relationship between two tables
+<variant>a domain of valid values
+<variantright>a single row in a relation
+
+27.what is a domain?
+<variant>a set of SQL commands
+<variant>a relationship between two relations
+<variantright>the set of valid values that an attribute can contain
+<variant>a unique identifier for a record
+<variant>a collection of related tables
+
+28.what is relational algebra?
+<variant>a system for storing database files on disk
+<variantright>a collection of operations that take relations as input and produce relations as output
+<variant>a collection of SQL commands for database administration
+<variant>a method for designing graphical user interfaces
+<variant>a programming language used only to create databases
+
+29.which relational algebra operation selects rows that satisfy a specified condition?
+<variant>rename
+<variant>union
+<variant>projection
+<variant>difference
+<variantright>selection
+
+30.which relational algebra operation selects specific columns from a relation?
+<variant>union
+<variant>difference
+<variant>Cartesian product
+<variantright>projection
+<variant>selection
+
+31.which relational algebra operation combines tuples from two compatible relations?
+<variant>rename
+<variantright>union
+<variant>selection
+<variant>projection
+<variant>Cartesian product
+
+32.what does the Cartesian product of two relations produce?
+<variantright>every possible combination of tuples from the two relations
+<variant>only the columns shared by both relations
+<variant>only rows satisfying a specified condition
+<variant>only matching rows from both relations
+<variant>only tuples that exist in the first relation but not the second
+
+33.what is the main purpose of a join operation?
+<variant>to combine every tuple without considering relationships
+<variantright>to combine related tuples from two or more relations according to a specified condition
+<variant>to remove all relationships between tables
+<variant>to select only columns from one relation
+<variant>to rename a relation and its attributes
+
+34.which relational algebra operation returns tuples that exist in the first relation but not in the second?
+<variant>projection
+<variant>union
+<variant>selection
+<variant>Cartesian product
+<variantright>set difference
+
+35.an organized collection of related data stored in a structured form so that the data can be efficiently accessed, managed, and updated.
+<variant>database system
+<variant>data management
+<variant>database management system
+<variant>data structure
+<variantright>database
+
+36.which property of a database transaction means that all operations are completed or none of them are applied?
+<variant>durability
+<variantright>atomicity
+<variant>consistency
+<variant>isolation
+<variant>availability
+
+37.Which SQL language group is used to define and modify database structures?
+<variant>Data Manipulation Language
+<variant>Transaction Control Language
+<variant>Data Control Language
+<variantright>Data Definition Language
+<variant>Data Query Language
+
+38.Which SQL data type is used for variable-length character strings?
+<variant>BOOLEAN
+<variant>INT
+<variant>DATE
+<variant>DECIMAL
+<variantright>VARCHAR
+
+39.Which SQL command is used to add new rows to a table?
+<variant>ALTER TABLE
+<variant>UPDATE
+<variant>DROP TABLE
+<variant>ADD
+<variantright>INSERT
+
+40.What is the main purpose of the WHERE clause in an SQL query?
+<variant>To create a new database table
+<variant>To calculate aggregate values
+<variantright>To filter rows according to a condition
+<variant>To control user permissions
+<variant>To sort the result of a query
+
+41.Which SQL clause is used to sort query results?
+<variant>WHERE
+<variant>SELECT
+<variant>GROUP BY
+<variantright>ORDER BY
+<variant>HAVING
+
+42.What is the difference between WHERE and HAVING in SQL?
+<variant>WHERE filters groups after aggregation, while HAVING filters individual rows
+<variant>WHERE creates tables, while HAVING modifies tables
+<variant>WHERE sorts rows, while HAVING creates groups
+<variant>WHERE controls permissions, while HAVING manages transactions
+<variantright>WHERE filters individual rows before grouping, while HAVING filters groups after aggregation
+
+43.What does an INNER JOIN return?
+<variantright>Rows where matching values exist in both tables
+<variant>All rows from the right table regardless of matches
+<variant>All rows from the left table regardless of matches
+<variant>Only rows from the left table with NULL values
+<variant>All rows from both tables without matching conditions
+
+44.What does a LEFT JOIN return?
+<variantright>All rows from the left table and matching rows from the right table
+<variant>Only unmatched rows from the left table
+<variant>Only matching rows from both tables
+<variant>Only rows from the right table
+<variant>All rows from the right table and matching rows from the left table
+
+45.Which SQL command makes the changes of a transaction permanent?
+<variantright>COMMIT
+<variant>ROLLBACK
+<variant>SAVEPOINT
+<variant>BEGIN
+<variant>EXPLAIN
+
+46.Which ACID property means that database rules remain satisfied after a transaction?
+<variant>Isolation
+<variant>Durability
+<variantright>Consistency
+<variant>Performance
+<variant>Atomicity
+
+47.Which ACID property controls how concurrent transactions interact with each other?
+<variantright>Isolation
+<variant>Performance
+<variant>Durability
+<variant>Atomicity
+<variant>Consistency
+
+48.What does Consistency ensure according to the ACID properties?
+<variant>That a transaction can always be divided into smaller operations
+<variant>That all transactions are executed at the same time
+<variantright>That database rules remain satisfied
+<variant>That uncommitted changes survive system failures
+<variant>That database queries are always executed using indexes
+
+49.What does Durability mean in the ACID model?
+<variant>Database rules can be temporarily ignored
+<variant>Uncommitted changes are always preserved
+<variant>Concurrent transactions cannot interact
+<variantright>Committed changes survive system failures according to the DBMS recovery mechanisms
+<variant>Transactions cannot contain multiple operations
+
+50.Which ACID property is most directly related to preventing a partially completed transaction from being treated as completed?
+<variant>Consistency
+<variant>Durability
+<variant>Performance
+<variantright>Atomicity
+<variant>Isolation
+
+51.Which ACID property is concerned with the database remaining in a valid state after a transaction?
+<variant>Atomicity
+<variant>Durability
+<variant>Isolation
+<variantright>Consistency
+<variant>Performance
+
+52.Which anomaly occurs when the same fact must be changed in several records?
+<variant>Domain anomaly
+<variantright>Update anomaly
+<variant>Referential anomaly
+<variant>Insertion anomaly
+<variant>Deletion anomaly
+
+53.Which anomaly occurs when a fact cannot be inserted without also inserting unrelated data?
+<variant>Update anomaly
+<variant>Functional anomaly
+<variant>Deletion anomaly
+<variant>Entity anomaly
+<variantright>Insertion anomaly
+
+54.Which anomaly may cause important information to be unintentionally removed when a record is deleted?
+<variant>Referential anomaly
+<variant>Update anomaly
+<variant>Insertion anomaly
+<variantright>Deletion anomaly
+<variant>Domain anomaly
+
+55.What does the functional dependency A → B mean?
+<variant>B uniquely determines the value of A
+<variant>A and B must always have identical values
+<variantright>The value of A uniquely determines the value of B
+<variant>A and B must form a composite primary key
+<variant>A cannot contain a NULL value
+
+56.Which requirement is associated with First Normal Form (1NF)?
+<variant>Every non-key attribute must depend on the entire primary key
+<variant>Every foreign key must be a primary key
+<variantright>Each table cell must contain a single atomic value, with no repeating groups
+<variant>Every non-key attribute must depend directly on another non-key attribute
+<variant>Every determinant must be a superkey
+
+57.What additional requirement does Second Normal Form (2NF) introduce after 1NF?
+<variant>Every determinant must be a superkey
+<variant>Every non-key attribute must be independent of the primary key
+<variantright>Every non-key attribute must be fully functionally dependent on the entire primary key
+<variant>All attributes must contain multiple values
+<variant>No table may contain a foreign key
+
+58.What is a partial dependency?
+<variant>A dependency between two primary keys
+<variant>A dependency in which a foreign key refers to a nonexistent row
+<variant>A dependency caused by a NULL value
+<variant>A dependency in which every attribute depends on the entire composite key
+<variantright>A dependency in which a non-key attribute depends only on part of a composite key
+
+59.What is the main additional requirement of Third Normal Form (3NF)?
+<variant>All attributes must contain atomic values
+<variant>Every table must have a composite primary key
+<variantright>No non-key attribute should be transitively dependent on the primary key
+<variant>Every foreign key must also be a candidate key
+<variant>The table must contain only one attribute
+
+60.What is a transitive dependency?
+<variant>A dependency between two foreign keys only
+<variant>A dependency in which a foreign key determines a primary key
+<variant>A dependency in which a primary key directly determines every non-key attribute
+<variantright>A dependency in which a non-key attribute depends on another non-key attribute through the primary key
+<variant>A dependency caused by repeating groups
+
+61.What is a candidate key?
+<variant>A key that always consists of two or more attributes
+<variant>The key automatically generated by the DBMS for every table
+<variantright>An attribute or combination of attributes that can uniquely and minimally identify each row
+<variant>A foreign key used to connect two tables
+<variant>An attribute that may contain duplicate values
+
+62.What is a composite key?
+<variant>A key used only as a foreign key
+<variant>A key consisting of exactly one attribute
+<variant>A key that contains only non-key attributes
+<variant>A key that cannot uniquely identify a row
+<variantright>A key consisting of two or more attributes together
+
+63.What is entity integrity?
+<variant>The principle that every table must contain a composite key
+<variant>The principle that every foreign key must contain a unique value
+<variant>The principle that every business rule must be implemented using a trigger
+<variant>The principle that every column must contain a NULL value
+<variantright>The principle that every row in a table can be uniquely identified, primarily through a primary key
+
+64.What does referential integrity ensure?
+<variant>Every non-key attribute depends on the entire primary key
+<variantright>A foreign key value corresponds to an existing primary key value in the referenced table, unless NULL is permitted
+<variant>Every primary key value is duplicated in another table
+<variant>Every column contains only numeric values
+<variant>Every table has exactly one candidate key
+
+65.What is the primary purpose of database indexing?
+<variant>To guarantee that every query uses the same execution plan
+<variant>To eliminate the need for transaction logging
+<variant>To prevent all concurrent modifications of database records
+<variant>To reduce the number of columns stored in a table
+<variantright>To locate records more efficiently without scanning the entire table
+
+66.What information does an index entry typically contain?
+<variantright>A search-key value and a reference to the corresponding record or records
+<variant>A complete backup of the database and its transaction history
+<variant>The SQL statement that originally inserted the record
+<variant>The execution time of every query involving the indexed column
+<variant>The complete definition of every integrity constraint in the table
+
+67.Which statement best describes a B+ tree index?
+<variant>It supports equality searches but cannot support range queries
+<variant>It stores all table records exclusively in the root node
+<variant>It transforms search-key values into unordered hash buckets
+<variant>It eliminates the need to maintain index entries when data changes
+<variantright>It stores search keys and references at the leaf level, with linked leaves commonly supporting range scans
+
+68.Which type of index is particularly suitable for equality searches but generally unsuitable for ordered range searches?
+<variant>Nonclustered B+ tree index
+<variantright>Hash index
+<variant>Clustered index
+<variant>Composite B-tree index
+<variant>Covering index
+
+69.Why is the order of columns important in a conventional composite B-tree index?
+<variant>Because the index cannot contain columns with different data types
+<variant>Because changing column order has no effect on index usability
+<variant>Because the last column always determines the physical location of the entire table
+<variant>Because the index can be used only when every indexed column is unique
+<variantright>Because queries using leading columns can often exploit the index more effectively than queries using only later columns
+
+70.What is a covering index?
+<variant>An index that automatically creates a backup after each update
+<variant>An index that can be used only for sorting, not for retrieving data
+<variantright>An index that contains all the columns needed by a particular query, potentially avoiding table-row lookups
+<variant>An index that contains every row from every table in the database
+<variant>An index that prevents unauthorized access to all table records
+
+71.What does query optimization attempt to achieve?
+<variant>To remove the need for database statistics
+<variantright>To select an efficient execution strategy using estimated resource costs
+<variant>To ensure that all queries perform a full table scan
+<variant>To guarantee that every query returns fewer rows than requested
+<variant>To replace every SQL query with a stored procedure
+
+72.What is the main difference between a full table scan and an index scan?
+<variant>A full table scan is possible only for tables with primary keys
+<variant>A full table scan reads only index entries, while an index scan reads every table page
+<variant>An index scan can execute only queries containing aggregate functions
+<variantright>A full table scan examines table data broadly, whereas an index scan uses an index to locate relevant data
+<variant>An index scan always retrieves every record in the table
+
+73.What does selectivity describe in query optimization?
+<variant>The number of transactions committed per second
+<variant>The number of indexes created for a particular table
+<variant>The time required to rebuild a database after a crash
+<variantright>The fraction of rows that satisfy a search condition
+<variant>The number of columns included in a composite index
+
+74.What is cardinality estimation?
+<variant>The process of counting the number of indexes without examining query plans
+<variantright>The process of predicting how many rows an operation will produce
+<variant>The process of determining how many backup copies exist
+<variant>The process of measuring only the physical size of a database file
+<variant>The process of assigning a unique transaction identifier to each row
+
+75.What does predicate pushdown mean?
+<variant>Moving filtering conditions to the end of query execution
+<variant>Applying a filter only after all joins and sorting operations are completed
+<variant>Replacing every filtering condition with a database constraint
+<variantright>Applying filtering conditions as early as possible to reduce the data processed by subsequent operations
+<variant>Moving all filtering conditions from the database to the application
+
+76.Which join algorithm is commonly effective for equality joins between large inputs when building and probing a hash structure is appropriate?
+<variant>Full table scan without a join operation
+<variant>Sort-merge join regardless of the input ordering
+<variant>Hash indexing of every column before executing the query
+<variant>Nested-loop join in every possible workload
+<variantright>Hash join
+
+77.Why might a DBMS choose a full table scan instead of using an available index?
+<variant>Because indexes can be used only for queries that retrieve a single row
+<variantright>Because the query returns a large proportion of the table, making index lookups more expensive
+<variant>Because full table scans are always faster than index scans
+<variant>Because query optimizers cannot compare alternative execution plans
+<variant>Because the existence of an index makes every table scan invalid
+
+78.Why can outdated database statistics lead to poor query performance?
+<variant>They cause committed transactions to be rolled back
+<variantright>They can produce inaccurate cardinality and cost estimates, leading to an unsuitable execution plan
+<variant>They prevent the DBMS from parsing SQL statements
+<variant>They automatically remove all indexes from the database
+<variant>They guarantee that every join uses a nested-loop algorithm
+
+79.What is a database transaction?
+<variant>A query that must retrieve all records from a table
+<variant>A command that creates an index for a frequently accessed column
+<variant>A mechanism that prevents all users from accessing the database
+<variant>A permanent copy of the database stored on another server
+<variantright>A logical unit of database work whose operations are managed as a single unit
+
+80.What does the consistency property require of a successfully completed transaction?
+<variant>That the transaction never reads data modified by another transaction
+<variant>That every database column contains a unique value
+<variant>That every modified data page is written to disk before execution begins
+<variant>That every transaction executes without overlapping any other transaction
+<variantright>That the transaction preserves the database's defined integrity constraints and business rules
+
+81.What does durability guarantee after a transaction has successfully committed?
+<variantright>That its effects are preserved according to the DBMS's durability guarantees
+<variant>That the transaction has not modified any existing records
+<variant>That the transaction was executed without acquiring locks
+<variant>That all future transactions must read the same database snapshot
+<variant>That the transaction can never be rolled back under any circumstances before commit
+
+82.What is a lost update?
+<variant>A transaction reads a value written by an uncommitted transaction
+<variant>A transaction loses access to an index after a database restart
+<variant>A transaction reads the same row twice and obtains different committed values
+<variantright>One transaction overwrites another transaction's change to the same data
+<variant>A query returns additional rows after another transaction inserts qualifying records
+
+83.Which situation illustrates a dirty read?
+<variant>A transaction reads a row after another transaction commits an update
+<variantright>A transaction reads a value written by another transaction that has not committed
+<variant>A transaction inserts a new row that satisfies another transaction's query
+<variant>A transaction reads data from a backup created the previous day
+<variant>A transaction reads a committed value twice without observing any change
+
+84.What is a non-repeatable read?
+<variant>Reading a value that another transaction may later roll back before committing
+<variant>Reading a row through an index rather than through a table scan
+<variantright>Reading the same row twice and obtaining different values because another transaction committed an update between the reads
+<variant>Updating the same row twice within a single transaction
+<variant>Reading additional rows because another transaction inserted records matching a query condition
+
+85.What distinguishes a phantom read from a non-repeatable read?
+<variant>A phantom read occurs only when two transactions modify the same physical data page
+<variant>A phantom read occurs only when a transaction updates a primary key
+<variant>A phantom read always results in a deadlock, while a non-repeatable read never does
+<variantright>A repeated query returns a different set of qualifying rows, whereas a non-repeatable read concerns changed values in a previously read row
+<variant>A phantom read involves reading an uncommitted value, while a non-repeatable read involves committed data
+
+86.What is the purpose of an exclusive lock?
+<variant>To allow transactions to read only the database's backup copy
+<variant>To allow any number of transactions to update the same row simultaneously
+<variantright>To provide exclusive access for a write operation by preventing conflicting access
+<variant>To ensure that every query uses an index
+<variant>To guarantee that a transaction never waits for a resource
+
+87.Which statement correctly describes two-phase locking (2PL)?
+<variant>A transaction must execute all reads before performing any writes
+<variant>A transaction releases all locks before acquiring its first lock
+<variant>A transaction may acquire new locks at any time after releasing any lock
+<variant>A transaction acquires locks only after it has committed
+<variantright>A transaction has a growing phase for acquiring locks and a shrinking phase for releasing locks, without acquiring new locks during shrinking
+
+88.What is a deadlock in a database system?
+<variant>A transaction that reads a value before another transaction commits
+<variant>A situation in which a transaction updates several rows in the same table
+<variant>A database condition in which all indexes become unavailable
+<variant>A transaction that finishes successfully but takes longer than expected
+<variantright>A situation in which transactions wait for resources held by one another, creating a circular wait
+
+89.What is the primary idea of timestamp ordering?
+<variant>To grant every transaction an exclusive lock until the database shuts down
+<variant>To prevent transactions from reading previously committed values
+<variant>To execute transactions only in the order in which their SQL statements were written
+<variantright>To use transaction timestamps to determine whether conflicting operations are permitted
+<variant>To sort every table physically before each transaction begins
+
+90.Which statement best describes optimistic concurrency control?
+<variant>Transactions are executed strictly one after another throughout their entire lifetimes
+<variantright>Transactions execute with limited interference and are validated for conflicts before their changes are accepted
+<variant>Transactions eliminate the need for rollback and retry mechanisms
+<variant>Transactions acquire exclusive locks on every table before reading any data
+<variant>Transactions are permitted to commit without checking conflicting concurrent activity
+
+91.What is the principal purpose of multiversion concurrency control (MVCC)?
+<variantright>To maintain multiple data versions so that readers can access appropriate versions without necessarily blocking writers
+<variant>To force every transaction to use the Read Uncommitted isolation level
+<variant>To guarantee that write conflicts can never occur
+<variant>To ensure that every write operation blocks all read operations
+<variant>To replace transaction logging with database indexes
+
+92.What does fault tolerance primarily aim to achieve?
+<variant>To replace all transaction logs with backup files
+<variant>To prevent all users from modifying database records
+<variant>To guarantee that no transaction can ever fail
+<variant>To ensure that every database query produces the same execution plan
+<variantright>To maintain operation or recover within an acceptable period despite specified component failures
+
+93.Which situation is an example of a transaction failure rather than a media failure?
+<variantright>A transaction violates an integrity constraint and cannot complete successfully
+<variant>A disk volume becomes unreadable because of hardware damage
+<variant>A storage device becomes physically damaged
+<variant>A storage device develops unrecoverable bad sectors
+<variant>A data center loses power and all its servers become unavailable
+
+94.What does write-ahead logging (WAL) require before a modified data page is written to persistent storage?
+<variant>All database indexes must be rebuilt
+<variantright>The relevant log record must be made durable before the corresponding modified data page is written
+<variant>Every active transaction must be committed
+<variant>The entire database must be copied to a backup server
+<variant>Every modified data page must be written before its log record is created
+
+95.What is the purpose of an undo operation during database recovery?
+<variant>To reapply changes from committed transactions that are missing from data pages
+<variant>To rebuild indexes using the current table contents
+<variant>To copy all uncommitted changes to every replica
+<variant>To create a full backup of all database tables
+<variantright>To reverse changes that should not remain in the recovered database, such as changes from incomplete transactions
+
+96.What does a redo operation accomplish during database recovery?
+<variant>It removes all changes made by successfully committed transactions
+<variantright>It reapplies necessary logged changes that must be reflected in the recovered database state
+<variant>It prevents the DBMS from writing modified data pages
+<variant>It restores the database exclusively from an offline backup
+<variant>It reverses every update made after the latest checkpoint
+
+97.What is the main purpose of a database checkpoint?
+<variant>To guarantee that every active transaction has been aborted
+<variant>To ensure that the entire database is backed up after every query
+<variant>To eliminate the need for transaction logs
+<variant>To prevent new transactions from starting until all data pages are written
+<variantright>To record a recovery reference point that helps limit recovery work after a crash
+
+98.Which statement correctly describes a full database backup?
+<variant>It contains only changes made since the most recent full backup
+<variantright>It contains a complete copy of the selected database or backup scope at a particular point in time
+<variant>It contains only changes made since the previous incremental backup
+<variant>It records only transaction-log entries created after a checkpoint
+<variant>It contains only the database's indexes and excludes its table data
+
+99.What distinguishes an incremental backup from a differential backup?
+<variant>An incremental backup contains changes since the last full backup, while a differential backup contains changes since the immediately previous backup
+<variant>An incremental backup always copies the entire database, while a differential backup copies only indexes
+<variant>An incremental backup stores only committed transactions, while a differential backup stores only uncommitted transactions
+<variantright>An incremental backup typically contains changes since the previous backup, while a differential backup contains changes since the baseline full backup
+<variant>An incremental backup cannot be used with transaction logs, while a differential backup always requires them
+
+100.What is point-in-time recovery (PITR)?
+<variant>Restoring a database to the moment immediately before every individual SQL statement
+<variant>Replicating all current database changes to a standby server without restoring historical data
+<variant>Restoring a database only to the time when the latest full backup was created
+<variantright>Restoring a database to a selected moment using a suitable backup and the required recovery records
+<variant>Recovering a database by rebuilding its indexes without using backups
+
+101.What is the main difference between synchronous and asynchronous replication?
+<variantright>Synchronous replication waits for the required replica acknowledgment before reporting successful completion, whereas asynchronous replication may acknowledge changes earlier
+<variant>Synchronous replication allows the primary to acknowledge changes before the required replica acknowledgment is received
+<variant>Synchronous replication copies only backups, while asynchronous replication copies only indexes
+<variant>Asynchronous replication guarantees that every acknowledged change exists on all replicas before commit
+<variant>Synchronous replication never uses a network, while asynchronous replication always uses one
+
+102.Why are database backups necessary even when replication is available?
+<variant>Because replication can protect only indexes and not table data
+<variantright>Because accidental deletion or corruption may also propagate to replicas, while backups can provide an independent recovery point
+<variant>Because replicas cannot contain committed database records
+<variant>Because replication automatically removes the need for transaction recovery
+<variant>Because backups prevent all hardware failures from occurring
+
+103.What is the difference between Recovery Point Objective (RPO) and Recovery Time Objective (RTO)?
+<variant>RPO measures the number of backup copies, while RTO measures the number of database replicas
+<variant>RPO measures the time needed to restore service, while RTO measures the acceptable amount of data loss
+<variantright>RPO specifies the target limit for data loss measured in time, while RTO specifies the target time for restoring service
+<variant>RPO specifies the maximum transaction execution time, while RTO specifies the maximum query response time
+<variant>RPO specifies how frequently indexes are rebuilt, while RTO specifies how frequently checkpoints are created
+
+104.the way database data and supporting structures are arranged on storage devices, including how records are placed in files, how files are divided into pages, and how indexes are used to access information.
+<variantright>Physical database organization
+<variant>Logical database design
+<variant>Database normalization
+<variant>Data modeling
+<variant>Database transaction management
+
+105.a collection of memory buffers managed by a DBMS to hold copies of database pages read from persistent storage or modified in memory.
+<variant>Database index
+<variant>Storage extent
+<variantright>Buffer pool
+<variant>Transaction log
+<variant>Slot directory
+
+106.a unit of data managed by a DBMS for storage and retrieval, which may contain records, record-management information, and a page header.
+<variant>Database transaction
+<variant>Storage extent
+<variantright>Database page
+<variant>Index node
+<variant>Data file
+
+107.a page structure that uses a directory of entries to identify record positions, allowing records to move within the page without requiring every reference to change.
+<variant>Hash bucket
+<variant>Sequential file
+<variant>Buffer pool
+<variant>Heap file
+<variantright>Slotted-page structure
+
+108.a file organization in which records are stored without maintaining a particular ordering based on a key, with new records placed in available space.
+<variant>Ordered file organization
+<variant>B+ tree organization
+<variantright>Heap file organization
+<variant>Sequential file organization
+<variant>Clustered organization
+
+109.a physical file organization that arranges records according to a search key, potentially improving sequential processing and range queries but making insertions more expensive.
+<variant>Buffer-based organization
+<variant>Heap file organization
+<variant>Nonclustered index organization
+<variantright>Ordered file organization
+<variant>Hash index organization
+
+110.an auxiliary data structure that helps a DBMS locate records without scanning the entire data file by using search-key values and references to records or pages.
+<variant>Tablespace
+<variant>Buffer pool
+<variant>Extent
+<variant>Database page
+<variantright>Index
+
+111.a balanced tree structure in which internal nodes guide searches and leaf nodes typically contain ordered keys and references, with linked leaves supporting range queries.
+<variantright>B+ tree
+<variant>Hash index
+<variant>Slotted-page structure
+<variant>Heap file
+<variant>Dictionary encoding
+
+112.an indexing technique that uses a hash function to map a search-key value to a bucket, making it suitable for equality searches but generally less suitable for range queries.
+<variant>Column-oriented indexing
+<variant>B+ tree indexing
+<variant>Sequential indexing
+<variantright>Hash indexing
+<variant>Clustered indexing
+
+113.an index stored separately from a table's data that contains search keys and references to the corresponding rows or data locations.
+<variantright>Nonclustered index
+<variant>Buffer index
+<variant>Ordered data file
+<variant>Clustered index
+<variant>Primary storage structure
+
+114.a type of database storage that keeps the fields of each record together and is well suited to transactional workloads that frequently retrieve or update complete records.
+<variant>Run-length encoding
+<variant>Delta encoding
+<variant>Dictionary encoding
+<variant>Column-oriented storage
+<variantright>Row-oriented storage
+
+115.a database storage approach that keeps values from the same column together and is particularly useful for analytical workloads that read a small number of columns from many rows.
+<variantright>Column-oriented storage
+<variant>Heap file organization
+<variant>Sequential file organization
+<variant>Clustered indexing
+<variant>Row-oriented storage
+
+116.a compression technique that replaces repeated values with compact identifiers, such as representing department names with small integer codes.
+<variant>Buffer replacement
+<variant>Page-level compression
+<variantright>Dictionary encoding
+<variant>Run-length encoding
+<variant>Delta encoding
+
+117.a group of database pages allocated as a unit in systems that use extent-based allocation, helping the DBMS manage storage for growing database objects.
+<variant>Slot directory
+<variant>Buffer pool
+<variantright>Extent
+<variant>Hash bucket
+<variant>Tablespace
+
+118.a database index that determines or closely corresponds to the physical organization of a table's data according to an index key, potentially improving range queries on that key.
+<variant>Hash index
+<variant>Nonclustered index
+<variantright>Clustered index
+<variant>Covering index
+<variant>Transaction log

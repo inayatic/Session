@@ -1,0 +1,1671 @@
+1)An operator tests code against a Cisco Integrated Services Router using the Netmiko module in the Python interpreter. After successfully connecting to the device, the operator leaves the workstation for 5 minutes. When the operator returns, the device is no longer alive. What should the operator do to re-establish the connection?
+<variant>Use the Netmiko set_alive() method.
+<variant>None of them.
+<variant>Use the Netmiko reconnect() method.
+<variantright>Use the Netmiko establish_connection() method.
+<variant>Use the ConnectHandler object to build a connection.
+
+2)Which option is common trends in the network industry in the context of automation?
+<variant>actively testing automation in production
+<variantright>implementing DevOps processes and principles
+<variant>increasing the rate and use of the CLI
+<variant>hiring more engineers to scale network management
+<variant>adoption of close source
+
+3)Refer to the following Python script. Which message will be printed?
+models=["ASA", "NEXUS", "CATALYST"]
+if "asa" in models:
+print("models variable contains ASA")
+elif "nexus".upper() in models:
+print("models variable contains NEXUS")
+elif models[-1] == "CATALYST":
+print("models variable contains CATALYST")
+else:
+print("No Match Was Found!")
+<variant>models variable contains CATALYST
+<variant>Error
+<variantright>models variable contains NEXUS
+<variant>models variable contains ASA
+<variant>No Match Was Found!
+
+4)Which command is used to locate a Python package that is stored on the Python Package Index?
+<variant>pip lookup
+<variant>pip locate
+<variant>pip find
+<variant>pip where
+<variantright>pip search
+
+5)Which statement describes what YANG translator does?
+<variant>The translator provides a list of YANG objects as a result of parsing.
+<variantright>The translator converts and transforms YANG modules into other formats.
+<variant>The translator provides a parsed YANG module as a result of translation.
+<variant>None of them
+<variant>The translator provides a validated YANG module as a result of translation.
+
+6)Which statement about YAML is true?
+<variant>YAML is not case-sensitive.
+<variant>None of them
+<variantright>YAML uses indents for structuring the content.
+<variant>YAML uses tabs and spaces.
+<variant>Strings must always be presented in quotes.
+
+7)What is the benefit of creating a requirements.txt file from a virtual environment for a Python project?
+<variant>It is a tool for running automated tests
+<variant>None of them
+<variantright>It allows team members to replicate the same environment as the developer
+<variant>It can automatically deploy the Python project to production
+<variant>It helps manage the version of Python in the virtual environment
+
+8)Which main problem do virtual environments solve?
+<variant>They help developers finish their work faster by automating the development cycle.
+<variant>They increase network connectivity on the application.
+<variant>All of them
+<variant>They do not require a developer to install libraries again.
+<variantright>They solve the “It works on my machine; I’m not sure why it doesn’t work on yours” problem.
+
+9)Which DevOps tool is commonly used to notify about successful or failed builds in the CI/CD pipeline?
+<variant>GitLab
+<variant>Ansible
+<variantright>Cisco Webex
+<variant>Sci-Lab
+<variant>Docker
+
+10)Which option explains what SDLC stands for?
+<variant>Security Development Life Cycle
+<variant>System Developed Less Content
+<variant>Security Driving Large Changes
+<variant>Software Developed with Legacy Code
+<variantright>Software Development Life Cycle
+
+11)What is common build systems that can be deployed on-premises?
+<variant>Travis CI
+<variant>Jira
+<variant>API
+<variantright>Jenkins
+<variant>Scrum
+
+12)Which network automation use case verifies that all networking devices only communicate with each other using secured mechanisms?
+<variant>configuration management
+<variant>reporting
+<variantright>continuous compliance
+<variant>pre- and post-validation
+<variant>none of them
+
+13)Which method is used to automate a multidomain network?
+<variant>GUI
+<variant>SQL
+<variantright>API
+<variant>CLI
+<variant>console
+
+14)Which option represent the proper syntax for basic variable replacement using Jinja2?
+<variant>{variable}
+<variant>{% variable %}
+<variant>{ variable }
+<variantright>{{variable}}
+<variant>{“ variable “}
+
+15)Which option describe how you view the facts that are returned when using the facts module?
+<variant>Debug a variable called ios_facts.
+<variant>Use only register to debug the registered variable.
+<variant>Use only debug to debug the registered variable.
+<variantright>Use the debug statement to debug a fact directly by name.
+<variant>Debug the variable called facts that exists.
+
+16)Which configuration management tools type requires at least some process running between the controller and managed device?
+<variant>virtual configuration management tools
+<variant>agentless configuration management tools
+<variantright>agent-based configuration management tools
+<variant>proxy agent configuration management tools
+<variant>none of them
+
+17)Which statement describes a Git remote repository?
+<variantright>A remote repository is where the files of the project reside, and it is also from where all other local copies are pulled.
+<variant>A remote repository is where snapshots, or commits, are stored on the local machine of each person.
+<variant>A remote repository is where all the changes that are performed are placed.
+<variant>A remote repository is where the files are stored as they are modified.
+<variant>All of them
+
+18)Which data format heavily uses whitespace indentations to define data structure?
+<variantright>YAML
+<variant>JSON
+<variant>XML
+<variant>CSV
+<variant>PIP
+
+19)Which HTTP method is used to modify but not completely update a resource?
+<variant>PUT
+<variant>MODIFY
+<variantright>PATCH
+<variant>TRACE
+<variant>GET
+
+20)What command does the network engineer use to start the configuration process in Vagrant?
+<variant>vagrant up
+<variant>vagrant run
+<variant>vagrant provision
+<variantright>vagrant init
+<variant>vagrant connect
+
+21)What has Cisco implemented on platforms across various technology domains that enables multidomain automation?
+<variantright>APIs
+<variant>Security
+<variant>Guestshell
+<variant>Smart Licensing
+<variant>None of them
+
+22)How should the username and password be formatted before Base64 encoding?
+<variantright>"username:password"
+<variant>"username;password"
+<variant>username:password
+<variant>"username_password"
+<variant>"username+password"
+
+23)Which protocol can use YANG models?
+<variant>SNMP
+<variant>MAP
+<variant>OpenConfig
+<variantright>NETCONF
+<variant>Config
+
+24)What keyword argument may be used with the json.dumps() function to pretty print a JSON object when converted from a Python dictionary?
+<variant>deep
+<variant>pretty_print
+<variantright>indent
+<variant>dump
+<variant>space
+
+25)Which of the following is an advantage of the Waterfall model?
+<variantright>Progress Measurement
+<variant>Flexibility for unexpected changes
+<variant>Inexpensive modifications to the application
+<variant>Fast development and testing
+<variant>All of them
+
+26)Which method must be used to convert a JSON object to a supported Python data type?
+<variant>json.dump()
+<variant>json.get()
+<variant>json.scanner
+<variantright>json.loads()
+<variant>json.dumps()
+
+27)Which statement about development environments is true?
+<variant>Python environments manage containers.
+<variantright>Docker manages containers.
+<variant>Docker manages VMs.
+<variant>Vagrant manages Python projects.
+<variant>None of them
+
+28)Which methodology is designed to quickly build a product's initial version in order to understand the requirements and scope?
+<variantright>Prototyping
+<variant>Scrum
+<variant>Agile
+<variant>RAD (Rapid Application Development)
+<variant>Waterfall
+
+29)Which model includes operational and configuration data in a single model?
+<variant>OpenConfig input
+<variant>CLI output
+<variant>Native output
+<variant>IETF output
+<variantright>OpenConfig output
+
+30)Which command is used to execute an Ansible playbook?
+<variant>ansible-book
+<variant>ansible-play
+<variant>ansible-doc
+<variantright>ansible-playbook
+<variant>ansible
+
+31)What does a network operation team require in order to successfully benefit from network automation?
+<variant>The network must be completely upgraded to the latest vendor models.
+<variant>The network operation team needs to hire more network engineers.
+<variantright>Network Operations teams need a cohesive network management.
+<variant>Network Operation teams need to be able to use multiple tools for network automation.
+<variant>All of them.
+
+32)Which object of the response variable contains a Boolean data type that indicates if the API call was successful?
+<variant>nothing
+<variant>reason
+<variant>text
+<variantright>ok
+<variant>status_code
+
+33)What is a reason to use XML namespaces?
+<variant>none of them
+<variant>to describe the element
+<variant>to easily identify a desired element
+<variant>to combine elements by their purpose
+<variantright>to avoid element name conflicts
+
+34)Which option are Scrum ceremonies?
+<variant>all of them
+<variant>sprint initiation
+<variant>project planning meeting
+<variant>monthly review
+<variantright>sprint retrospective
+
+35)Which parameter can be used to deploy configurations in the configuration module?
+<variantright>src
+<variant>config
+<variant>cmd
+<variant>document
+<variant>command
+
+36)What is considered a disadvantage of Controller-Level management?
+<variant>small scope of impact
+<variantright>large scope of impact
+<variant>potential for configuration drift
+<variant>no scope of impact
+<variant>time-consuming to configure and manage
+
+37)A variable of a dictionary data type named inventory has the following value: {"csr1kv1":{"vendor":"cisco"}}. Which Python command will print the value of the "vendor" key?
+<variant>print(inventory ["csr1kv1"][“0”])
+<variant>print(inventory ["vendor"])
+<variant>print(inventory ["csr1kv1"])
+<variant>print(inventory [0]["vendor"])
+<variantright>print(inventory ["csr1kv1"]["vendor"])
+
+38)Which is not a benefit of DevOps culture and mindset?
+<variant>None of them.
+<variant>Improved speed and agility to deploy network configurations.
+<variant>Iterative and continual Improvement.
+<variantright>Using faster-converging routing protocols.
+<variant>Using tools that improve collaboration and communication.
+
+39)Which YANG tool did Cisco develop?
+<variant>Tree
+<variantright>YANG Suite
+<variant>Pyang
+<variant>goyang
+<variant>Yangson
+
+40)Which statement is considered a core principle of the Lean methodology?
+<variant>Lean focuses on doing whatever it takes to get the job done regardless of the expense.
+<variant>Lean encourages creating a large inventory so that a lack of available resources does not impact production.
+<variantright>Lean focuses on eliminating waste and processes that do not add value.
+<variant>Lean focus only on predicting customer demand.
+<variant>Lean focus on predicting customer demand and developing products efficiently in anticipation of future market demands.
+
+41)Which use case enables historical tracking of changes for compliance and audits?
+<variant>Continuous Compliance
+<variant>None of them
+<variant>All of them
+<variantright>Automated Backups
+<variant>Zero-Touch Provisioning
+
+42)Which statement about DevOps is true?
+<variant>DevOps isn’t a change in culture and process that emphasizes increased collaboration between teams.
+<variantright>DevOps culture can be summarized with the acronym CALMS (culture, automation, lean, measurement, sharing).
+<variant>DevOps is silo-oriented.
+<variant>In DevOps, network engineers and software engineers do not collaborate.
+<variant>In DevOps, software engineers do not collaborate with others.
+
+43)What is the typical size of a Scrum team?
+<variant>more than 15 team members
+<variant>2 to 6 team members
+<variantright>5 to 11 team members
+<variant>8 to 15 team members
+<variant>less than 5 team members
+
+44)APIs that do not implement REST principles are called?
+<variant>REST-less APIs
+<variant>Anti-REST APIs
+<variantright>Non-RESTful APIs
+<variant>Non-HTTP APIs
+<variant>All APIs
+
+45)What is one primary attribute of next-generation programmatic interfaces?
+<variant>They must be flexible and support various types of encoding formats such as Tcl and Python.
+<variant>They should support various types of encoding formats such as HTTP, SSH, and TLS.
+<variant>They must support various types of transport: HTTPS, Telnet, and TCP.
+<variant>They must support various types of encoding formats such as HTTPS, Telnet, and TCP.
+<variantright>They must be flexible and support various types of encoding formats such as XML and JSON.
+
+46)Which RFC describes YANG?
+<variant>RFC 6021
+<variant>RFC 6241
+<variant>RFC 6022
+<variantright>RFC 6020
+<variant>RFC 6019
+
+47)Which two statements best describe the current state of network operations?
+<variantright>SNMP is the primary programmatic interface for network management systems to communicate with network devices.
+<variant>All of them.
+<variant>RESTful APIs are the primary programmatic interface for network management systems to communicate with network devices.
+<variant>Network engineers automate all their tasks.
+<variant>Network teams should have to hire more engineers as the network grows.
+
+48)Which statement about Ansible is true?
+<variant>Ansible cannot be used to configure and manage network devices.
+<variant>None of them
+<variant>Ansible requires the use of the Jinja2 template to manage configurations.
+<variantright>Ansible does not require Python to be installed on network devices to manage them.
+<variant>Ansible requires Python be installed on network devices to manage them
+
+49)If you are using the package installer for Python, which command installs all Python packages with specified versions from a text file?
+<variant>pip freeze > reqirements.txt
+<variant>pip install -requirements requirements.txt
+<variant>pip install --no-cache-dir requirements.txt
+<variant>pip install requirements.txt
+<variantright>pip install -r requirements.txt
+
+50)What should a folder contain for Python to consider it as a package?
+<variant>Nothing. Python will consider it as a package as long as it contains a valid Python file.
+<variantright>A __init__.py file, which can be empty.
+<variant>None of them
+<variant>A __name__.py conditional statement in the program itself.
+<variant>A __main__.py file, which contains the package initializing code.
+
+51)Which one statement about RESTCONF is true?
+<variant>NETCONF and RESTCONF use the different YANG modules to represent the network device configuration.
+<variantright>RESTCONF uses HTTPS as a application protocol.
+<variant>RESTCONF is a connection-oriented protocol.
+<variant>RESTCONF adheres to the REST API design.
+<variant>RESTCONF does not allow for merge operations of the network device configurations.
+
+52)Which option is NETCONF datastores?
+<variant>existing
+<variant>explore
+<variant>initial
+<variantright>running
+<variant>configuring
+
+53)Cisco ISE belongs to which network domain?
+<variantright>security
+<variant>service provider
+<variant>none of them
+<variant>data center
+<variant>enterprise
+
+54)What is primary reason for a Git merge conflict?
+<variant>multiple branches available for a merge
+<variant>all of them
+<variant>software issues found during the code review process
+<variant>none of them
+<variantright>competing lines in a single file in merged branches
+
+55)Which type of automation use case is appropriate if you need to shut down an interface when errors are found on that interface?
+<variant>reporting
+<variant>continuous compliance
+<variant>configuration management
+<variantright>event-driven network automation
+<variant>automated backups
+
+56)Which Ansible command-line utility can be used to view offline documentation?
+<variant>ansible
+<variant>ansible-book
+<variantright>ansible-doc
+<variant>ansible-playbook
+<variant>ansible-config
+
+57)Which feature of Git allows a user to create a copy of a repository and own and manage it independently from the original repository?
+<variantright>Fork
+<variant>Pull request
+<variant>Clone
+<variant>Get request
+<variant>Merge
+
+58)A module that is named inventory has a variable that is called devices. After successfully importing the module using import inventory, what is the proper syntax to print the contents of the variable?
+<variant>print(inventory.devices())
+<variant>print(devices)
+<variant>print(inventory["devices"])
+<variant>print(devices())
+<variantright>print(inventory.devices)
+
+59)Which module is used in Ansible to generate text files from Jinja templates?
+<variant>dest
+<variantright>template
+<variant>temp
+<variant>copy
+<variant>source
+
+60)Which option is an open source multivendor SSH Python package?
+<variant>ACI
+<variant>NAPALM
+<variantright>Netmiko
+<variant>Genie
+<variant>Cobra
+
+61)What is the equivalent of a dictionary or hash in YAML?
+<variant>List
+<variantright>Mapping
+<variant>Dictionary
+<variant>Hyphen
+<variant>Sequence
+
+62)Which option is common DevOps tools categories?
+<variantright>continuous integration
+<variant>cloud management
+<variant>service provider
+<variant>prechecks and postchecks
+<variant>only control management
+
+63)The root element in XML data has the xmlns:prod="http://www.cisco.com/ns/" namespace. How can you easily apply the namespace to all elements with the least amount of effort?
+<variant>Using the and syntaxes, apply the namespace to the child and subchild elements.
+<variant>Nothing. The namespace will be applied to all child elements by default.
+<variant>Using the and syntaxes, only apply the namespace to the child elements. Subchild elements inherit it automatically.
+<variantright>Change the namespace type to default.
+<variant>All of them.
+
+64)Which option best describes the reason for using automation tools like Python and Ansible in large enterprise networks?
+<variant>None of them.
+<variant>Obtain information programmatically.
+<variant>Easily configure a networking device.
+<variant>Eliminate the need for the CLI.
+<variantright>Eliminate human error and standardize the configuration while bringing speed and efficiency to network operations.
+
+65)Which statement about the ios_command module is true?
+<variant>It is used to send show commands to devices exclusively.
+<variant>It cannot returns the command response of the command sent to the device.
+<variant>It is used to send configuration commands to devices.
+<variantright>It is used to send operational and show commands to devices.
+<variant>It returns the commands that are sent to the device.
+
+66)Which of the following tools can isolate an operating system and contain all the necessary dependencies used as part of a reproducible environment?
+<variantright>Vagrant
+<variant>Qemu
+<variant>All of them
+<variant>Pipenv
+<variant>Docker
+
+67)Which statement about YANG validators is true?
+<variant>Validators provide a compiled YANG module as a result of validation.
+<variant>Validators provide a parsed YANG module as a result of validation.
+<variant>All of them
+<variantright>Validators provide a list of warnings and errors as a result of validation.
+<variant>Validators provide a list of YANG objects as a result of validation.
+
+68)Which parameter is required when using the template module?
+<variant>none of them
+<variant>template
+<variant>destination
+<variantright>src
+<variant>source
+
+69)What should a user receive when the API call limit for that user has been reached?
+<variantright>429 Too Many Requests
+<variant>408 Request Timeout
+<variant>404 Client side
+<variant>503 Service Unavailable
+<variant>403 Forbidden
+
+70)Which statement about a YANG leaf is true?
+<variant>A leaf describes double points of data.
+<variant>A leaf has no data itself.
+<variantright>A leaf describes a single point of data.
+<variant>A leaf has no value.
+<variant>A leaf describes multiple points of data.
+
+71)Which format is human-friendly in presenting a model in the CLI when working with Pyang?
+<variant>DSDL
+<variant>UML
+<variantright>Tree
+<variant>Flow
+<variant>YIN
+
+72)Which statement best describes ncclient?
+<variant>It is an open-source Python-based NETCONF server.
+<variant>It is an close-source Python-based NETCONF client.
+<variantright>It is an open-source Python-based NETCONF client.
+<variant>It is a Cisco utility for working with RESTCONF.
+<variant>It is an open-source Go-based NETCONF client.
+
+73)Which two of the following options are the main data encoding formats that are commonly used in Application Programming Interfaces?
+<variantright>JSON
+<variant>HTML
+<variant>SQL
+<variant>PDF
+<variant>DOCX
+
+74)What is a Dockerfile used for in Docker?
+<variantright>To build a container image from a set of instructions
+<variant>None of them
+<variant>To deploy a container to a production environment
+<variant>To configure a Docker host machine
+<variant>To manage networking between containers
+
+75)To which YAML value does the following JSON data convert?
+{"inventory": ["csr1kv1", "ios-xe"]}
+<variantright>---
+inventory:
+- csr1kv1
+- ios-xe
+<variant>---
+inventory:
+csr1kv1: ios-xe
+<variant>---
+- inventory
+- csr1kv1
+- ios-xe
+<variant>---
+inventory:
+- csr1kv1:
+<variant>---
+inventory:
+- ios-xe
+
+76)What category of YANG models?
+<variant>IETF models
+<variantright>open models
+<variant>OSI models
+<variant>private models
+<variant>IANA models
+
+77)Which of the following statements about Ansible is TRUE?
+<variant>There are three types of modules defined in Ansible : Core, Extra and Custom.
+<variant>Plays in Ansible contain one or more playbooks.
+<variant>None of them
+<variantright>The unit action in Ansible is called a Task and it is written in YAML.
+<variant>Ansible playbooks are written in JSON.
+
+78)Which of the following is a characteristic of a distributed version control system (VCS)?
+<variant>The system stores only the files that each team member works on.
+<variantright>Every team member has their own complete copy of the project files, and changes are tracked to prevent conflicts.
+<variant>None of them
+<variant>Changes made by one engineer are always compatible with changes made by another engineer.
+<variant>Every team member has access to a central repository to make changes.
+
+79)Which statement regarding the Python YAML module is true?
+<variantright>It is possible to convert a YAML file to the Python list and dictionary data type using the safe_load method.
+<variant>It is possible to convert a YAML file to the JSON data type using the safe_load method.
+<variant>The YAML module no needs to be installed with pip before using.
+<variant>The YAML module needs to be installed with pip before using.
+<variant>It is possible to convert a YAML file only to the Python dictionary data type using the safe_load method.
+
+80)Which Git indicator divides the changes from various branches?
+<variant>////////////
+<variant>+++++++
+<variantright>=======
+<variant><<<<<<< HEAD
+<variant>>>>>>>> dev
+
+81)What is one reason why Simple Network Management Protocol (SNMP) is not an optimal protocol for programmatic network device configuration?
+<variant>SNMP is only used for network monitoring.
+<variant>All of them.
+<variant>Unlike other network automation protocols, SNMP offers no security.
+<variantright>SNMP is not as reliable as other network configuration protocols.
+<variant>SNMP is a new protocol, and many Network Engineers have not worked with it.
+
+82)Which command is used to navigate through Git branches?
+<variant>git check
+<variantright>git checkout
+<variant>git remote
+<variant>git branch
+<variant>git config
+
+83)Which configuration management tool is 100 percent agentless?
+<variantright>Ansible
+<variant>Salt
+<variant>Chef
+<variant>Puppet
+<variant>Sugar
+
+84)Which statement characterize the YANG Suite tool?
+<variant>YANG Suite autogenerates RESTCONF-only request objects for a given model.
+<variantright>YANG Suite autogenerates NETCONF and RESTCONF request objects for a given model.
+<variant>YANG Suite autogenerates NETCONF-only request objects for a given model.
+<variant>YANG Suite offers only a CLI.
+<variant>YANG Suite offers a detailed SQL.
+
+85)Which of the following is used to store the output of a task in a variable?
+<variant>handler
+<variant>command
+<variant>ios_command
+<variantright>register
+<variant>ios_facts
+
+86)ACI is integrated with an SD-WAN controller and provides information on how to prioritize traffic to or from a particular application. Which pair of domains is involved?
+<variantright>enterprise and data center
+<variant>all of them
+<variant>data center and service provider
+<variant>service provider and enterprise
+<variant>data center and security
+
+87)In a NetDevOps CI/CD pipeline, what triggers the deployment of new code to the production network?
+<variant>The creation of a pull request
+<variant>The completion of unit tests
+<variant>The completion of network tests in a simulated environment
+<variantright>The successful testing and approval of a Git pull request
+<variant>All of them
+
+88)Which one example are valid JSON formatted strings in Python?
+<variant>{"vlan_ids":[100,200,300]}
+<variantright>'[["csr1kv1", "cisco"], ["csr1kv1", "cisco"]]'
+<variant>[{"hostname":"csr1kv", "uptime":"184 days"}]
+<variant>““{"vlan_ids":[100,200,300]}””
+<variant>[["csr1kv1", "cisco"], ["csr1kv1", "cisco"]]
+
+89)What is a benefit of a Docker container?
+<variant>Docker containers will run VMs.
+<variant>Docker didn't have containers.
+<variant>Docker containers do not require an operating system.
+<variant>Containers can emulate an entire operating system.
+<variantright>Containers provide application portability and simplify development environments.
+
+90)Which option is type of YANG software tools?
+<variant>None of them
+<variant>All of them
+<variant>YANG modeling
+<variant>YANG profilers
+<variantright>YANG parsers
+
+91)Select the DevOps process in which developers or IT operations teams can programmatically provision and manage the infrastructure stack - such as virtual machines, networks, and connectivity - for a software application.
+<variant>IDaaS
+<variant>PaaS
+<variantright>IaC
+<variant>IaaS
+<variant>SaaS
+
+92)Characteristics of unified threat management (UTM) include all of the following except:
+<variantright>UTM fully integrates all of the security functions installed on the device.
+<variant>Combines security functions such as firewalls, intrusion detection systems (IDS), anti-malware, and data loss prevention (DLP) in a single appliance.
+<variant>None of them
+<variant>UTM can be a convenient solution for small networks.
+<variant>Enabling all of the security functions in a UTM device can have a significant performance impact.
+
+93)Security Operations infrastructure includes security information and event management – SIEM - platform, analysis tools, and SOC engineering.
+<variantright>True
+<variant>False
+
+94)Which IoT technology is backed by ultra-low latency, massive connectivity and scalability for IoT devices, more efficient use
+<variant>6G
+<variantright>5G
+<variant>2G
+<variant>3G
+<variant>4G
+
+95)Select True or False for the following statement: PKI systems are based on public-key cryptosystems and include digital certificates and certificate authorities .
+<variant>False
+<variantright>True
+
+96)Select the type of cybersecurity solution or feature that discovers threats by identifying activity that deviates from a baseline.
+<variant>Integrated development environment - IDE
+<variantright>User and entity behavior analytics - UEBA
+<variant>Dynamic User List - DUL
+<variant>Software configuration management - SCM
+<variant>Zero Trust Network Access - ZTNA
+
+97)Platform as a Service - PaaS – is best described as:
+<variant>An underlying network infrastructure that virtualizes physical computing resources, data partitioning, scaling, security, backup.
+<variantright>An online space where customers can develop, run, and manage applications without the complexity of building and maintaining the infrastructure typically associated with developing and launching an app.
+<variant>A licensing and delivery model in which software is licensed on a subscription basis and is centrally hosted.
+<variant>All of them
+<variant>None of them
+
+98)Which of the following are limitations of Zero Trust Network Access 1?
+<variant>Secures everything
+<variant>Adheres to the principles of Least Privileged Access
+<variantright>Doesn't protect data
+<variant>Secures all apps
+<variant>Protect data
+
+99)True or False. Most Botnets are designed to withstand the loss of a command and control - CnC - server, meaning that the entire Botnet infrastructure must be disabled almost simultaneously.
+<variantright>True
+<variant>False
+
+100)PCI DSS is mandated and administered by the:
+<variant>United Nations - UN
+<variantright>PCI Security Standards Council - SSC
+<variant>European Union - EU
+<variant>None of them
+<variant>U.S. Federal Government
+
+101)True or False. An effective security strategy is to deploy Perimeter-Based Network defenses, where countermeasures are defined at a handful of well-defined ingress/egress points to the network. You can then assume that everything on the internal network can be trusted.
+<variant>True
+<variantright>False
+
+102)Effective LLM data policies and file plans should include change management and _________ controls.
+<variant>retention
+<variant>all of them
+<variant>expiration
+<variant>none of them
+<variantright>version
+
+103)Which SecOps Improve function is rooted in revisiting prior incidents and asking how these incidents can be better prevented or mitigated in the future?
+<variant>Process Improvement
+<variantright>Capability Improvement
+<variant>Event
+<variant>Quality Review
+<variant>Process Reset
+
+104)Which SOC function allows for accelerated incident response through the execution of standardized and automated playbooks that work upon inputs from security technology and other data flows?
+<variant>SOLAR
+<variant>DLP
+<variantright>SOAR
+<variant>SIEM
+<variant>EDR
+
+105)On the NGFW, which type of User-ID technique can be configured to probe Microsoft Windows servers for active network sessions of a user?
+<variant>None of them
+<variantright>Server Probing
+<variant>Client Probing
+<variant>Connection Probing
+<variant>Internet Probing
+
+106)What is the decimal equivalent of 1110?
+<variant>10
+<variant>16
+<variant>12
+<variant>8
+<variantright>14
+
+107)Which technique is NOT used to break the command and control – CnC - phase of the Cyber Kill Chain®?
+<variant>None of them
+<variant>DNS sinkholing
+<variantright>Vulnerability and Patch Management
+<variant>Blocking outbound traffic to known malicious sites and IP addresses
+<variant>DNS poisoning
+
+108)How does automation in SecOps configuration contribute to faster incident response readiness?
+<variant>By focusing solely on configuring preventative controls, thus eliminating incidents.
+<variant>By automatically resolving all detected incidents without human intervention.
+<variant>By ensuring consistent application of baseline security policies and reducing human error in repetitive setup tasks.
+<variant>By significantly reducing the number of security alerts generated.
+<variantright>By pre-configuring response actions and playbooks in SOAR platforms based on defined security policies, allowing for quicker activation during an incident.
+
+109)True or False. The Cyber-Attack Lifecycle framework is a five-step process that an attacker can implement in order to attack a network.
+<variantright>False
+<variant>True
+
+110)At which OSI layer does the PDU contain sequence and acknowledgement numbers?
+<variant>2
+<variant>1
+<variantright>4
+<variant>5
+<variant>3
+
+111)Which Prisma Access SASE capability can be used to block inappropriate content - such as pornography and gambling - or websites that businesses simply don’t want users accessing while at work, such as streaming services like Netflix.
+<variant>Zero Trust Network Access - ZTNA
+<variant>Virtual Private Network - VPN
+<variantright>Secure Web Gateway - SWG
+<variant>Data Loss Prevention - DLP
+<variant>Software as a Service - SaaS
+
+112)What type of attack is intended to rapidly cause damage to the victim's network and system infrastructure, as well as their business and reputation?
+<variant>None of them
+<variantright>Distributed Denial of Service - DDoS
+<variant>Social Engineering Attack
+<variant>Reconnaissance Attack
+<variant>Man in the Middle Attack - MITM
+
+113)Which of the following is not a benefit of implementing a Zero-Trust network?
+<variant>Improved ability to securely enable transformative IT initiatives.
+<variant>Greater efficiency for achieving and maintaining compliance with security and privacy mandates.
+<variant>All of them.
+<variant>Clearly improved effectiveness in mitigating data loss with visibility and safe enablement of applications.
+<variantright>Higher total cost of ownership – TCO - with a consolidated and fully integrated security operating platform.
+
+114)Which cloud native technology balances separation, excellent compatibility with existing apps, and a high degree of operational control with good density potential and easy integration into software development flows?
+<variant>Saas
+<variant>Serverless
+<variant>Caas
+<variantright>Containers
+<variant>Thin VMs
+
+115)A lower ____________ parameter can reduce LLM hallucinations.
+<variant>expiration
+<variant>accuracy
+<variant>coherence
+<variant>consistency
+<variantright>temperature
+
+116)Which consideration is not associated with secure virtualization?
+<variantright>Hypervisor Sprawl
+<variant>All of them
+<variant>Dormant VMs
+<variant>Intra-VM Communication
+<variant>Hypervisor Vulnerabilities
+
+117)Select True or False for the following statement. Packet-Filtering Firewalls operate at Layer 3 (network layer) of the Open Systems Interconnection (OSI) reference model.
+<variantright>True
+<variant>False
+
+118)Which control point in a Zero-Trust Model scans all content for malicious activity and data theft?
+<variant>Access
+<variant>None of them
+<variant>Device/Workload
+<variantright>Transaction
+<variant>Identity
+
+119)The term for LLM generated text that is not logically consistent with input, but still sounds plausible to a human reader is _____________.
+<variant>parallel assumption
+<variant>facsimile
+<variant>neural cross-connect
+<variant>overreliance
+<variantright>hallucination
+
+120)______________ are forms of digitally altered media that use AI to create believable messages engineered to encourage people to provide access to information or systems they would otherwise protect.
+<variantright>Deepfakes
+<variant>Supervised learning
+<variant>Rogue Agents
+<variant>Altered Learning Agents - AGAs
+<variant>Mirror transformers
+
+121)Which Wildfire verdict indicates no security risk but might display obtrusive behavior - for example, adware, spyware, and browser helper objects?
+<variant>DDoS
+<variant>Malware
+<variantright>Grayware
+<variant>Phishing
+<variant>Benign
+
+122)The first phase of implementing security in virtualized data centers consists of:
+<variant>None of them
+<variantright>Consolidating servers within trust levels
+<variant>Implementing a dynamic computing fabric
+<variant>Consolidating servers across trust levels
+<variant>Selectively virtualizing network security functions
+
+123)Which cloud computing deployment model is used exclusively by a single organization?
+<variant>Management
+<variant>Public
+<variant>Community
+<variantright>Private
+<variant>Hybrid
+
+124)Which cybersecurity regulation strengthens data protection for European Union - EU - residents and addresses the export of personal data outside the EU?
+<variant>Critical Infrastructure Protection - CIP
+<variant>Payment Card Industry Data Security Standard - PCI DSS
+<variant>North American Electric Reliability Corporation - NERC
+<variant>Canada Personal Information Protection and Electronic Documents Act - PIPEDA
+<variantright>General Data Protection Regulation - GDPR
+
+125)HTTPS interacts with which OSI layer?
+<variant>Data Link
+<variant>Session
+<variant>Transport
+<variant>Physical
+<variantright>Application
+
+126)Which SecOps element includes external functions to help achieve goals?
+<variant>Business
+<variantright>Interfaces
+<variant>People
+<variant>Event
+<variant>Visibility
+
+127)Which Linux command gives you extensive help on how to use a command?
+<variant>guide
+<variant>more
+<variant>help
+<variantright>man
+<variant>help
+
+128)DevSecOps, Development and Operations, teams meet regularly, share analytics, and co-own projects from beginning to end.
+<variantright>True
+<variant>False
+
+129)Data that moves in and out of the virtualized environment from the host network or a corresponding traditional data center is also known as:
+<variant>East-West
+<variant>Unknown
+<variant>South-West
+<variant>North-East
+<variantright>North-South
+
+130)Which of the following is NOT a strength of Prisma Access - SASE cloud-delivered management?
+<variant>All of them
+<variant>Flexible Management Options
+<variant>Visibility Into the Management Options
+<variant>Continuous Configuration Assessment
+<variantright>Rapid Application Development
+
+131)Which term refers to stripping header information as a PDU is passed from one layer to a higher layer?
+<variant>Encapsulation
+<variant>Labeling
+<variant>Packetization
+<variantright>De-encapsulation
+<variant>None of them
+
+132)The concept of "shifting left" is most closely associated with which methodology?
+<variant>ITIL Service Management
+<variant>Waterfall development
+<variant>Cloud-Protection
+<variant>Traditional SecOps
+<variantright>DevSecOps
+
+133)Which Prisma SaaS applications are allowed because of a legitimate business need, with restrictions, but not provided by IT?
+<variant>Visible
+<variant>Sanctioned
+<variant>Unsanctioned
+<variant>Security
+<variantright>Tolerated
+
+134)Which Secure the Enterprise network security management technology enables centralized control, log collection, and policy workflow automation across all your next-generation firewalls (scalable to tens of thousands of firewalls:from a single pane of glass?
+<variant>VM Series Firewall
+<variant>Next Generation Firewall
+<variant>Prisma Cloud
+<variantright>Panorama
+<variant>Subscription Services
+
+135)Select True or False - Zero Trust eliminates Implicit Trust
+<variant>False
+<variantright>True
+
+136)Select True or False - Zero Trust is intended to remedy the deficiencies of perimeter-centric strategies.
+<variant>False
+<variantright>True
+
+137)True or False. A vulnerability is a small piece of software code, part of a malformed data file, or a sequence – string - of commands created by an attacker to cause unintended or unanticipated behavior in a system or software.
+<variant>True
+<variantright>False
+
+138)Which remediation endpoint action disables all network access on compromised endpoints except for traffic to the Cortex XDR management console, preventing these endpoints from communicating with and potentially infecting other endpoints?
+<variantright>Isolate Endpoints
+<variant>Quarantine Files
+<variant>Block Executions
+<variant>Automated response
+<variant>Terminate Processes
+
+139)True of False. The principle of least privilege in network security requires that only the permission or access rights necessary to perform an authorized task is denied.
+<variant>True
+<variantright>False
+
+140)Which Prisma Access Architecture Layer provides SD-WAN, VPN, ZTNA, and QoS capabilities?
+<variant>Zero Trust Network Access
+<variantright>Network-as-a-service
+<variant>Management
+<variant>Public Cloud
+<variant>Security-as-a-service
+
+141)Select the phrase below that best fills in the blank in the following sentence - A successful SASE deployment employs a ____________________ approach, as it services a company's need to provide application resources for a hybrid work demand.
+<variantright>cloud first
+<variant>restricted
+<variant>mobile
+<variant>mobility
+<variant>proprietary
+
+142)Sanctioned SaaS applications fulfill a legitimate business need, but certain usage restrictions may be necessary to reduce risk.
+<variantright>False
+<variant>True
+
+143)The CI/CD pipeline integrates Development and Operations teams to improve productivity by automating infrastructure and workflows as well as continuously measuring application performance.
+<variantright>True
+<variant>False
+
+144)An IPv6 address is structured with how many bits?
+<variant>32
+<variantright>128
+<variant>1024
+<variant>256
+<variant>64
+
+145)Which VPN technology is currently considered the preferred method for securely connecting a remote endpoint device back to an enterprise network?
+<variant>Internet Protocol Security - IPSEC
+<variant>None of them
+<variantright>Secure Socket Layer - SSL
+<variant>Point-to-point Tunneling protocol - PPTP
+<variant>Secure Socket tunneling protocol - SSTP
+
+146)Which of the following are not examples of an endpoint?
+<variant>Point of Sale Terminal - POS
+<variant>Desktop
+<variantright>None of them
+<variant>Smartphone
+<variant>Mainframe
+
+147)Which SOC tool allows an organization to define incident analysis and response procedures in a digital workflow format.
+<variant>DLP
+<variant>SOLAR
+<variantright>SOAR
+<variant>EDR
+<variant>SIEM
+
+148)True or False. Someone with limited hacking and/or programming skills that uses malicious programs (malware:written by others to attack a computer or network is known as a newbie.
+<variant>True
+<variantright>False
+
+149)Which layer of the hierarchical networking model is responsible for high-speed routing and switching? Routers and switches at this layer are designed for high-speed packet routing and forwarding.
+<variant>Distribution
+<variant>Server
+<variant>Access
+<variant>Internet
+<variantright>Core
+
+150)Which subnetwork is 192.168.25.50/28 on?
+<variant>192.168.25.64
+<variant>192.168.25.0
+<variant>192.168.25.50
+<variant>192.168.0.0
+<variantright>192.168.25.48
+
+151)The term “cloud native” refers to an approach to building and running applications that takes full advantage of a cloud computing delivery model instead of an on-premises data center.
+<variantright>True
+<variant>False
+
+152)LLM supervised learning requires _____________.
+<variantright>data labels and classifications
+<variant>bias
+<variant>prompts
+<variant>natural language
+<variant>transformers
+
+153)Which of the following is NOT one of the 10 Tenets of an Effective SASE Solution?
+<variant>Agility
+<variant>None of them
+<variantright>Complexity
+<variant>Monitoring and Reporting
+<variant>Cost Reduction
+
+154)The cloud computing service model in which a provider’s applications run on a cloud infrastructure and the consumer does not manage or control the underlying infrastructure is known as:
+<variant>Identity as a Service
+<variantright>Software as a Service
+<variant>Infrastructure as a Service
+<variant>Desktop as a Service
+<variant>Platform as a Service
+
+155)Which Cortex XDR WIldfire analysis technique detonates previously unknown submissions in a custom- built, evasion-resistant virtual environment to determine real-world effects and behavior?
+<variantright>Dynamic
+<variant>Data Lake
+<variant>Virtual
+<variant>Bare-Metal
+<variant>Static
+
+156)SOC playbooks coordinate across technologies, security teams, and external users for centralized data visibility and action.
+<variantright>True
+<variant>False
+
+157)Which Security Operating Platform capability supports a coordinated security platform that accounts for the full scope of an attack, across the various security controls that compose the security posture. This allows organizations to quickly identify and block known threats.
+<variant>Reduce the attack surface.
+<variantright>Prevent all known threats, fast.
+<variant>None of them.
+<variant>Full Visibility.
+<variant>Detect and prevent new, unknown threats with automation.
+
+158)Which security-as-a-service layer in Prisma Access SASE capability provides visibility into SaaS application usage, understands where their sensitive data resides, enforces company policies for user access, and protects their data from hackers.
+<variant>Data Loss Prevention - DLP
+<variant>Secure Web Gateway - SWG
+<variantright>Cloud Access Security Broker - CASB
+<variant>Threat Prevention
+<variant>Access management
+
+159)Which application identification technique determines whether the initially detected application protocol is the "real one" or if it is being used as a tunnel to hide the actual application - for example, _Tor _might run inside HTTPS.
+<variant>Application signatures
+<variantright>Application protocol decoding
+<variant>Application protocol detection and decryption
+<variant>Application protocol decryption
+<variant>Heuristics
+
+160)Which of the following are not important characteristics and capabilities of advanced malware?
+<variantright>None of them
+<variant>Hiding techniques such as polymorphism and metamorphism
+<variant>Hiding techniques such as obfuscation
+<variant>Distributed, fault-tolerant architecture
+<variant>Multi-functionality
+
+161)Which of the following statements is the best way to describe Zero Trust?
+<variant>Never Trust - Never Verify
+<variantright>Never Trust - Always Verify
+<variant>Always Trust - Always Verify
+<variant>Zero Trust endpoint applications are automatically verified
+<variant>Always Trust - Never Verify
+
+162)Which SecOps Investigate function provides the data needed to perform the different types of investigation from severity triage to detailed analysis and hunting?
+<variantright>Forensics and Telemetry
+<variant>Processes
+<variant>Detailed Analysis
+<variant>Breach Response
+<variant>Change Control
+
+163)Which SecOps Identify function defines the event prioritization based on impact to the business to help guide the analyst’s actions through the incident response lifecycle?
+<variant>Content Engineering
+<variant>Investigate
+<variantright>Severity Triage
+<variant>Initial Research
+<variant>Escalation Process
+
+164)Identify the broadcast address from the following.
+<variant>192.168.0.255/16
+<variant>214.19.21.255/14
+<variantright>192.168.12.127/25
+<variant>10.24.36.48/28
+<variant>23.45.78.34/51
+
+165)Which Prisma Access capability offers simplified workflows with secure out-of-the-box configurations?
+<variantright>Cloud Management
+<variant>Best-in-Class-Security
+<variant>Security Protection
+<variant>Identity Security
+<variant>Access and Protection
+
+166)Which tenet is a core component of SASE, creating a single platform for administrators to manage security controls for all application types?
+<variant>Data Loss Prevention - DLP
+<variant>Software Defined - Wide Area Network - SD-WAN
+<variant>Autonomous Digital Experience Monitoring - ADEM
+<variantright>Cloud Access Security Broker - CASB
+<variant>Zero Trust Network Access - ZTNA
+
+167)Which OSI layer is responsible for setting up, maintaining, and ending ongoing information exchanges across a network?
+<variant>3
+<variant>7
+<variantright>5
+<variant>4
+<variant>6
+
+168)Which of the following would NOT be an element for discussion in a Prisma Access SASE design review?
+<variant>None of them
+<variant>Service Connections
+<variant>Authentication Capabilities
+<variant>Default Routes
+<variantright>Website Enrollments
+
+169)Which area network separates the control and management processes from the underlying networking hardware, making them available as software that can be easily configured and deployed?
+<variant>VLAN
+<variant>LAN
+<variantright>SD-WAN
+<variant>CAN
+<variant>WAN
+
+170)Which key capability of Cortex Cloud identity security decouples workload identity from IP addresses?
+<variant>UEBA
+<variantright>Machine Identity
+<variant>IAM Security
+<variant>KFU
+<variant>Access Management
+
+171)The cloud computing service model in which a provider’s applications run on a cloud infrastructure and the consumer does not manage or control the underlying infrastructure is known as:
+<variant>Identity as a Service -IDaaS
+<variantright>Software as a Service - SaaS
+<variant>Platform as a Service - PaaS
+<variant>None of them
+<variant>Infrastructure as a Service - IaaS
+
+172)One problem with LLMs is _____________ , which can result from model training associating data with a particular demographic.
+<variantright>bias
+<variant>hallucination
+<variant>overreliance
+<variant>manipulation
+<variant>facsimile
+
+173)What is one significant benefit of automating the implementation of security controls?
+<variant>The physical layout and ergonomics of the SOC workspace.
+<variantright>Enhanced scalability, allowing security configurations to be rapidly deployed and updated across a growing and dynamic IT environment.
+<variant>The elimination of compliance requirements.
+<variant>Making the security configuration less flexible to changes.
+<variant>A reduction in the variety of security tools needed.
+
+174)True or False. The Security Operating Platform consists of a tightly integrated system of components and services, including a partner ecosystem, that delivers consistent security across the network, endpoints, and cloud.
+<variant>False
+<variantright>True
+
+175)Which of the following best describes the "People" pillar in SOC operations?
+<variant>The end-users whose activity the SOC monitors.
+<variant>The vendors who supply security tools to the SOC.
+<variantright>The skilled cybersecurity professionals (analysts, engineers, managers: responsible for executing SOC functions, their expertise, and ongoing training.
+<variant>All of them
+<variant>The individuals responsible for the physical security of the SOC facility.
+
+176)A Zero Trust network security model is based on which of the following security principles?
+<variant>Due Diligence
+<variantright>Least privilege
+<variant>Negative Control
+<variant>Logic Bomb
+<variant>Non-repudiation
+
+177)What is the primary advantage of leveraging automation and AI for SecOps configuration and implementation?
+<variantright>To free up skilled security personnel from repetitive, manual tasks, allowing them to focus on more strategic initiatives, threat hunting, and complex incident analysis.
+<variant>To increase the complexity of the security stack.
+<variant>To ensure that security configurations are never changed once implemented.
+<variant>To make the SecOps team smaller by replacing most human roles.
+<variant>None of them
+
+178)In the serverless model, applications rely on managed services that abstract away the need to manage, patch, and secure infrastructure and virtual machines.
+<variant>False
+<variantright>True
+
+179)Which SASE tenet provides segment-wise insights across the entire service delivery path, allowing real and synthetic traffic analysis that enables organizations to proactively drive remediation of digital experience problems?
+<variant>Zero Trust Network Access - ZTNA
+<variantright>Autonomous Digital Experience Monitoring - ADEM
+<variant>Cloud Access Security Broker - CASB
+<variant>Software Defined - Wide Area Network - SD-WAN
+<variant>Secure Web Gateway - SWG
+
+180)Which Security Operating Platform capability allows organizations to exert positive control based on applications, users, and content, with support for open communication, orchestration, and visibility?
+<variant>Detect and prevent new, unknown threats with automation
+<variant>Provide full visibility
+<variantright>Reduce the attack surface
+<variant>Prevent all known threats, fast
+<variant>None of them
+
+181)GKE has logging and monitoring functions built in.
+<variant>False
+<variantright>True
+
+182)You are a cloud engineer at Cymbal Bank. You need to share the auditing and compliance standards with your CTO that cover controls over financial reporting and both public and private controls over security, availability, and confidentiality. Which compliance standard covers this?
+<variant>TCP IP
+<variant>GDPR
+<variantright>SOX
+<variant>FIPs 140-2
+<variant>PCI-DSS
+
+183)What is the primary benefit to a Google Cloud customer of using resources in several zones within a region?
+<variant>For expanding services to customers in new areas
+<variantright>For improved fault tolerance
+<variant>For centralized management and administrative control over all resources in a region
+<variant>For getting discounts on other zones
+<variant>For better performance
+
+184)Which ONE of the following statements is TRUE when discussing the SSL capabilities of Google Cloud Load Balancer?
+<variant>You must use one of the 3 pre-configured “Google-managed profiles” to specify the level of compatibility appropriate for your application.
+<variant>Google Cloud Load Balancers require, and will only accept, a Google-managed SSL Cert.
+<variant>If no SSL policy is set, the SSL policy is automatically set to the most constrained policy, which is RESTRICTED.
+<variant>None of them
+<variantright>The Google-managed profile, COMPATIBLE, allows clients which support out-of-date SSL features.
+
+185)To set up hybrid deployments for DNS resolution, which type of DNS policy should you use?
+<variantright>Server policy
+<variant>Routing policy
+<variant>All of them
+<variant>Traffic policy
+<variant>Response policy
+
+186)Which ONE of the following statement is TRUE regarding regulatory compliance on Google Cloud?
+<variant>None of them
+<variant>Proper configuration of encryption and firewalls is the only requirement for achieving regulatory compliance.
+<variant>Google has no plans at this time to expand its already-extensive portfolio of regulatory compliance certifications.
+<variant>Contacting your regulatory compliance certification agency is the only way to find out whether Google currently supports that particular standard.
+<variantright>Google's Cloud products regularly undergo independent verification of security, privacy, and compliance controls.
+
+187)You are an administrator for Cymbal Bank’s Mobile Development Team. You want to control how long different users can access the Google Cloud console, the Cloud SDK, and any applications that require user authorization for Google Cloud scopes without having to reauthenticate. More specifically, you want users with elevated privileges (project owners and billing administrators) to reauthenticate more frequently than regular users at the organization level. What should you do?
+<variantright>In the Admin console, select Google Cloud session control and set a reauthentication policy that requires reauthentication. Choose the reauthentication frequency from the drop-down list.
+<variant>Create a custom role for project owners and billing administrators at the organization level in the Google Cloud console. Add the reauthenticationRequired permission to this role. Assign this role to each project owner and billing administrator.
+<variant>Create a custom role for project owners and billing administrators at the organization level in the Google Cloud console. Add the reauthenticationRequired permission to this role. Create a Google Group that contains all billing administrators and project owners. Apply the custom role to the group.
+<variant>Navigate to IAM in the Google Cloud Console, assign a custom IAM policy to project owners and billing administrators that specifies a reauthentication frequency, and apply it at the organization level.
+<variant>Open all Google Cloud projects that belong to Cymbal Bank’s Mobile Development team. Find each project’s Google Cloud session control setting, and configure a reauthentication policy that requires reauthentication. Choose the reauthentication frequency from the drop-down list.
+
+188)In the Network Connectivity Center, what are the two main types of spokes that can be connected to a hub?
+<variant>Global spokes and Hybrid spokes
+<variant>Regional spokes and Global spokes
+<variant>VPC spokes and Global spokes
+<variant>None of them
+<variantright>VPC spokes and Hybrid spokes
+
+189)Which ONE of the following is IAM Objects that can be used to organize resources in Google Cloud?
+<variant>Container
+<variantright>Project
+<variant>Bucket
+<variant>Role
+<variant>Member
+
+190)You want to improve network performance. You are not comfortable using the public internet to route traffic. Which service tier is the best fit?
+<variant>Free version
+<variant>Pro version
+<variant>Prime tier
+<variant>Standard tier
+<variantright>Premium tier
+
+191)Which IAM role contains permissions to create, modify, and delete networking resources, except for firewall rules and SSL certificates?
+<variant>Security viewer
+<variant>Network viewer
+<variant>Security administrator
+<variant>Network operator
+<variantright>Network administrator
+
+192)Cymbal Bank experienced a recent security issue. A rogue employee with admin permissions for Compute Engine assigned existing Compute Engine users some arbitrary permissions. You are tasked with finding all these arbitrary permissions. What should you do to find these permissions most efficiently?
+<variant>Use Event Threat Detection and configure Continuous Exports to filter and write only Firewall logs to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by evasion: Iam, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>All of them
+<variantright>Use Event Threat Detection and trigger the IAM Anomalous grants detector. Publish results to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by category: iam, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>Use Event Threat Detection and trigger the IAM Anomalous Grant detector. Publish results to Cloud Logging. In the Security Command Center, select Cloud Logging as the source, filter by category: anomalies, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>Use Event Threat Detection and configure Continuous Exports to filter and write only Firewall logs to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by category: anomalies, and sort to find the attack time window. Click on Evasion: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+
+193)What feature will allow Cymbal Bank to delete or change the storage class of objects in Cloud Storage buckets?
+<variant>Object versioning
+<variantright>Lifecycle management rules
+<variant>Rotation periods
+<variant>Use signed URLs to temporarily grant access to objects, and manually delete or change storage class after access
+<variant>Retention policies
+
+194)What is the primary purpose of Packet Mirroring in network security?
+<variantright>To create a duplicate copy of network traffic for analysis.
+<variant>None of them
+<variant>To redirect traffic to a different network interface.
+<variant>To encrypt network traffic for privacy.
+<variant>To filter out unwanted traffic from a network.
+
+195)Which feature of Google Cloud will Cymbal Bank use to prevent unauthorized container images from being deployed into production environments?
+<variantright>Binary Authorization
+<variant>VPN
+<variant>Cloud Monitoring
+<variant>Audit logs
+<variant>Cloud Build
+
+196)The loan application from Cymbal Bank’s lending department collects credit reports that contain credit payment information from customers. According to bank policy, the PDF reports are stored for six months in Cloud Storage, and access logs for the reports are stored for three years. You need to configure a cost-effective storage solution for the access logs. What should you do?
+<variant>Set up a logging export dataset in BigQuery to collect data from Cloud Logging and the Security Command Center. Create table expiry rules to delete logs after three years.
+<variant>Set up a logging export dataset in BigQuery to collect data from Cloud Logging and Cloud Monitoring. Create table expiry rules to delete logs after three years.
+<variant>None of them
+<variantright>Set up a logging export bucket in Cloud Storage to collect data from Cloud Audit Logs. Configure object lifecycle management rules to delete logs after three years.
+<variant>Set up a logging export bucket in Cloud Storage to collect data from the Security Command Center. Configure object lifecycle management rules to delete logs after three years.
+
+197)Order these IAM role types from broadest to finest-grained.
+<variant>Predefined roles, custom roles, basic roles
+<variantright>Basic roles, predefined roles, custom roles
+<variant>Custom roles, basic roles, predefined roles
+<variant>Custom roles, predefined roles, basic roles
+<variant>Predefined roles, basic roles, custom roles
+
+198)Why might a Google Cloud customer use resources in several regions around the world?
+<variant>To earn discounts
+<variant>To offer localized application versions in different regions
+<variant>For improved fault tolerance
+<variantright>To bring their applications closer to users around the world, and for improved fault tolerance
+<variant>To improve security
+
+199)Which of the following best practices help optimize load balancing cost?
+<variant>Overprovisioning load balancer resources to handle peak traffic loads.
+<variant>All of them
+<variantright>Implementing a caching layer with a content delivery network (CDN).
+<variant>Selecting the most expensive load balancer type for maximum performance.
+<variant>Ignoring load balancer health checks to avoid additional API calls.
+
+200)Which ONE of the following vulnerability is scanned for when you use Web Security Scanner?
+<variant>User data in images.
+<variant>Insecure logins.
+<variantright>Mixed content.
+<variant>All of them
+<variant>Personalized data in object names.
+
+201)Why would a customer consider the Coldline storage class?
+<variantright>To save money on storing infrequently accessed data.
+<variant>To store high-performance, low-latency data.
+<variant>To save money on storing frequently accessed data.
+<variant>To use the Coldline Storage API.
+<variant>To improve security.
+
+202)Cymbal Bank has suffered a remote botnet attack on Compute Engine instances in an isolated project. The affected project now requires investigation by an external agency. An external agency requests that you provide all admin and system events to analyze in their local forensics tool. You want to use the most cost-effective solution to enable the external analysis. What should you do?
+<variantright>Use Cloud Audit Logs. Filter Admin Activity audit logs for only the affected project. Use a Pub/Sub topic to stream the logs from Cloud Audit Logs to the external agency’s forensics tool.
+<variant>Use Event Threat Detection. Trigger the IAM Anomalous Grant detector to detect all admins and users with admin or system permissions. Export these logs to the Security Command Center. Give the external agency access to the Security Command Center.
+<variant>Use Cloud Monitoring and Cloud Logging. Filter Cloud Monitoring to view only system and admin logs. Expand the system and admin logs in Cloud Logging. Use Pub/Sub to export the findings from Cloud Logging to the external agency’s forensics tool or storage.
+<variant>None of them
+<variant>Use the Security Command Center. Select Cloud Logging as the source, and filter by category: Admin Activity and category: System Activity. View the Source property of the Finding Details section. Use Pub/Sub topics to export the findings to the external agency’s forensics tool.
+
+203)What is a Kubernetes pod?
+<variant>A group of clusters
+<variant>A group of nodes
+<variant>A group of VMs
+<variant>A group of applications
+<variantright>A group of containers
+
+204)How does VPC Peering exchange routing information between two peered VPCs?
+<variant>It uses Border Gateway Protocol (BGP) to dynamically exchange routes.
+<variant>None of them
+<variant>It relies on the default route table to forward traffic between the VPCs.
+<variantright>It automatically discovers and propagates routes through the Google Cloud Router.
+<variant>It requires manual configuration of static routes in each VPC's route table.
+
+205)What is the correct use case for Cloud Storage?
+<variant>None of them
+<variant>Cloud Storage is well suited to providing data warehousing services.
+<variantright>Cloud Storage is well suited to providing durable and highly available object storage.
+<variant>Cloud Storage is well suited to providing the root file system of a Linux virtual machine.
+<variant>Cloud Storage is well suited to providing RDBMS services.
+
+206)Cymbal Bank has a Cloud SQL instance that must be shared with an external agency. The agency’s developers will be assigned roles and permissions through a Google Group in Identity and Access Management (IAM). The external agency is on an annual contract and will require a connection string, username, and password to connect to the database. How would you configure the group’s access?
+<variant>None of them
+<variant>Use Secret Manager. Use the resource attribute to set a key-value pair with key as duration and values as expiry period one year from now. Add secretmanager.viewer role for the group that contains external developers.
+<variant>Use Secret Manager for the connection string and username, and use Cloud Key Management Service for the password. Use tags to set the expiry period to the timestamp one year from now. Add secretmanager.secretVersionManager and secretmanager.secretAccessor roles for the group that contains external developers.
+<variant>Use Cloud Key Management Service. Use the destination IP address and Port attributes to provide access for developers at the external agency. Remove the IAM access after one year and rotate the shared keys. Add cloudkms.cryptoKeyEncryptorDecryptor role for the group that contains the external developers.
+<variantright>Use Secret Manager. Use the duration attribute to set the expiry period to one year. Add the secretmanager.secretAccessor role for the group that contains external developers.
+
+207)Cymbal Bank needs to statistically predict the days customers delay the payments for loan repayments and credit card repayments. Cymbal Bank does not want to share the exact dates a customer has defaulted or made a payment with data analysts. Additionally, you need to hide the customer name and the customer type, which could be corporate or retail. How do you provide the appropriate information to the data analysts?
+<variant>Generalize all dates to year and month with date shifting. Use a predefined infoType for customer name. Use a custom infoType for customer type with regular expression.
+<variant>None of them
+<variantright>Generalize all dates to year and month with date shifting. Use a predefined infoType for customer name. Use a custom infoType for customer type with a custom dictionary.
+<variant>Generalize all dates to year and month with bucketing. Use the built-in infoType for customer name. Use a custom infoType for customer type with a custom dictionary.
+<variant>Generalize all dates to year and month with bucketing. Use the built-in infoType for customer name. Use a custom infoType for customer type with regular expression.
+
+208)You are designing a Google Cloud network for a large financial services company with strict security requirements. The network needs to isolate sensitive customer data from other resources and limit communication between specific network segments. Which of the following network topologies would be most suitable for this scenario?
+<variantright>Gated ingress and egress
+<variant>Tree
+<variant>Hub-and-spoke
+<variant>Mesh
+<variant>Mirrored
+
+209)How will Cymbal Bank be able to determine who performed a particular administrative action and when?
+<variant>VPC service controls
+<variant>VPC flow logs
+<variantright>Audit logs
+<variant>Cloud Monitoring
+<variant>Binary Authorization
+
+210)Which tool will Cymbal Bank use to synchronize their identities from their on-premise identity management system to Google Cloud?
+<variant>Active Directory
+<variant>Service Accounts
+<variantright>Google Cloud Directory Sync
+<variant>Google Cloud Identity Synchronization Tool (GCSync)
+<variant>Cloud Identity
+
+211)Why might a Google Cloud customer choose to use Cloud Run functions?
+<variantright>Their application contains event-driven code that they don't want to provision compute resources for.
+<variant>Their application has a legacy monolithic structure that they want to separate into microservices.
+<variant>Cloud Run functions is a free service for hosting computer operations.
+<variant>Cloud Run functions are specifically designed for long-running tasks and batch processing.
+<variant>Cloud Run functions are the primary way to run C++ applications in Google Cloud.
+
+212)You are designing a web application for Cymbal Bank so that customers who have credit card issues can contact dedicated support agents. Customers may enter their complete credit card number when chatting with or emailing support agents. You want to ensure compliance with PCI-DSS and prevent support agents from viewing this information in the most cost-effective way. What should you do?
+<variant>Use customer-supplied encryption keys (CSEK) and Cloud Key Management Service (KMS) to detect and encrypt sensitive information.
+<variant>Use customer-managed encryption keys (CMEK) and Cloud Key Management Service (KMS) to detect and encrypt sensitive information.
+<variant>Detect sensitive information with Cloud Natural Language API.
+<variantright>Implement Cloud Data Loss Prevention using its REST API.
+<variant>None of them
+
+213)How can you avoid hallucinations when using a large language model?
+<variant>Train the model to operate with very few constraints.
+<variantright>Train the model on a clean, curated dataset.
+<variant>None of them
+<variant>Do not add any context to your prompts.
+<variant>Train the LLM on a smaller dataset.
+
+214)You have recently joined Cymbal Bank as a cloud engineer. You created a custom VPC network, selecting to use the automatic subnet creation mode and nothing else. The default network still exists in your project. You create a new Linux VM instance and select the custom VPC as the network interface. You try to SSH into your instance, but you are getting a “connection failed” error. What answer best explains why you cannot SSH into the instance?
+<variant>You did not assign an external IP address to your Linux VM. Since your custom VPC network does not provide any external IPs by default, you cannot SSH into the instance.
+<variant>You should have deleted the default network. When you have multiple VPCs in your project, Compute Engine can’t allow you to connect because overlapping IP ranges prevent the API from establishing a root connection.
+<variant>You should have used the default network when setting up your instance. While custom networks support instance creation, they should only be used for internal communication.
+<variant>You should have used custom subnet creation mode. Since the default VPC still exists, automatic mode created subnets in the same regions, which led to overlapping IP addresses.
+<variantright>You did not set up any firewall rules on your custom VPC network. While the default VPC comes with a predefined firewall rule that allows SSH traffic, these need to be added to any custom VPCs.
+
+215)When you use the internal IP address of the forwarding rule to specify an internal Network Load Balancer next hop, the load balancer can only be:
+<variant>None of them
+<variant>In the same subnet as the next hop route or a Shared VPC network.
+<variant>In the same subnet as the next hop route.
+<variant>In the same VPC network as the next hop route.
+<variantright>In the same VPC network as the next hop route or in a peered VPC network.
+
+216)In Google Cloud VPCs, what scope do subnets have?
+<variantright>Regional
+<variant>Zonal
+<variant>Global
+<variant>Multi-regional
+<variant>Private
+
+217)In regards to VPC Flow Logs, which of the following statements is correct?
+<variant>There is a delay and performance penalty in routing logged IP packets.
+<variant>None of them
+<variant>Logs cannot be analyzed in BigQuery or visualized in Looker Studio.
+<variantright>Logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
+<variant>Log updates are provided every 5 minutes.
+
+218)Cloud Interconnect or Cloud VPN can be used to securely extend your data center network into Google Cloud projects.
+<variant>False
+<variantright>True
+
+219)Which of the following approaches to multi-project networking uses a centralized network administration model?
+<variantright>Shared VPC
+<variant>None of them
+<variant>VPC Network Peering
+<variant>Cloud VPN
+<variant>Cloud VPN and Shared VPC
+
+220)Cymbal Bank is releasing a new loan management application using a Compute Engine managed instance group. External users will connect to the application using a domain name or IP address protected with TLS 1.2. A load balancer already hosts this application and preserves the source IP address. You are tasked with setting up the SSL certificate for this load balancer. What should you do?
+<variant>Create a Google-managed SSL certificate. Attach a global dynamic external IP address to the internal Application Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an HTTPS proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variant>Create a self-managed SSL certificate. Attach a global static external IP address to the internal Application Load Balancer. Create a forwarding rule that routes incoming requests to the proxy.
+<variant>Import a self-managed SSL certificate. Attach a global static external IP address to the external proxy Network Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an SSL proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variant>Import a self-managed SSL certificate. Attach a global static external IP address to the external proxy Network Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create a TCP proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variantright>Create a Google-managed SSL certificate. Attach a global static external IP address to the global external Application Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an HTTPS proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+
+221)Generative AI is a type of artificial intelligence that can ____.
+<variantright>Generate text, images, or other data using generative models.
+<variant>Generate responses on real-time data.
+<variant>Perform complex calculations and mathematical operations.
+<variant>Make predictions about future events.
+<variant>None of them
+
+222)How will Cymbal Bank enable resources with only internal IP addresses to make requests to the Internet?
+<variant>Shared VPC
+<variantright>Cloud NAT
+<variant>Dedicated Interconnect
+<variant>Google private access
+<variant>VPN
+
+223)Which ONE of the following is NOT a security best practice on Kubernetes.
+<variant>Restrict access between pods.
+<variant>Upgrade your GKE infrastructure.
+<variantright>Disable Workload Identity.
+<variant>Use shielded GKE nodes.
+<variant>Allow unrestricted communication between all pods
+
+224)Which of the following describes a Virtual Private Cloud (VPC)?
+<variant>A cloud-based content delivery network that caches data at Google’s PoPs.
+<variant>A fully distributed, software-defined, managed service for traffic distribution.
+<variant>A service that routes traffic through a Google Point of Presence (PoP).
+<variant>An option that allows one or more direct, private connections to Google.
+<variantright>A secure, individual, private cloud-computing network hosted within a public cloud.
+
+225)Your company is located in a city where Google Cloud does not have a Dedicated Interconnect location, but you need a private connection to your Google Cloud Virtual Private Cloud (VPC). Which Cloud Interconnect option is most suitable for this scenario?
+<variant>Network Connectivity Center
+<variantright>Partner Interconnect
+<variant>Carrier Peering
+<variant>Dedicated Interconnect
+<variant>None of them
+
+226)Which of the following is not a good practice for constructing prompts?
+<variantright>Include long and detailed sentences.
+<variant>Keep it short and simple.
+<variant>None of them
+<variant>Vary your prompts.
+<variant>Avoid ambiguity.
+
+227)Cymbal Bank has compliance requirements to ensure certain data is stored, processed, and never transferred or used outside of Europe. Which Google Cloud feature can help them achieve this?
+<variantright>Organization policy constraints
+<variant>VPN
+<variant>Audit logs
+<variant>VPC service controls
+<variant>Sensitive Data Protection
+
+228)Cymbal Bank has a compliance requirement to have control over key lifecycle and rotation periods. Which Google Cloud feature can they leverage to satisfy that requirement?
+<variant>Audit logs
+<variant>VPN
+<variantright>CMEK with Cloud KMS
+<variant>VPC service controls
+<variant>PCI-DSS compliance
+
+229)Cymbal Bank recently discovered service account key misuse in one of the teams during a security audit. As a precaution, going forward you do not want any team in your organization to generate new external service account keys. You also want to restrict every new service account’s usage to its associated Project. What should you do?
+<variant>Run the gcloud resource-manager org-policies allow command with the boolean constraints iam.disableServiceAccountKeyCreation and iam.disableCrossProjectServiceAccountUsage with Organization ID.
+<variant>Navigate to the IAM & Admin section in Google Cloud Console. Under Service Accounts, select all service accounts, and then disable key generation and cross-project usage.
+<variant>Navigate to Organizational policies in the Google Cloud Console. Select your organization. Select iam.disableServiceAccountKeyCreation. Under Policy Enforcement, select Merge with parent. Click Save. Repeat the process for iam.disableCrossProjectServiceAccountLienRemoval.
+<variant>Run the gcloud resource-manager org-policies enable-enforce command with the constraints iam.disableServiceAccountKeyCreation, and iam.disableCrossProjectServiceAccountUsage and the Project IDs you want the constraints to apply to.
+<variantright>Navigate to Organizational policies in the Google Cloud Console. Select your organization. Select iam.disableServiceAccountKeyCreation. Customize the applied to property, and set Enforcement to ‘On’. Click Save. Repeat the process for iam.disableCrossProjectServiceAccountUsage.
+
+230)Which of the following practices is LEAST likely to improve network security in Google Cloud?
+<variant>Enabling VPC flow logs to monitor network traffic.
+<variantright>Assigning public IP addresses to all virtual machines in a VPC.
+<variant>Implementing network firewall rules to control traffic.
+<variant>Regularly reviewing and updating IAM (Identity and Access Management) permissions.
+<variant>None of them
+
+231)Which feature of Google Cloud will Cymbal Bank use to control the source locations and times that authorized identities will be able to access resources?
+<variant>VPN
+<variant>Service Accounts
+<variant>Identity-aware Proxy
+<variant>IAM Roles
+<variantright>IAM Conditions
+
+232)To enable Private Google Access for a VPC network:
+<variant>Enable it on all desired subnets and on Cloud Router.
+<variant>None of them
+<variant>Enable it on the VPC network, on the desired subnets, and on Cloud Router.
+<variant>Enable it on the VPC network.
+<variantright>Enable it on all desired subnets in the VPC network.
+
+233)Which tool will Cymbal Bank use to enforce authentication and authorization for services deployed to Google Cloud?
+<variant>Firewall rules
+<variant>Google Cloud Armor
+<variant>VPN
+<variantright>Identity-Aware proxy
+<variant>Application Load Balancer
+
+234)Utilizing projects and IAM roles to control access to your VMs is considered a best practice
+<variantright>True
+<variant>False
+
+235)You are designing a virtual machine in the cloud to act as a network gateway between an external public network and a private internal network. To ensure strong security and traffic separation, what technology can you implement?
+<variant>Premium Tier IPs
+<variant>Cloud VPN
+<variant>VLAN tagging within a single NIC
+<variant>SOX
+<variantright>Multiple Network Interface Cards (NICs)
+
+236)Cymbal Bank uses Google Kubernetes Engine (GKE) to deploy its Docker containers. You want to encrypt the boot disk for a cluster running a custom image so that the key rotation is controlled by the Bank. GKE clusters will also generate up to 1024 randomized characters that will be used with the keys with Docker containers. What steps would you take to apply the encryption settings with a dedicated hardware security layer?
+<variant>In the Google Cloud console, navigate to Google Kubernetes Engine. Select your cluster and the boot node inside the cluster. Enable customer-managed encryption. Use Cloud HSM to generate random bytes and provide an additional layer of security.
+<variantright>Create a new GKE cluster with customer-managed encryption and HSM enabled. Deploy the containers to this cluster. Delete the old GKE cluster. Use Cloud HSM to generate random bytes and provide an additional layer of security.
+<variant>Create a new key ring using Cloud Key Management Service. Extract this key to a certificate. Use the Google Cloud Console to update the Kubernetes configuration. Validate using MAC digital signatures, and use a startup script to generate random bytes.
+<variant>Create a new key ring using Cloud Key Management Service. Extract this key to a certificate. Use the kubectl command to update the Kubernetes configuration. Validate using MAC digital signatures, and use a startup script to generate random bytes.
+<variant>Import the spreadsheets into Cloud Storage and create NoSQL tables. Use App Engine cron jobs to run monthly for Sales and quarterly for Marketing. Use a separate job to delete the data after 1 year.
+
+237)How does global Cloud Load Balancing allow you to balance HTTP-based traffic?
+<variant>Across multiple subnets in a single Virtual Private Cloud (VPC)
+<variantright>Across multiple Compute Engine regions.
+<variant>Across multiple virtual machine instances in a single Compute Engine region.
+<variant>Across multiple Google Cloud services.
+<variant>Across multiple physical machines in a single data center.
+
+238)For which of these interconnect options is a Service Level Agreement available?
+<variant>Direct Peering
+<variant>Premium Network Tier
+<variant>Standard Network Tier
+<variantright>Dedicated Interconnect
+<variant>Carrier Peering
+
+239)Which Google Cloud service provides defense against infrastructure and application Distributed Denial of Service (DDoS) attacks?
+<variant>Cloud DNS
+<variantright>Google Cloud Armor
+<variant>VPN
+<variant>Cloud Load Balancing
+<variant>Cloud CDN
+
+240)Which of the following statements is TRUE for the use of Cloud Identity?
+<variantright>Cloud Identity can work with any domain name that is able to receive email.
+<variant>A Google Workspace or Cloud Identity account can be associated with more than one Organization.
+<variant>All of them
+<variant>You cannot use both Cloud Identity and Google Workspace services to manage your users across your domain.
+<variant>Your organization must use Google Workspace services in order to use Cloud Identity.
+
+241)Which ONE of the following statements is TRUE concerning Google's built-in security measures?
+<variant>None of them
+<variantright>To guard against phishing attacks, all Google employee accounts require the use of U2F compatible security keys.
+<variant>An organization's on-premises resources are not allowed to connect to Google Cloud in order to lower the risk of DDoS attacks.
+<variant>Only Google-managed encryption keys are allowed to be used within Google Cloud.
+<variant>Customers always have the option to configure their instances to encrypt all of their data while it is "at rest" within Google Cloud.
+
+242)Where do the resources used to build Google Kubernetes Engine clusters come from?
+<variant>Cloud Functions
+<variant>App Engine
+<variantright>Compute Engine
+<variant>Cloud Storage
+<variant>Bare-metal servers
+
+243)You are tasked with developing an AI system on Google Cloud for a telecommunications business. This AI system will conduct sentiment analysis on conversations agents have with customers, and provide conversational recommendations to improve customer satisfaction in the future. What AI/ML-specific security controls do you need to plan for when developing this system?
+<variant>Select Google Cloud AI services that leverage a PaaS model. These are the only ones that can guarantee a secure-by-design foundation.
+<variant>Leverage an AI model-specific threat detection scanner. Threats between AI systems and non-AI systems have very little in common.
+<variant>Deploy your AI solution using managed instance groups (MIGs). These have baked in security controls specific to running AI workloads.
+<variant>None of them
+<variantright>AI systems are more interconnected than non-AI systems. Prepare for new attack vectors, as attackers can exploit vulnerabilities in one system to attack another.
+
+244)"Kubernetes service account" and "Google service account" are different names for the same type of service account.
+<variant>True
+<variantright>False
+
+245)You can use hybrid load balancing to connect these environments:
+<variant>VPN
+<variant>Google Cloud, AWS, and on-premises
+<variant>Google Cloud and on-premises
+<variant>Google Cloud and AWS
+<variantright>Google Cloud, other public clouds, and on-premises
+

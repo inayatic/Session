@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажёр к сессии</title>
+<meta name="claude:search" content="Тренажёр для подготовки к экзаменам: выбираешь предмет, база вопросов делится на 3–4 части, проходишь тест с вариантами ответов или режим заучивания. Баллы растут за серию верных ответов, в конце полоса выученного и разбор ошибок. Есть работа над ошибками и загрузка своих баз в формате .txt с тегами variant. Похож на карточки для запоминания и квиз.">
+<style>
+/* VOICE: calm study desk, clear and quick
+   IDEA: an exam index card you flip through
+   PICTURE: the question card itself, big and central
+   COLOUR/TYPE: white, ink, signal green; Space Grotesk + Inter
+   LAYOUT: one column, subjects -> parts -> card */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ee);--mute:light-dark(#5b6168,#9fb3a9);--line:light-dark(#e3e6e8,#1d3027);--mist:light-dark(#eafaf2,#0d2419);--g:#00a862;--r:#e0364b;--rbg:light-dark(#fdecee,#2a1015)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 8px}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}
+.sub{color:var(--mute);margin:0 0 24px}
+button,.btn{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 16px;cursor:pointer;text-align:left}
+button:focus-visible,label.btn:focus-within{outline:3px solid var(--g);outline-offset:2px}
+button:hover{border-color:var(--g)}
+.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.back{border:0;padding:8px 0;color:var(--mute);margin-bottom:12px}
+.subj{display:grid;gap:10px}
+.subj button,.subj .row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 18px;font-size:17px}
+.subj .row{border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.tag{font-size:14px;color:var(--mute);white-space:nowrap}
+.parts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.part{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.part b{font-family:'Space Grotesk',Inter,sans-serif;font-size:20px}
+.bar{height:6px;background:var(--mist);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1;text-align:center}
+.nsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}.nsel button{min-width:44px;text-align:center;padding:8px 0}
+.extra{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.card{background:var(--mist);border-radius:18px;padding:clamp(18px,4vw,32px);margin:12px 0 16px}
+.q{font-size:19px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+.opts button.ok{border:2px solid var(--g);background:light-dark(#d9f5e7,#0f3a25)}
+.opts button.bad{border:2px solid var(--r);background:var(--rbg)}
+.opts button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;gap:12px}
+.learn{display:grid;gap:12px}
+.learn div{border-bottom:1px solid var(--line);padding:12px 0}
+.learn p{margin:0 0 6px;font-weight:600;white-space:pre-wrap}
+.learn span{color:var(--g);white-space:pre-wrap}.learn span.err{color:var(--r)}
+.big{font:700 clamp(56px,14vw,96px)/1 'Space Grotesk',Inter,sans-serif;color:var(--g);margin:16px 0}
+.navlink{color:var(--g);font-weight:600;text-decoration:none;display:inline-block;padding:8px 0}.navlink:focus-visible{outline:3px solid var(--g)}
+.err{color:var(--r)}.okc{color:var(--g)}
+.top{align-items:center}.pts{font:700 18px 'Space Grotesk',Inter,sans-serif;color:var(--ink)}
+.streak{padding:2px 10px;border-radius:99px;background:var(--mist)}.streak.on{background:#ff8a00;color:#fff;font-weight:600}
+.gain{min-height:24px;margin:0 0 12px;color:var(--mute)}.plus{color:var(--g);font:700 20px 'Space Grotesk',Inter,sans-serif;margin-right:6px}.minus{color:var(--r);margin-right:6px}
+.split{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--mist)}.split .g{background:var(--g)}.split .r{background:var(--r)}
+.legend{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;flex-wrap:wrap}
+input[type=file]{position:absolute;opacity:0;width:1px}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.stog{min-height:40px;padding:6px 14px;font-size:14px}
+#side{background:var(--bg);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+#side[hidden]{display:none}
+.shead{display:flex;justify-content:space-between;align-items:center}.shead b{font:700 20px 'Space Grotesk',Inter,sans-serif}.sx{min-height:40px;min-width:44px;text-align:center;font-size:20px;padding:0}
+#sq{font:inherit;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#sq:focus{outline:none;border-color:var(--g)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.srow button{min-height:36px;padding:6px 12px;font-size:14px}
+#sres{overflow-y:auto;display:grid;gap:10px;align-content:start;flex:1}
+.scard{background:var(--mist);border-radius:12px;padding:12px 14px}.scard p{margin:0 0 8px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+.scard ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.scard li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.scard li.ok{border:2px solid var(--g);background:light-dark(#d9f5e7,#0f3a25);font-weight:600}.scard li.ok::before{content:'✓ ';color:var(--g)}
+mark{background:light-dark(#fff1a8,#5a4b00);color:inherit;border-radius:3px}
+@media(min-width:900px){body.sopen{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px)}body.sopen main{width:100%}#side{position:sticky;top:0;height:100vh}}
+@media(max-width:899px){#side{position:fixed;left:0;right:0;bottom:0;height:48vh;border-left:0;border-top:2px solid var(--g);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px #0002;z-index:5}body.sopen main{padding-bottom:52vh}}
+</style><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00a862">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сессия">
+</head><body>
+<main id="app"><h1>Тренажёр к сессии</h1><p class="sub">Загрузка…</p></main>
+<aside id="side" hidden aria-label="Поиск ответов">
+  <div class="shead"><b>Поиск ответов</b><button id="sclose" class="sx" aria-label="Закрыть поиск">×</button></div>
+  <input id="sq" type="search" placeholder="Слова из вопроса или ответа" autocomplete="off" aria-label="Поиск по базе предмета">
+  <div class="srow"><button id="scur">Подставить текущий вопрос</button><span id="scount" class="tag"></span></div>
+  <div id="sres"></div>
+</aside>
+<script type="text/plain" id="base-db">
+1.which component of a DBMS interprets SQL queries and determines how they should be executed efficiently?
+<variant>transaction manager
+<variantright>query processor
+<variant>database catalog
+<variant>security manager
+<variant>storage manager
+
+2.which DBMS component controls how data is stored and retrieved from physical storage?
+<variant>query processor
+<variantright>storage manager
+<variant>authorization subsystem
+<variant>metadata manager
+<variant>transaction manager
+
+3.which property of a database transaction means that all operations are completed or none of them are applied?
+<variant>isolation
+<variant>durability
+<variant>consistency
+<variant>availability
+<variantright>atomicity
+
+4.which ACID property ensures that a transaction changes the database from one valid state to another valid state?
+<variant>durability
+<variant>isolation
+<variant>availability
+<variant>atomicity
+<variantright>consistency
+
+5.which ACID property prevents simultaneously executing transactions from incorrectly interfering with each other?
+<variant>durability
+<variant>consistency
+<variantright>isolation
+<variant>integrity
+<variant>atomicity
+
+6.which DBMS component maintains information about tables, columns, data types, indexes, and constraints?
+<variant>query processor
+<variantright>database catalog
+<variant>application interface
+<variant>storage manager
+<variant>transaction manager
+
+7.which database role is primarily responsible for backup, recovery, access control, performance monitoring, and database configuration?
+<variant>system analyst
+<variant>database designer
+<variant>application developer
+<variantright>database administrator
+<variant>end user
+
+8.which stage of the database lifecycle identifies the required data, users, operations, security requirements, and performance requirements?
+<variant>testing
+<variant>logical design
+<variantright>requirements analysis
+<variant>physical design
+<variant>implementation
+
+9.which level of the three-level DBMS architecture describes how data is physically stored using files, indexes, pages, and storage structures?
+<variantright>internal level
+<variant>conceptual level
+<variant>external level
+<variant>logical level
+<variant>application level
+
+10.which level of DBMS architecture represents the complete logical structure of the database, including entities, relationships, attributes, and constraints?
+<variantright>conceptual level
+<variant>storage level
+<variant>internal level
+<variant>physical level
+<variant>external level
+
+11.the ability to change the physical storage of a database without requiring changes to the logical database structure is called:
+<variantright>physical data independence
+<variant>physical data integration
+<variant>database normalization
+<variant>logical data independence
+<variant>schema independence
+
+12.which database architecture places the user interface, application logic, and database within the same system or application environment?
+<variant>distributed architecture
+<variant>3-tier architecture
+<variantright>1-tier architecture
+<variant>client-server architecture
+<variant>2-tier architecture
+
+13.which architecture separates a database system into a client and a database server, with the client communicating directly with the DBMS server?
+<variant>1-tier architecture
+<variant>web-based architecture
+<variantright>2-tier architecture
+<variant>3-tier architecture
+<variant>distributed architecture
+
+14.which architecture divides a database system into presentation, application/business logic, and data layers?
+<variant>2-tier architecture
+<variant>centralized architecture
+<variant>client-server architecture
+<variant>1-tier architecture
+<variantright>3-tier architecture
+
+15.which layer of a 3-tier architecture is responsible for interaction with the user and may include a web browser, mobile application, or desktop interface?
+<variant>server layer
+<variantright>presentation layer
+<variant>application layer
+<variant>data layer
+<variant>database layer
+
+16.which layer of a 3-tier architecture contains business logic and determines how business rules are applied?
+<variantright>application layer
+<variant>presentation layer
+<variant>data layer
+<variant>database storage layer
+<variant>client layer
+
+17.which layer of a 3-tier architecture contains the DBMS and database?
+<variant>client layer
+<variantright>data layer
+<variant>presentation layer
+<variant>application layer
+<variant>business logic layer
+
+18.which statement correctly describes a web-based database system?
+<variant>users must always install a special database client
+<variant>the database can only be accessed from the same computer
+<variant>users communicate directly with the database without an application layer
+<variantright>users can access the database application through a web browser
+<variant>the database cannot use an application server
+
+19.which sequence represents the typical architecture of a web-based database system?
+<variant>Database → Browser → Web Server → User
+<variant>User → Database → Web Browser → Application Server
+<variant>Browser → Database → Web Server → User
+<variantright>User → Web Browser → Web/Application Server → Database Server → Database
+<variant>Database → Web Server → Browser → User
+
+20.which is a major disadvantage of a centralized database?
+<variantright>the central database server can become a single point of failure
+<variant>local access can be faster
+<variant>data cannot be managed centrally
+<variant>database administration is distributed
+<variant>data is stored at multiple locations
+
+21.what does data replication mean in a distributed database?
+<variant>the database is converted into a 1-tier architecture
+<variant>business logic is divided between client computers
+<variant>all data is deleted from the original database
+<variantright>copies of the same data are stored at several locations
+<variant>different parts of the database are stored at different locations
+
+22.what does data fragmentation mean in a distributed database?
+<variant>the database is accessed only through a web browser
+<variant>copies of the same data are stored at several locations
+<variant>all database data is stored at one central location
+<variantright>different parts of a database are stored at different locations
+<variant>the application and database are placed on the same computer
+
+23.how is a many-to-many relationship normally implemented in a relational database?
+<variant>by deleting one of the related entities
+<variant>by converting the tables into a hierarchical structure
+<variant>by placing all related records into one column
+<variantright>by using an associative or junction table
+<variant>by using only a primary key in one table
+
+24.what is the main purpose of conceptual database design?
+<variant>to configure DBMS performance settings
+<variantright>to identify entities, attributes, relationships, and business rules at a high level
+<variant>to select physical storage locations
+<variant>to create indexes for faster queries
+<variant>to define specific database storage parameters
+
+25.what is the main purpose of physical database design?
+<variant>to identify the real-world objects in an organization
+<variant>to create the initial ER model
+<variant>to define business requirements
+<variant>to identify entities and their attributes
+<variantright>to determine how the logical database will actually be stored and optimized in a specific DBMS
+
+26.what is a tuple in the relational model?
+<variant>a column in a relation
+<variant>a primary key of a table
+<variant>a relationship between two tables
+<variant>a domain of valid values
+<variantright>a single row in a relation
+
+27.what is a domain?
+<variant>a set of SQL commands
+<variant>a relationship between two relations
+<variantright>the set of valid values that an attribute can contain
+<variant>a unique identifier for a record
+<variant>a collection of related tables
+
+28.what is relational algebra?
+<variant>a system for storing database files on disk
+<variantright>a collection of operations that take relations as input and produce relations as output
+<variant>a collection of SQL commands for database administration
+<variant>a method for designing graphical user interfaces
+<variant>a programming language used only to create databases
+
+29.which relational algebra operation selects rows that satisfy a specified condition?
+<variant>rename
+<variant>union
+<variant>projection
+<variant>difference
+<variantright>selection
+
+30.which relational algebra operation selects specific columns from a relation?
+<variant>union
+<variant>difference
+<variant>Cartesian product
+<variantright>projection
+<variant>selection
+
+31.which relational algebra operation combines tuples from two compatible relations?
+<variant>rename
+<variantright>union
+<variant>selection
+<variant>projection
+<variant>Cartesian product
+
+32.what does the Cartesian product of two relations produce?
+<variantright>every possible combination of tuples from the two relations
+<variant>only the columns shared by both relations
+<variant>only rows satisfying a specified condition
+<variant>only matching rows from both relations
+<variant>only tuples that exist in the first relation but not the second
+
+33.what is the main purpose of a join operation?
+<variant>to combine every tuple without considering relationships
+<variantright>to combine related tuples from two or more relations according to a specified condition
+<variant>to remove all relationships between tables
+<variant>to select only columns from one relation
+<variant>to rename a relation and its attributes
+
+34.which relational algebra operation returns tuples that exist in the first relation but not in the second?
+<variant>projection
+<variant>union
+<variant>selection
+<variant>Cartesian product
+<variantright>set difference
+
+35.an organized collection of related data stored in a structured form so that the data can be efficiently accessed, managed, and updated.
+<variant>database system
+<variant>data management
+<variant>database management system
+<variant>data structure
+<variantright>database
+
+36.which property of a database transaction means that all operations are completed or none of them are applied?
+<variant>durability
+<variantright>atomicity
+<variant>consistency
+<variant>isolation
+<variant>availability
+
+37.Which SQL language group is used to define and modify database structures?
+<variant>Data Manipulation Language
+<variant>Transaction Control Language
+<variant>Data Control Language
+<variantright>Data Definition Language
+<variant>Data Query Language
+
+38.Which SQL data type is used for variable-length character strings?
+<variant>BOOLEAN
+<variant>INT
+<variant>DATE
+<variant>DECIMAL
+<variantright>VARCHAR
+
+39.Which SQL command is used to add new rows to a table?
+<variant>ALTER TABLE
+<variant>UPDATE
+<variant>DROP TABLE
+<variant>ADD
+<variantright>INSERT
+
+40.What is the main purpose of the WHERE clause in an SQL query?
+<variant>To create a new database table
+<variant>To calculate aggregate values
+<variantright>To filter rows according to a condition
+<variant>To control user permissions
+<variant>To sort the result of a query
+
+41.Which SQL clause is used to sort query results?
+<variant>WHERE
+<variant>SELECT
+<variant>GROUP BY
+<variantright>ORDER BY
+<variant>HAVING
+
+42.What is the difference between WHERE and HAVING in SQL?
+<variant>WHERE filters groups after aggregation, while HAVING filters individual rows
+<variant>WHERE creates tables, while HAVING modifies tables
+<variant>WHERE sorts rows, while HAVING creates groups
+<variant>WHERE controls permissions, while HAVING manages transactions
+<variantright>WHERE filters individual rows before grouping, while HAVING filters groups after aggregation
+
+43.What does an INNER JOIN return?
+<variantright>Rows where matching values exist in both tables
+<variant>All rows from the right table regardless of matches
+<variant>All rows from the left table regardless of matches
+<variant>Only rows from the left table with NULL values
+<variant>All rows from both tables without matching conditions
+
+44.What does a LEFT JOIN return?
+<variantright>All rows from the left table and matching rows from the right table
+<variant>Only unmatched rows from the left table
+<variant>Only matching rows from both tables
+<variant>Only rows from the right table
+<variant>All rows from the right table and matching rows from the left table
+
+45.Which SQL command makes the changes of a transaction permanent?
+<variantright>COMMIT
+<variant>ROLLBACK
+<variant>SAVEPOINT
+<variant>BEGIN
+<variant>EXPLAIN
+
+46.Which ACID property means that database rules remain satisfied after a transaction?
+<variant>Isolation
+<variant>Durability
+<variantright>Consistency
+<variant>Performance
+<variant>Atomicity
+
+47.Which ACID property controls how concurrent transactions interact with each other?
+<variantright>Isolation
+<variant>Performance
+<variant>Durability
+<variant>Atomicity
+<variant>Consistency
+
+48.What does Consistency ensure according to the ACID properties?
+<variant>That a transaction can always be divided into smaller operations
+<variant>That all transactions are executed at the same time
+<variantright>That database rules remain satisfied
+<variant>That uncommitted changes survive system failures
+<variant>That database queries are always executed using indexes
+
+49.What does Durability mean in the ACID model?
+<variant>Database rules can be temporarily ignored
+<variant>Uncommitted changes are always preserved
+<variant>Concurrent transactions cannot interact
+<variantright>Committed changes survive system failures according to the DBMS recovery mechanisms
+<variant>Transactions cannot contain multiple operations
+
+50.Which ACID property is most directly related to preventing a partially completed transaction from being treated as completed?
+<variant>Consistency
+<variant>Durability
+<variant>Performance
+<variantright>Atomicity
+<variant>Isolation
+
+51.Which ACID property is concerned with the database remaining in a valid state after a transaction?
+<variant>Atomicity
+<variant>Durability
+<variant>Isolation
+<variantright>Consistency
+<variant>Performance
+
+52.Which anomaly occurs when the same fact must be changed in several records?
+<variant>Domain anomaly
+<variantright>Update anomaly
+<variant>Referential anomaly
+<variant>Insertion anomaly
+<variant>Deletion anomaly
+
+53.Which anomaly occurs when a fact cannot be inserted without also inserting unrelated data?
+<variant>Update anomaly
+<variant>Functional anomaly
+<variant>Deletion anomaly
+<variant>Entity anomaly
+<variantright>Insertion anomaly
+
+54.Which anomaly may cause important information to be unintentionally removed when a record is deleted?
+<variant>Referential anomaly
+<variant>Update anomaly
+<variant>Insertion anomaly
+<variantright>Deletion anomaly
+<variant>Domain anomaly
+
+55.What does the functional dependency A → B mean?
+<variant>B uniquely determines the value of A
+<variant>A and B must always have identical values
+<variantright>The value of A uniquely determines the value of B
+<variant>A and B must form a composite primary key
+<variant>A cannot contain a NULL value
+
+56.Which requirement is associated with First Normal Form (1NF)?
+<variant>Every non-key attribute must depend on the entire primary key
+<variant>Every foreign key must be a primary key
+<variantright>Each table cell must contain a single atomic value, with no repeating groups
+<variant>Every non-key attribute must depend directly on another non-key attribute
+<variant>Every determinant must be a superkey
+
+57.What additional requirement does Second Normal Form (2NF) introduce after 1NF?
+<variant>Every determinant must be a superkey
+<variant>Every non-key attribute must be independent of the primary key
+<variantright>Every non-key attribute must be fully functionally dependent on the entire primary key
+<variant>All attributes must contain multiple values
+<variant>No table may contain a foreign key
+
+58.What is a partial dependency?
+<variant>A dependency between two primary keys
+<variant>A dependency in which a foreign key refers to a nonexistent row
+<variant>A dependency caused by a NULL value
+<variant>A dependency in which every attribute depends on the entire composite key
+<variantright>A dependency in which a non-key attribute depends only on part of a composite key
+
+59.What is the main additional requirement of Third Normal Form (3NF)?
+<variant>All attributes must contain atomic values
+<variant>Every table must have a composite primary key
+<variantright>No non-key attribute should be transitively dependent on the primary key
+<variant>Every foreign key must also be a candidate key
+<variant>The table must contain only one attribute
+
+60.What is a transitive dependency?
+<variant>A dependency between two foreign keys only
+<variant>A dependency in which a foreign key determines a primary key
+<variant>A dependency in which a primary key directly determines every non-key attribute
+<variantright>A dependency in which a non-key attribute depends on another non-key attribute through the primary key
+<variant>A dependency caused by repeating groups
+
+61.What is a candidate key?
+<variant>A key that always consists of two or more attributes
+<variant>The key automatically generated by the DBMS for every table
+<variantright>An attribute or combination of attributes that can uniquely and minimally identify each row
+<variant>A foreign key used to connect two tables
+<variant>An attribute that may contain duplicate values
+
+62.What is a composite key?
+<variant>A key used only as a foreign key
+<variant>A key consisting of exactly one attribute
+<variant>A key that contains only non-key attributes
+<variant>A key that cannot uniquely identify a row
+<variantright>A key consisting of two or more attributes together
+
+63.What is entity integrity?
+<variant>The principle that every table must contain a composite key
+<variant>The principle that every foreign key must contain a unique value
+<variant>The principle that every business rule must be implemented using a trigger
+<variant>The principle that every column must contain a NULL value
+<variantright>The principle that every row in a table can be uniquely identified, primarily through a primary key
+
+64.What does referential integrity ensure?
+<variant>Every non-key attribute depends on the entire primary key
+<variantright>A foreign key value corresponds to an existing primary key value in the referenced table, unless NULL is permitted
+<variant>Every primary key value is duplicated in another table
+<variant>Every column contains only numeric values
+<variant>Every table has exactly one candidate key
+
+65.What is the primary purpose of database indexing?
+<variant>To guarantee that every query uses the same execution plan
+<variant>To eliminate the need for transaction logging
+<variant>To prevent all concurrent modifications of database records
+<variant>To reduce the number of columns stored in a table
+<variantright>To locate records more efficiently without scanning the entire table
+
+66.What information does an index entry typically contain?
+<variantright>A search-key value and a reference to the corresponding record or records
+<variant>A complete backup of the database and its transaction history
+<variant>The SQL statement that originally inserted the record
+<variant>The execution time of every query involving the indexed column
+<variant>The complete definition of every integrity constraint in the table
+
+67.Which statement best describes a B+ tree index?
+<variant>It supports equality searches but cannot support range queries
+<variant>It stores all table records exclusively in the root node
+<variant>It transforms search-key values into unordered hash buckets
+<variant>It eliminates the need to maintain index entries when data changes
+<variantright>It stores search keys and references at the leaf level, with linked leaves commonly supporting range scans
+
+68.Which type of index is particularly suitable for equality searches but generally unsuitable for ordered range searches?
+<variant>Nonclustered B+ tree index
+<variantright>Hash index
+<variant>Clustered index
+<variant>Composite B-tree index
+<variant>Covering index
+
+69.Why is the order of columns important in a conventional composite B-tree index?
+<variant>Because the index cannot contain columns with different data types
+<variant>Because changing column order has no effect on index usability
+<variant>Because the last column always determines the physical location of the entire table
+<variant>Because the index can be used only when every indexed column is unique
+<variantright>Because queries using leading columns can often exploit the index more effectively than queries using only later columns
+
+70.What is a covering index?
+<variant>An index that automatically creates a backup after each update
+<variant>An index that can be used only for sorting, not for retrieving data
+<variantright>An index that contains all the columns needed by a particular query, potentially avoiding table-row lookups
+<variant>An index that contains every row from every table in the database
+<variant>An index that prevents unauthorized access to all table records
+
+71.What does query optimization attempt to achieve?
+<variant>To remove the need for database statistics
+<variantright>To select an efficient execution strategy using estimated resource costs
+<variant>To ensure that all queries perform a full table scan
+<variant>To guarantee that every query returns fewer rows than requested
+<variant>To replace every SQL query with a stored procedure
+
+72.What is the main difference between a full table scan and an index scan?
+<variant>A full table scan is possible only for tables with primary keys
+<variant>A full table scan reads only index entries, while an index scan reads every table page
+<variant>An index scan can execute only queries containing aggregate functions
+<variantright>A full table scan examines table data broadly, whereas an index scan uses an index to locate relevant data
+<variant>An index scan always retrieves every record in the table
+
+73.What does selectivity describe in query optimization?
+<variant>The number of transactions committed per second
+<variant>The number of indexes created for a particular table
+<variant>The time required to rebuild a database after a crash
+<variantright>The fraction of rows that satisfy a search condition
+<variant>The number of columns included in a composite index
+
+74.What is cardinality estimation?
+<variant>The process of counting the number of indexes without examining query plans
+<variantright>The process of predicting how many rows an operation will produce
+<variant>The process of determining how many backup copies exist
+<variant>The process of measuring only the physical size of a database file
+<variant>The process of assigning a unique transaction identifier to each row
+
+75.What does predicate pushdown mean?
+<variant>Moving filtering conditions to the end of query execution
+<variant>Applying a filter only after all joins and sorting operations are completed
+<variant>Replacing every filtering condition with a database constraint
+<variantright>Applying filtering conditions as early as possible to reduce the data processed by subsequent operations
+<variant>Moving all filtering conditions from the database to the application
+
+76.Which join algorithm is commonly effective for equality joins between large inputs when building and probing a hash structure is appropriate?
+<variant>Full table scan without a join operation
+<variant>Sort-merge join regardless of the input ordering
+<variant>Hash indexing of every column before executing the query
+<variant>Nested-loop join in every possible workload
+<variantright>Hash join
+
+77.Why might a DBMS choose a full table scan instead of using an available index?
+<variant>Because indexes can be used only for queries that retrieve a single row
+<variantright>Because the query returns a large proportion of the table, making index lookups more expensive
+<variant>Because full table scans are always faster than index scans
+<variant>Because query optimizers cannot compare alternative execution plans
+<variant>Because the existence of an index makes every table scan invalid
+
+78.Why can outdated database statistics lead to poor query performance?
+<variant>They cause committed transactions to be rolled back
+<variantright>They can produce inaccurate cardinality and cost estimates, leading to an unsuitable execution plan
+<variant>They prevent the DBMS from parsing SQL statements
+<variant>They automatically remove all indexes from the database
+<variant>They guarantee that every join uses a nested-loop algorithm
+
+79.What is a database transaction?
+<variant>A query that must retrieve all records from a table
+<variant>A command that creates an index for a frequently accessed column
+<variant>A mechanism that prevents all users from accessing the database
+<variant>A permanent copy of the database stored on another server
+<variantright>A logical unit of database work whose operations are managed as a single unit
+
+80.What does the consistency property require of a successfully completed transaction?
+<variant>That the transaction never reads data modified by another transaction
+<variant>That every database column contains a unique value
+<variant>That every modified data page is written to disk before execution begins
+<variant>That every transaction executes without overlapping any other transaction
+<variantright>That the transaction preserves the database's defined integrity constraints and business rules
+
+81.What does durability guarantee after a transaction has successfully committed?
+<variantright>That its effects are preserved according to the DBMS's durability guarantees
+<variant>That the transaction has not modified any existing records
+<variant>That the transaction was executed without acquiring locks
+<variant>That all future transactions must read the same database snapshot
+<variant>That the transaction can never be rolled back under any circumstances before commit
+
+82.What is a lost update?
+<variant>A transaction reads a value written by an uncommitted transaction
+<variant>A transaction loses access to an index after a database restart
+<variant>A transaction reads the same row twice and obtains different committed values
+<variantright>One transaction overwrites another transaction's change to the same data
+<variant>A query returns additional rows after another transaction inserts qualifying records
+
+83.Which situation illustrates a dirty read?
+<variant>A transaction reads a row after another transaction commits an update
+<variantright>A transaction reads a value written by another transaction that has not committed
+<variant>A transaction inserts a new row that satisfies another transaction's query
+<variant>A transaction reads data from a backup created the previous day
+<variant>A transaction reads a committed value twice without observing any change
+
+84.What is a non-repeatable read?
+<variant>Reading a value that another transaction may later roll back before committing
+<variant>Reading a row through an index rather than through a table scan
+<variantright>Reading the same row twice and obtaining different values because another transaction committed an update between the reads
+<variant>Updating the same row twice within a single transaction
+<variant>Reading additional rows because another transaction inserted records matching a query condition
+
+85.What distinguishes a phantom read from a non-repeatable read?
+<variant>A phantom read occurs only when two transactions modify the same physical data page
+<variant>A phantom read occurs only when a transaction updates a primary key
+<variant>A phantom read always results in a deadlock, while a non-repeatable read never does
+<variantright>A repeated query returns a different set of qualifying rows, whereas a non-repeatable read concerns changed values in a previously read row
+<variant>A phantom read involves reading an uncommitted value, while a non-repeatable read involves committed data
+
+86.What is the purpose of an exclusive lock?
+<variant>To allow transactions to read only the database's backup copy
+<variant>To allow any number of transactions to update the same row simultaneously
+<variantright>To provide exclusive access for a write operation by preventing conflicting access
+<variant>To ensure that every query uses an index
+<variant>To guarantee that a transaction never waits for a resource
+
+87.Which statement correctly describes two-phase locking (2PL)?
+<variant>A transaction must execute all reads before performing any writes
+<variant>A transaction releases all locks before acquiring its first lock
+<variant>A transaction may acquire new locks at any time after releasing any lock
+<variant>A transaction acquires locks only after it has committed
+<variantright>A transaction has a growing phase for acquiring locks and a shrinking phase for releasing locks, without acquiring new locks during shrinking
+
+88.What is a deadlock in a database system?
+<variant>A transaction that reads a value before another transaction commits
+<variant>A situation in which a transaction updates several rows in the same table
+<variant>A database condition in which all indexes become unavailable
+<variant>A transaction that finishes successfully but takes longer than expected
+<variantright>A situation in which transactions wait for resources held by one another, creating a circular wait
+
+89.What is the primary idea of timestamp ordering?
+<variant>To grant every transaction an exclusive lock until the database shuts down
+<variant>To prevent transactions from reading previously committed values
+<variant>To execute transactions only in the order in which their SQL statements were written
+<variantright>To use transaction timestamps to determine whether conflicting operations are permitted
+<variant>To sort every table physically before each transaction begins
+
+90.Which statement best describes optimistic concurrency control?
+<variant>Transactions are executed strictly one after another throughout their entire lifetimes
+<variantright>Transactions execute with limited interference and are validated for conflicts before their changes are accepted
+<variant>Transactions eliminate the need for rollback and retry mechanisms
+<variant>Transactions acquire exclusive locks on every table before reading any data
+<variant>Transactions are permitted to commit without checking conflicting concurrent activity
+
+91.What is the principal purpose of multiversion concurrency control (MVCC)?
+<variantright>To maintain multiple data versions so that readers can access appropriate versions without necessarily blocking writers
+<variant>To force every transaction to use the Read Uncommitted isolation level
+<variant>To guarantee that write conflicts can never occur
+<variant>To ensure that every write operation blocks all read operations
+<variant>To replace transaction logging with database indexes
+
+92.What does fault tolerance primarily aim to achieve?
+<variant>To replace all transaction logs with backup files
+<variant>To prevent all users from modifying database records
+<variant>To guarantee that no transaction can ever fail
+<variant>To ensure that every database query produces the same execution plan
+<variantright>To maintain operation or recover within an acceptable period despite specified component failures
+
+93.Which situation is an example of a transaction failure rather than a media failure?
+<variantright>A transaction violates an integrity constraint and cannot complete successfully
+<variant>A disk volume becomes unreadable because of hardware damage
+<variant>A storage device becomes physically damaged
+<variant>A storage device develops unrecoverable bad sectors
+<variant>A data center loses power and all its servers become unavailable
+
+94.What does write-ahead logging (WAL) require before a modified data page is written to persistent storage?
+<variant>All database indexes must be rebuilt
+<variantright>The relevant log record must be made durable before the corresponding modified data page is written
+<variant>Every active transaction must be committed
+<variant>The entire database must be copied to a backup server
+<variant>Every modified data page must be written before its log record is created
+
+95.What is the purpose of an undo operation during database recovery?
+<variant>To reapply changes from committed transactions that are missing from data pages
+<variant>To rebuild indexes using the current table contents
+<variant>To copy all uncommitted changes to every replica
+<variant>To create a full backup of all database tables
+<variantright>To reverse changes that should not remain in the recovered database, such as changes from incomplete transactions
+
+96.What does a redo operation accomplish during database recovery?
+<variant>It removes all changes made by successfully committed transactions
+<variantright>It reapplies necessary logged changes that must be reflected in the recovered database state
+<variant>It prevents the DBMS from writing modified data pages
+<variant>It restores the database exclusively from an offline backup
+<variant>It reverses every update made after the latest checkpoint
+
+97.What is the main purpose of a database checkpoint?
+<variant>To guarantee that every active transaction has been aborted
+<variant>To ensure that the entire database is backed up after every query
+<variant>To eliminate the need for transaction logs
+<variant>To prevent new transactions from starting until all data pages are written
+<variantright>To record a recovery reference point that helps limit recovery work after a crash
+
+98.Which statement correctly describes a full database backup?
+<variant>It contains only changes made since the most recent full backup
+<variantright>It contains a complete copy of the selected database or backup scope at a particular point in time
+<variant>It contains only changes made since the previous incremental backup
+<variant>It records only transaction-log entries created after a checkpoint
+<variant>It contains only the database's indexes and excludes its table data
+
+99.What distinguishes an incremental backup from a differential backup?
+<variant>An incremental backup contains changes since the last full backup, while a differential backup contains changes since the immediately previous backup
+<variant>An incremental backup always copies the entire database, while a differential backup copies only indexes
+<variant>An incremental backup stores only committed transactions, while a differential backup stores only uncommitted transactions
+<variantright>An incremental backup typically contains changes since the previous backup, while a differential backup contains changes since the baseline full backup
+<variant>An incremental backup cannot be used with transaction logs, while a differential backup always requires them
+
+100.What is point-in-time recovery (PITR)?
+<variant>Restoring a database to the moment immediately before every individual SQL statement
+<variant>Replicating all current database changes to a standby server without restoring historical data
+<variant>Restoring a database only to the time when the latest full backup was created
+<variantright>Restoring a database to a selected moment using a suitable backup and the required recovery records
+<variant>Recovering a database by rebuilding its indexes without using backups
+
+101.What is the main difference between synchronous and asynchronous replication?
+<variantright>Synchronous replication waits for the required replica acknowledgment before reporting successful completion, whereas asynchronous replication may acknowledge changes earlier
+<variant>Synchronous replication allows the primary to acknowledge changes before the required replica acknowledgment is received
+<variant>Synchronous replication copies only backups, while asynchronous replication copies only indexes
+<variant>Asynchronous replication guarantees that every acknowledged change exists on all replicas before commit
+<variant>Synchronous replication never uses a network, while asynchronous replication always uses one
+
+102.Why are database backups necessary even when replication is available?
+<variant>Because replication can protect only indexes and not table data
+<variantright>Because accidental deletion or corruption may also propagate to replicas, while backups can provide an independent recovery point
+<variant>Because replicas cannot contain committed database records
+<variant>Because replication automatically removes the need for transaction recovery
+<variant>Because backups prevent all hardware failures from occurring
+
+103.What is the difference between Recovery Point Objective (RPO) and Recovery Time Objective (RTO)?
+<variant>RPO measures the number of backup copies, while RTO measures the number of database replicas
+<variant>RPO measures the time needed to restore service, while RTO measures the acceptable amount of data loss
+<variantright>RPO specifies the target limit for data loss measured in time, while RTO specifies the target time for restoring service
+<variant>RPO specifies the maximum transaction execution time, while RTO specifies the maximum query response time
+<variant>RPO specifies how frequently indexes are rebuilt, while RTO specifies how frequently checkpoints are created
+
+104.the way database data and supporting structures are arranged on storage devices, including how records are placed in files, how files are divided into pages, and how indexes are used to access information.
+<variantright>Physical database organization
+<variant>Logical database design
+<variant>Database normalization
+<variant>Data modeling
+<variant>Database transaction management
+
+105.a collection of memory buffers managed by a DBMS to hold copies of database pages read from persistent storage or modified in memory.
+<variant>Database index
+<variant>Storage extent
+<variantright>Buffer pool
+<variant>Transaction log
+<variant>Slot directory
+
+106.a unit of data managed by a DBMS for storage and retrieval, which may contain records, record-management information, and a page header.
+<variant>Database transaction
+<variant>Storage extent
+<variantright>Database page
+<variant>Index node
+<variant>Data file
+
+107.a page structure that uses a directory of entries to identify record positions, allowing records to move within the page without requiring every reference to change.
+<variant>Hash bucket
+<variant>Sequential file
+<variant>Buffer pool
+<variant>Heap file
+<variantright>Slotted-page structure
+
+108.a file organization in which records are stored without maintaining a particular ordering based on a key, with new records placed in available space.
+<variant>Ordered file organization
+<variant>B+ tree organization
+<variantright>Heap file organization
+<variant>Sequential file organization
+<variant>Clustered organization
+
+109.a physical file organization that arranges records according to a search key, potentially improving sequential processing and range queries but making insertions more expensive.
+<variant>Buffer-based organization
+<variant>Heap file organization
+<variant>Nonclustered index organization
+<variantright>Ordered file organization
+<variant>Hash index organization
+
+110.an auxiliary data structure that helps a DBMS locate records without scanning the entire data file by using search-key values and references to records or pages.
+<variant>Tablespace
+<variant>Buffer pool
+<variant>Extent
+<variant>Database page
+<variantright>Index
+
+111.a balanced tree structure in which internal nodes guide searches and leaf nodes typically contain ordered keys and references, with linked leaves supporting range queries.
+<variantright>B+ tree
+<variant>Hash index
+<variant>Slotted-page structure
+<variant>Heap file
+<variant>Dictionary encoding
+
+112.an indexing technique that uses a hash function to map a search-key value to a bucket, making it suitable for equality searches but generally less suitable for range queries.
+<variant>Column-oriented indexing
+<variant>B+ tree indexing
+<variant>Sequential indexing
+<variantright>Hash indexing
+<variant>Clustered indexing
+
+113.an index stored separately from a table's data that contains search keys and references to the corresponding rows or data locations.
+<variantright>Nonclustered index
+<variant>Buffer index
+<variant>Ordered data file
+<variant>Clustered index
+<variant>Primary storage structure
+
+114.a type of database storage that keeps the fields of each record together and is well suited to transactional workloads that frequently retrieve or update complete records.
+<variant>Run-length encoding
+<variant>Delta encoding
+<variant>Dictionary encoding
+<variant>Column-oriented storage
+<variantright>Row-oriented storage
+
+115.a database storage approach that keeps values from the same column together and is particularly useful for analytical workloads that read a small number of columns from many rows.
+<variantright>Column-oriented storage
+<variant>Heap file organization
+<variant>Sequential file organization
+<variant>Clustered indexing
+<variant>Row-oriented storage
+
+116.a compression technique that replaces repeated values with compact identifiers, such as representing department names with small integer codes.
+<variant>Buffer replacement
+<variant>Page-level compression
+<variantright>Dictionary encoding
+<variant>Run-length encoding
+<variant>Delta encoding
+
+117.a group of database pages allocated as a unit in systems that use extent-based allocation, helping the DBMS manage storage for growing database objects.
+<variant>Slot directory
+<variant>Buffer pool
+<variantright>Extent
+<variant>Hash bucket
+<variant>Tablespace
+
+118.a database index that determines or closely corresponds to the physical organization of a table's data according to an index key, potentially improving range queries on that key.
+<variant>Hash index
+<variant>Nonclustered index
+<variantright>Clustered index
+<variant>Covering index
+<variant>Transaction log
+
+</script>
+<script type="text/plain" id="base-net">
+1)An operator tests code against a Cisco Integrated Services Router using the Netmiko module in the Python interpreter. After successfully connecting to the device, the operator leaves the workstation for 5 minutes. When the operator returns, the device is no longer alive. What should the operator do to re-establish the connection?
+<variant>Use the Netmiko set_alive() method.
+<variant>None of them.
+<variant>Use the Netmiko reconnect() method.
+<variantright>Use the Netmiko establish_connection() method.
+<variant>Use the ConnectHandler object to build a connection.
+
+2)Which option is common trends in the network industry in the context of automation?
+<variant>actively testing automation in production
+<variantright>implementing DevOps processes and principles
+<variant>increasing the rate and use of the CLI
+<variant>hiring more engineers to scale network management
+<variant>adoption of close source
+
+3)Refer to the following Python script. Which message will be printed?
+models=["ASA", "NEXUS", "CATALYST"]
+if "asa" in models:
+print("models variable contains ASA")
+elif "nexus".upper() in models:
+print("models variable contains NEXUS")
+elif models[-1] == "CATALYST":
+print("models variable contains CATALYST")
+else:
+print("No Match Was Found!")
+<variant>models variable contains CATALYST
+<variant>Error
+<variantright>models variable contains NEXUS
+<variant>models variable contains ASA
+<variant>No Match Was Found!
+
+4)Which command is used to locate a Python package that is stored on the Python Package Index?
+<variant>pip lookup
+<variant>pip locate
+<variant>pip find
+<variant>pip where
+<variantright>pip search
+
+5)Which statement describes what YANG translator does?
+<variant>The translator provides a list of YANG objects as a result of parsing.
+<variantright>The translator converts and transforms YANG modules into other formats.
+<variant>The translator provides a parsed YANG module as a result of translation.
+<variant>None of them
+<variant>The translator provides a validated YANG module as a result of translation.
+
+6)Which statement about YAML is true?
+<variant>YAML is not case-sensitive.
+<variant>None of them
+<variantright>YAML uses indents for structuring the content.
+<variant>YAML uses tabs and spaces.
+<variant>Strings must always be presented in quotes.
+
+7)What is the benefit of creating a requirements.txt file from a virtual environment for a Python project?
+<variant>It is a tool for running automated tests
+<variant>None of them
+<variantright>It allows team members to replicate the same environment as the developer
+<variant>It can automatically deploy the Python project to production
+<variant>It helps manage the version of Python in the virtual environment
+
+8)Which main problem do virtual environments solve?
+<variant>They help developers finish their work faster by automating the development cycle.
+<variant>They increase network connectivity on the application.
+<variant>All of them
+<variant>They do not require a developer to install libraries again.
+<variantright>They solve the “It works on my machine; I’m not sure why it doesn’t work on yours” problem.
+
+9)Which DevOps tool is commonly used to notify about successful or failed builds in the CI/CD pipeline?
+<variant>GitLab
+<variant>Ansible
+<variantright>Cisco Webex
+<variant>Sci-Lab
+<variant>Docker
+
+10)Which option explains what SDLC stands for?
+<variant>Security Development Life Cycle
+<variant>System Developed Less Content
+<variant>Security Driving Large Changes
+<variant>Software Developed with Legacy Code
+<variantright>Software Development Life Cycle
+
+11)What is common build systems that can be deployed on-premises?
+<variant>Travis CI
+<variant>Jira
+<variant>API
+<variantright>Jenkins
+<variant>Scrum
+
+12)Which network automation use case verifies that all networking devices only communicate with each other using secured mechanisms?
+<variant>configuration management
+<variant>reporting
+<variantright>continuous compliance
+<variant>pre- and post-validation
+<variant>none of them
+
+13)Which method is used to automate a multidomain network?
+<variant>GUI
+<variant>SQL
+<variantright>API
+<variant>CLI
+<variant>console
+
+14)Which option represent the proper syntax for basic variable replacement using Jinja2?
+<variant>{variable}
+<variant>{% variable %}
+<variant>{ variable }
+<variantright>{{variable}}
+<variant>{“ variable “}
+
+15)Which option describe how you view the facts that are returned when using the facts module?
+<variant>Debug a variable called ios_facts.
+<variant>Use only register to debug the registered variable.
+<variant>Use only debug to debug the registered variable.
+<variantright>Use the debug statement to debug a fact directly by name.
+<variant>Debug the variable called facts that exists.
+
+16)Which configuration management tools type requires at least some process running between the controller and managed device?
+<variant>virtual configuration management tools
+<variant>agentless configuration management tools
+<variantright>agent-based configuration management tools
+<variant>proxy agent configuration management tools
+<variant>none of them
+
+17)Which statement describes a Git remote repository?
+<variantright>A remote repository is where the files of the project reside, and it is also from where all other local copies are pulled.
+<variant>A remote repository is where snapshots, or commits, are stored on the local machine of each person.
+<variant>A remote repository is where all the changes that are performed are placed.
+<variant>A remote repository is where the files are stored as they are modified.
+<variant>All of them
+
+18)Which data format heavily uses whitespace indentations to define data structure?
+<variantright>YAML
+<variant>JSON
+<variant>XML
+<variant>CSV
+<variant>PIP
+
+19)Which HTTP method is used to modify but not completely update a resource?
+<variant>PUT
+<variant>MODIFY
+<variantright>PATCH
+<variant>TRACE
+<variant>GET
+
+20)What command does the network engineer use to start the configuration process in Vagrant?
+<variant>vagrant up
+<variant>vagrant run
+<variant>vagrant provision
+<variantright>vagrant init
+<variant>vagrant connect
+
+21)What has Cisco implemented on platforms across various technology domains that enables multidomain automation?
+<variantright>APIs
+<variant>Security
+<variant>Guestshell
+<variant>Smart Licensing
+<variant>None of them
+
+22)How should the username and password be formatted before Base64 encoding?
+<variantright>"username:password"
+<variant>"username;password"
+<variant>username:password
+<variant>"username_password"
+<variant>"username+password"
+
+23)Which protocol can use YANG models?
+<variant>SNMP
+<variant>MAP
+<variant>OpenConfig
+<variantright>NETCONF
+<variant>Config
+
+24)What keyword argument may be used with the json.dumps() function to pretty print a JSON object when converted from a Python dictionary?
+<variant>deep
+<variant>pretty_print
+<variantright>indent
+<variant>dump
+<variant>space
+
+25)Which of the following is an advantage of the Waterfall model?
+<variantright>Progress Measurement
+<variant>Flexibility for unexpected changes
+<variant>Inexpensive modifications to the application
+<variant>Fast development and testing
+<variant>All of them
+
+26)Which method must be used to convert a JSON object to a supported Python data type?
+<variant>json.dump()
+<variant>json.get()
+<variant>json.scanner
+<variantright>json.loads()
+<variant>json.dumps()
+
+27)Which statement about development environments is true?
+<variant>Python environments manage containers.
+<variantright>Docker manages containers.
+<variant>Docker manages VMs.
+<variant>Vagrant manages Python projects.
+<variant>None of them
+
+28)Which methodology is designed to quickly build a product's initial version in order to understand the requirements and scope?
+<variantright>Prototyping
+<variant>Scrum
+<variant>Agile
+<variant>RAD (Rapid Application Development)
+<variant>Waterfall
+
+29)Which model includes operational and configuration data in a single model?
+<variant>OpenConfig input
+<variant>CLI output
+<variant>Native output
+<variant>IETF output
+<variantright>OpenConfig output
+
+30)Which command is used to execute an Ansible playbook?
+<variant>ansible-book
+<variant>ansible-play
+<variant>ansible-doc
+<variantright>ansible-playbook
+<variant>ansible
+
+31)What does a network operation team require in order to successfully benefit from network automation?
+<variant>The network must be completely upgraded to the latest vendor models.
+<variant>The network operation team needs to hire more network engineers.
+<variantright>Network Operations teams need a cohesive network management.
+<variant>Network Operation teams need to be able to use multiple tools for network automation.
+<variant>All of them.
+
+32)Which object of the response variable contains a Boolean data type that indicates if the API call was successful?
+<variant>nothing
+<variant>reason
+<variant>text
+<variantright>ok
+<variant>status_code
+
+33)What is a reason to use XML namespaces?
+<variant>none of them
+<variant>to describe the element
+<variant>to easily identify a desired element
+<variant>to combine elements by their purpose
+<variantright>to avoid element name conflicts
+
+34)Which option are Scrum ceremonies?
+<variant>all of them
+<variant>sprint initiation
+<variant>project planning meeting
+<variant>monthly review
+<variantright>sprint retrospective
+
+35)Which parameter can be used to deploy configurations in the configuration module?
+<variantright>src
+<variant>config
+<variant>cmd
+<variant>document
+<variant>command
+
+36)What is considered a disadvantage of Controller-Level management?
+<variant>small scope of impact
+<variantright>large scope of impact
+<variant>potential for configuration drift
+<variant>no scope of impact
+<variant>time-consuming to configure and manage
+
+37)A variable of a dictionary data type named inventory has the following value: {"csr1kv1":{"vendor":"cisco"}}. Which Python command will print the value of the "vendor" key?
+<variant>print(inventory ["csr1kv1"][“0”])
+<variant>print(inventory ["vendor"])
+<variant>print(inventory ["csr1kv1"])
+<variant>print(inventory [0]["vendor"])
+<variantright>print(inventory ["csr1kv1"]["vendor"])
+
+38)Which is not a benefit of DevOps culture and mindset?
+<variant>None of them.
+<variant>Improved speed and agility to deploy network configurations.
+<variant>Iterative and continual Improvement.
+<variantright>Using faster-converging routing protocols.
+<variant>Using tools that improve collaboration and communication.
+
+39)Which YANG tool did Cisco develop?
+<variant>Tree
+<variantright>YANG Suite
+<variant>Pyang
+<variant>goyang
+<variant>Yangson
+
+40)Which statement is considered a core principle of the Lean methodology?
+<variant>Lean focuses on doing whatever it takes to get the job done regardless of the expense.
+<variant>Lean encourages creating a large inventory so that a lack of available resources does not impact production.
+<variantright>Lean focuses on eliminating waste and processes that do not add value.
+<variant>Lean focus only on predicting customer demand.
+<variant>Lean focus on predicting customer demand and developing products efficiently in anticipation of future market demands.
+
+41)Which use case enables historical tracking of changes for compliance and audits?
+<variant>Continuous Compliance
+<variant>None of them
+<variant>All of them
+<variantright>Automated Backups
+<variant>Zero-Touch Provisioning
+
+42)Which statement about DevOps is true?
+<variant>DevOps isn’t a change in culture and process that emphasizes increased collaboration between teams.
+<variantright>DevOps culture can be summarized with the acronym CALMS (culture, automation, lean, measurement, sharing).
+<variant>DevOps is silo-oriented.
+<variant>In DevOps, network engineers and software engineers do not collaborate.
+<variant>In DevOps, software engineers do not collaborate with others.
+
+43)What is the typical size of a Scrum team?
+<variant>more than 15 team members
+<variant>2 to 6 team members
+<variantright>5 to 11 team members
+<variant>8 to 15 team members
+<variant>less than 5 team members
+
+44)APIs that do not implement REST principles are called?
+<variant>REST-less APIs
+<variant>Anti-REST APIs
+<variantright>Non-RESTful APIs
+<variant>Non-HTTP APIs
+<variant>All APIs
+
+45)What is one primary attribute of next-generation programmatic interfaces?
+<variant>They must be flexible and support various types of encoding formats such as Tcl and Python.
+<variant>They should support various types of encoding formats such as HTTP, SSH, and TLS.
+<variant>They must support various types of transport: HTTPS, Telnet, and TCP.
+<variant>They must support various types of encoding formats such as HTTPS, Telnet, and TCP.
+<variantright>They must be flexible and support various types of encoding formats such as XML and JSON.
+
+46)Which RFC describes YANG?
+<variant>RFC 6021
+<variant>RFC 6241
+<variant>RFC 6022
+<variantright>RFC 6020
+<variant>RFC 6019
+
+47)Which two statements best describe the current state of network operations?
+<variantright>SNMP is the primary programmatic interface for network management systems to communicate with network devices.
+<variant>All of them.
+<variant>RESTful APIs are the primary programmatic interface for network management systems to communicate with network devices.
+<variant>Network engineers automate all their tasks.
+<variant>Network teams should have to hire more engineers as the network grows.
+
+48)Which statement about Ansible is true?
+<variant>Ansible cannot be used to configure and manage network devices.
+<variant>None of them
+<variant>Ansible requires the use of the Jinja2 template to manage configurations.
+<variantright>Ansible does not require Python to be installed on network devices to manage them.
+<variant>Ansible requires Python be installed on network devices to manage them
+
+49)If you are using the package installer for Python, which command installs all Python packages with specified versions from a text file?
+<variant>pip freeze > reqirements.txt
+<variant>pip install -requirements requirements.txt
+<variant>pip install --no-cache-dir requirements.txt
+<variant>pip install requirements.txt
+<variantright>pip install -r requirements.txt
+
+50)What should a folder contain for Python to consider it as a package?
+<variant>Nothing. Python will consider it as a package as long as it contains a valid Python file.
+<variantright>A __init__.py file, which can be empty.
+<variant>None of them
+<variant>A __name__.py conditional statement in the program itself.
+<variant>A __main__.py file, which contains the package initializing code.
+
+51)Which one statement about RESTCONF is true?
+<variant>NETCONF and RESTCONF use the different YANG modules to represent the network device configuration.
+<variantright>RESTCONF uses HTTPS as a application protocol.
+<variant>RESTCONF is a connection-oriented protocol.
+<variant>RESTCONF adheres to the REST API design.
+<variant>RESTCONF does not allow for merge operations of the network device configurations.
+
+52)Which option is NETCONF datastores?
+<variant>existing
+<variant>explore
+<variant>initial
+<variantright>running
+<variant>configuring
+
+53)Cisco ISE belongs to which network domain?
+<variantright>security
+<variant>service provider
+<variant>none of them
+<variant>data center
+<variant>enterprise
+
+54)What is primary reason for a Git merge conflict?
+<variant>multiple branches available for a merge
+<variant>all of them
+<variant>software issues found during the code review process
+<variant>none of them
+<variantright>competing lines in a single file in merged branches
+
+55)Which type of automation use case is appropriate if you need to shut down an interface when errors are found on that interface?
+<variant>reporting
+<variant>continuous compliance
+<variant>configuration management
+<variantright>event-driven network automation
+<variant>automated backups
+
+56)Which Ansible command-line utility can be used to view offline documentation?
+<variant>ansible
+<variant>ansible-book
+<variantright>ansible-doc
+<variant>ansible-playbook
+<variant>ansible-config
+
+57)Which feature of Git allows a user to create a copy of a repository and own and manage it independently from the original repository?
+<variantright>Fork
+<variant>Pull request
+<variant>Clone
+<variant>Get request
+<variant>Merge
+
+58)A module that is named inventory has a variable that is called devices. After successfully importing the module using import inventory, what is the proper syntax to print the contents of the variable?
+<variant>print(inventory.devices())
+<variant>print(devices)
+<variant>print(inventory["devices"])
+<variant>print(devices())
+<variantright>print(inventory.devices)
+
+59)Which module is used in Ansible to generate text files from Jinja templates?
+<variant>dest
+<variantright>template
+<variant>temp
+<variant>copy
+<variant>source
+
+60)Which option is an open source multivendor SSH Python package?
+<variant>ACI
+<variant>NAPALM
+<variantright>Netmiko
+<variant>Genie
+<variant>Cobra
+
+61)What is the equivalent of a dictionary or hash in YAML?
+<variant>List
+<variantright>Mapping
+<variant>Dictionary
+<variant>Hyphen
+<variant>Sequence
+
+62)Which option is common DevOps tools categories?
+<variantright>continuous integration
+<variant>cloud management
+<variant>service provider
+<variant>prechecks and postchecks
+<variant>only control management
+
+63)The root element in XML data has the xmlns:prod="http://www.cisco.com/ns/" namespace. How can you easily apply the namespace to all elements with the least amount of effort?
+<variant>Using the and syntaxes, apply the namespace to the child and subchild elements.
+<variant>Nothing. The namespace will be applied to all child elements by default.
+<variant>Using the and syntaxes, only apply the namespace to the child elements. Subchild elements inherit it automatically.
+<variantright>Change the namespace type to default.
+<variant>All of them.
+
+64)Which option best describes the reason for using automation tools like Python and Ansible in large enterprise networks?
+<variant>None of them.
+<variant>Obtain information programmatically.
+<variant>Easily configure a networking device.
+<variant>Eliminate the need for the CLI.
+<variantright>Eliminate human error and standardize the configuration while bringing speed and efficiency to network operations.
+
+65)Which statement about the ios_command module is true?
+<variant>It is used to send show commands to devices exclusively.
+<variant>It cannot returns the command response of the command sent to the device.
+<variant>It is used to send configuration commands to devices.
+<variantright>It is used to send operational and show commands to devices.
+<variant>It returns the commands that are sent to the device.
+
+66)Which of the following tools can isolate an operating system and contain all the necessary dependencies used as part of a reproducible environment?
+<variantright>Vagrant
+<variant>Qemu
+<variant>All of them
+<variant>Pipenv
+<variant>Docker
+
+67)Which statement about YANG validators is true?
+<variant>Validators provide a compiled YANG module as a result of validation.
+<variant>Validators provide a parsed YANG module as a result of validation.
+<variant>All of them
+<variantright>Validators provide a list of warnings and errors as a result of validation.
+<variant>Validators provide a list of YANG objects as a result of validation.
+
+68)Which parameter is required when using the template module?
+<variant>none of them
+<variant>template
+<variant>destination
+<variantright>src
+<variant>source
+
+69)What should a user receive when the API call limit for that user has been reached?
+<variantright>429 Too Many Requests
+<variant>408 Request Timeout
+<variant>404 Client side
+<variant>503 Service Unavailable
+<variant>403 Forbidden
+
+70)Which statement about a YANG leaf is true?
+<variant>A leaf describes double points of data.
+<variant>A leaf has no data itself.
+<variantright>A leaf describes a single point of data.
+<variant>A leaf has no value.
+<variant>A leaf describes multiple points of data.
+
+71)Which format is human-friendly in presenting a model in the CLI when working with Pyang?
+<variant>DSDL
+<variant>UML
+<variantright>Tree
+<variant>Flow
+<variant>YIN
+
+72)Which statement best describes ncclient?
+<variant>It is an open-source Python-based NETCONF server.
+<variant>It is an close-source Python-based NETCONF client.
+<variantright>It is an open-source Python-based NETCONF client.
+<variant>It is a Cisco utility for working with RESTCONF.
+<variant>It is an open-source Go-based NETCONF client.
+
+73)Which two of the following options are the main data encoding formats that are commonly used in Application Programming Interfaces?
+<variantright>JSON
+<variant>HTML
+<variant>SQL
+<variant>PDF
+<variant>DOCX
+
+74)What is a Dockerfile used for in Docker?
+<variantright>To build a container image from a set of instructions
+<variant>None of them
+<variant>To deploy a container to a production environment
+<variant>To configure a Docker host machine
+<variant>To manage networking between containers
+
+75)To which YAML value does the following JSON data convert?
+{"inventory": ["csr1kv1", "ios-xe"]}
+<variantright>---
+inventory:
+- csr1kv1
+- ios-xe
+<variant>---
+inventory:
+csr1kv1: ios-xe
+<variant>---
+- inventory
+- csr1kv1
+- ios-xe
+<variant>---
+inventory:
+- csr1kv1:
+<variant>---
+inventory:
+- ios-xe
+
+76)What category of YANG models?
+<variant>IETF models
+<variantright>open models
+<variant>OSI models
+<variant>private models
+<variant>IANA models
+
+77)Which of the following statements about Ansible is TRUE?
+<variant>There are three types of modules defined in Ansible : Core, Extra and Custom.
+<variant>Plays in Ansible contain one or more playbooks.
+<variant>None of them
+<variantright>The unit action in Ansible is called a Task and it is written in YAML.
+<variant>Ansible playbooks are written in JSON.
+
+78)Which of the following is a characteristic of a distributed version control system (VCS)?
+<variant>The system stores only the files that each team member works on.
+<variantright>Every team member has their own complete copy of the project files, and changes are tracked to prevent conflicts.
+<variant>None of them
+<variant>Changes made by one engineer are always compatible with changes made by another engineer.
+<variant>Every team member has access to a central repository to make changes.
+
+79)Which statement regarding the Python YAML module is true?
+<variantright>It is possible to convert a YAML file to the Python list and dictionary data type using the safe_load method.
+<variant>It is possible to convert a YAML file to the JSON data type using the safe_load method.
+<variant>The YAML module no needs to be installed with pip before using.
+<variant>The YAML module needs to be installed with pip before using.
+<variant>It is possible to convert a YAML file only to the Python dictionary data type using the safe_load method.
+
+80)Which Git indicator divides the changes from various branches?
+<variant>////////////
+<variant>+++++++
+<variantright>=======
+<variant><<<<<<< HEAD
+<variant>>>>>>>> dev
+
+81)What is one reason why Simple Network Management Protocol (SNMP) is not an optimal protocol for programmatic network device configuration?
+<variant>SNMP is only used for network monitoring.
+<variant>All of them.
+<variant>Unlike other network automation protocols, SNMP offers no security.
+<variantright>SNMP is not as reliable as other network configuration protocols.
+<variant>SNMP is a new protocol, and many Network Engineers have not worked with it.
+
+82)Which command is used to navigate through Git branches?
+<variant>git check
+<variantright>git checkout
+<variant>git remote
+<variant>git branch
+<variant>git config
+
+83)Which configuration management tool is 100 percent agentless?
+<variantright>Ansible
+<variant>Salt
+<variant>Chef
+<variant>Puppet
+<variant>Sugar
+
+84)Which statement characterize the YANG Suite tool?
+<variant>YANG Suite autogenerates RESTCONF-only request objects for a given model.
+<variantright>YANG Suite autogenerates NETCONF and RESTCONF request objects for a given model.
+<variant>YANG Suite autogenerates NETCONF-only request objects for a given model.
+<variant>YANG Suite offers only a CLI.
+<variant>YANG Suite offers a detailed SQL.
+
+85)Which of the following is used to store the output of a task in a variable?
+<variant>handler
+<variant>command
+<variant>ios_command
+<variantright>register
+<variant>ios_facts
+
+86)ACI is integrated with an SD-WAN controller and provides information on how to prioritize traffic to or from a particular application. Which pair of domains is involved?
+<variantright>enterprise and data center
+<variant>all of them
+<variant>data center and service provider
+<variant>service provider and enterprise
+<variant>data center and security
+
+87)In a NetDevOps CI/CD pipeline, what triggers the deployment of new code to the production network?
+<variant>The creation of a pull request
+<variant>The completion of unit tests
+<variant>The completion of network tests in a simulated environment
+<variantright>The successful testing and approval of a Git pull request
+<variant>All of them
+
+88)Which one example are valid JSON formatted strings in Python?
+<variant>{"vlan_ids":[100,200,300]}
+<variantright>'[["csr1kv1", "cisco"], ["csr1kv1", "cisco"]]'
+<variant>[{"hostname":"csr1kv", "uptime":"184 days"}]
+<variant>““{"vlan_ids":[100,200,300]}””
+<variant>[["csr1kv1", "cisco"], ["csr1kv1", "cisco"]]
+
+89)What is a benefit of a Docker container?
+<variant>Docker containers will run VMs.
+<variant>Docker didn't have containers.
+<variant>Docker containers do not require an operating system.
+<variant>Containers can emulate an entire operating system.
+<variantright>Containers provide application portability and simplify development environments.
+
+90)Which option is type of YANG software tools?
+<variant>None of them
+<variant>All of them
+<variant>YANG modeling
+<variant>YANG profilers
+<variantright>YANG parsers
+
+91)Select the DevOps process in which developers or IT operations teams can programmatically provision and manage the infrastructure stack - such as virtual machines, networks, and connectivity - for a software application.
+<variant>IDaaS
+<variant>PaaS
+<variantright>IaC
+<variant>IaaS
+<variant>SaaS
+
+92)Characteristics of unified threat management (UTM) include all of the following except:
+<variantright>UTM fully integrates all of the security functions installed on the device.
+<variant>Combines security functions such as firewalls, intrusion detection systems (IDS), anti-malware, and data loss prevention (DLP) in a single appliance.
+<variant>None of them
+<variant>UTM can be a convenient solution for small networks.
+<variant>Enabling all of the security functions in a UTM device can have a significant performance impact.
+
+93)Security Operations infrastructure includes security information and event management – SIEM - platform, analysis tools, and SOC engineering.
+<variantright>True
+<variant>False
+
+94)Which IoT technology is backed by ultra-low latency, massive connectivity and scalability for IoT devices, more efficient use
+<variant>6G
+<variantright>5G
+<variant>2G
+<variant>3G
+<variant>4G
+
+95)Select True or False for the following statement: PKI systems are based on public-key cryptosystems and include digital certificates and certificate authorities .
+<variant>False
+<variantright>True
+
+96)Select the type of cybersecurity solution or feature that discovers threats by identifying activity that deviates from a baseline.
+<variant>Integrated development environment - IDE
+<variantright>User and entity behavior analytics - UEBA
+<variant>Dynamic User List - DUL
+<variant>Software configuration management - SCM
+<variant>Zero Trust Network Access - ZTNA
+
+97)Platform as a Service - PaaS – is best described as:
+<variant>An underlying network infrastructure that virtualizes physical computing resources, data partitioning, scaling, security, backup.
+<variantright>An online space where customers can develop, run, and manage applications without the complexity of building and maintaining the infrastructure typically associated with developing and launching an app.
+<variant>A licensing and delivery model in which software is licensed on a subscription basis and is centrally hosted.
+<variant>All of them
+<variant>None of them
+
+98)Which of the following are limitations of Zero Trust Network Access 1?
+<variant>Secures everything
+<variant>Adheres to the principles of Least Privileged Access
+<variantright>Doesn't protect data
+<variant>Secures all apps
+<variant>Protect data
+
+99)True or False. Most Botnets are designed to withstand the loss of a command and control - CnC - server, meaning that the entire Botnet infrastructure must be disabled almost simultaneously.
+<variantright>True
+<variant>False
+
+100)PCI DSS is mandated and administered by the:
+<variant>United Nations - UN
+<variantright>PCI Security Standards Council - SSC
+<variant>European Union - EU
+<variant>None of them
+<variant>U.S. Federal Government
+
+101)True or False. An effective security strategy is to deploy Perimeter-Based Network defenses, where countermeasures are defined at a handful of well-defined ingress/egress points to the network. You can then assume that everything on the internal network can be trusted.
+<variant>True
+<variantright>False
+
+102)Effective LLM data policies and file plans should include change management and _________ controls.
+<variant>retention
+<variant>all of them
+<variant>expiration
+<variant>none of them
+<variantright>version
+
+103)Which SecOps Improve function is rooted in revisiting prior incidents and asking how these incidents can be better prevented or mitigated in the future?
+<variant>Process Improvement
+<variantright>Capability Improvement
+<variant>Event
+<variant>Quality Review
+<variant>Process Reset
+
+104)Which SOC function allows for accelerated incident response through the execution of standardized and automated playbooks that work upon inputs from security technology and other data flows?
+<variant>SOLAR
+<variant>DLP
+<variantright>SOAR
+<variant>SIEM
+<variant>EDR
+
+105)On the NGFW, which type of User-ID technique can be configured to probe Microsoft Windows servers for active network sessions of a user?
+<variant>None of them
+<variantright>Server Probing
+<variant>Client Probing
+<variant>Connection Probing
+<variant>Internet Probing
+
+106)What is the decimal equivalent of 1110?
+<variant>10
+<variant>16
+<variant>12
+<variant>8
+<variantright>14
+
+107)Which technique is NOT used to break the command and control – CnC - phase of the Cyber Kill Chain®?
+<variant>None of them
+<variant>DNS sinkholing
+<variantright>Vulnerability and Patch Management
+<variant>Blocking outbound traffic to known malicious sites and IP addresses
+<variant>DNS poisoning
+
+108)How does automation in SecOps configuration contribute to faster incident response readiness?
+<variant>By focusing solely on configuring preventative controls, thus eliminating incidents.
+<variant>By automatically resolving all detected incidents without human intervention.
+<variant>By ensuring consistent application of baseline security policies and reducing human error in repetitive setup tasks.
+<variant>By significantly reducing the number of security alerts generated.
+<variantright>By pre-configuring response actions and playbooks in SOAR platforms based on defined security policies, allowing for quicker activation during an incident.
+
+109)True or False. The Cyber-Attack Lifecycle framework is a five-step process that an attacker can implement in order to attack a network.
+<variantright>False
+<variant>True
+
+110)At which OSI layer does the PDU contain sequence and acknowledgement numbers?
+<variant>2
+<variant>1
+<variantright>4
+<variant>5
+<variant>3
+
+111)Which Prisma Access SASE capability can be used to block inappropriate content - such as pornography and gambling - or websites that businesses simply don’t want users accessing while at work, such as streaming services like Netflix.
+<variant>Zero Trust Network Access - ZTNA
+<variant>Virtual Private Network - VPN
+<variantright>Secure Web Gateway - SWG
+<variant>Data Loss Prevention - DLP
+<variant>Software as a Service - SaaS
+
+112)What type of attack is intended to rapidly cause damage to the victim's network and system infrastructure, as well as their business and reputation?
+<variant>None of them
+<variantright>Distributed Denial of Service - DDoS
+<variant>Social Engineering Attack
+<variant>Reconnaissance Attack
+<variant>Man in the Middle Attack - MITM
+
+113)Which of the following is not a benefit of implementing a Zero-Trust network?
+<variant>Improved ability to securely enable transformative IT initiatives.
+<variant>Greater efficiency for achieving and maintaining compliance with security and privacy mandates.
+<variant>All of them.
+<variant>Clearly improved effectiveness in mitigating data loss with visibility and safe enablement of applications.
+<variantright>Higher total cost of ownership – TCO - with a consolidated and fully integrated security operating platform.
+
+114)Which cloud native technology balances separation, excellent compatibility with existing apps, and a high degree of operational control with good density potential and easy integration into software development flows?
+<variant>Saas
+<variant>Serverless
+<variant>Caas
+<variantright>Containers
+<variant>Thin VMs
+
+115)A lower ____________ parameter can reduce LLM hallucinations.
+<variant>expiration
+<variant>accuracy
+<variant>coherence
+<variant>consistency
+<variantright>temperature
+
+116)Which consideration is not associated with secure virtualization?
+<variantright>Hypervisor Sprawl
+<variant>All of them
+<variant>Dormant VMs
+<variant>Intra-VM Communication
+<variant>Hypervisor Vulnerabilities
+
+117)Select True or False for the following statement. Packet-Filtering Firewalls operate at Layer 3 (network layer) of the Open Systems Interconnection (OSI) reference model.
+<variantright>True
+<variant>False
+
+118)Which control point in a Zero-Trust Model scans all content for malicious activity and data theft?
+<variant>Access
+<variant>None of them
+<variant>Device/Workload
+<variantright>Transaction
+<variant>Identity
+
+119)The term for LLM generated text that is not logically consistent with input, but still sounds plausible to a human reader is _____________.
+<variant>parallel assumption
+<variant>facsimile
+<variant>neural cross-connect
+<variant>overreliance
+<variantright>hallucination
+
+120)______________ are forms of digitally altered media that use AI to create believable messages engineered to encourage people to provide access to information or systems they would otherwise protect.
+<variantright>Deepfakes
+<variant>Supervised learning
+<variant>Rogue Agents
+<variant>Altered Learning Agents - AGAs
+<variant>Mirror transformers
+
+121)Which Wildfire verdict indicates no security risk but might display obtrusive behavior - for example, adware, spyware, and browser helper objects?
+<variant>DDoS
+<variant>Malware
+<variantright>Grayware
+<variant>Phishing
+<variant>Benign
+
+122)The first phase of implementing security in virtualized data centers consists of:
+<variant>None of them
+<variantright>Consolidating servers within trust levels
+<variant>Implementing a dynamic computing fabric
+<variant>Consolidating servers across trust levels
+<variant>Selectively virtualizing network security functions
+
+123)Which cloud computing deployment model is used exclusively by a single organization?
+<variant>Management
+<variant>Public
+<variant>Community
+<variantright>Private
+<variant>Hybrid
+
+124)Which cybersecurity regulation strengthens data protection for European Union - EU - residents and addresses the export of personal data outside the EU?
+<variant>Critical Infrastructure Protection - CIP
+<variant>Payment Card Industry Data Security Standard - PCI DSS
+<variant>North American Electric Reliability Corporation - NERC
+<variant>Canada Personal Information Protection and Electronic Documents Act - PIPEDA
+<variantright>General Data Protection Regulation - GDPR
+
+125)HTTPS interacts with which OSI layer?
+<variant>Data Link
+<variant>Session
+<variant>Transport
+<variant>Physical
+<variantright>Application
+
+126)Which SecOps element includes external functions to help achieve goals?
+<variant>Business
+<variantright>Interfaces
+<variant>People
+<variant>Event
+<variant>Visibility
+
+127)Which Linux command gives you extensive help on how to use a command?
+<variant>guide
+<variant>more
+<variant>help
+<variantright>man
+<variant>help
+
+128)DevSecOps, Development and Operations, teams meet regularly, share analytics, and co-own projects from beginning to end.
+<variantright>True
+<variant>False
+
+129)Data that moves in and out of the virtualized environment from the host network or a corresponding traditional data center is also known as:
+<variant>East-West
+<variant>Unknown
+<variant>South-West
+<variant>North-East
+<variantright>North-South
+
+130)Which of the following is NOT a strength of Prisma Access - SASE cloud-delivered management?
+<variant>All of them
+<variant>Flexible Management Options
+<variant>Visibility Into the Management Options
+<variant>Continuous Configuration Assessment
+<variantright>Rapid Application Development
+
+131)Which term refers to stripping header information as a PDU is passed from one layer to a higher layer?
+<variant>Encapsulation
+<variant>Labeling
+<variant>Packetization
+<variantright>De-encapsulation
+<variant>None of them
+
+132)The concept of "shifting left" is most closely associated with which methodology?
+<variant>ITIL Service Management
+<variant>Waterfall development
+<variant>Cloud-Protection
+<variant>Traditional SecOps
+<variantright>DevSecOps
+
+133)Which Prisma SaaS applications are allowed because of a legitimate business need, with restrictions, but not provided by IT?
+<variant>Visible
+<variant>Sanctioned
+<variant>Unsanctioned
+<variant>Security
+<variantright>Tolerated
+
+134)Which Secure the Enterprise network security management technology enables centralized control, log collection, and policy workflow automation across all your next-generation firewalls (scalable to tens of thousands of firewalls:from a single pane of glass?
+<variant>VM Series Firewall
+<variant>Next Generation Firewall
+<variant>Prisma Cloud
+<variantright>Panorama
+<variant>Subscription Services
+
+135)Select True or False - Zero Trust eliminates Implicit Trust
+<variant>False
+<variantright>True
+
+136)Select True or False - Zero Trust is intended to remedy the deficiencies of perimeter-centric strategies.
+<variant>False
+<variantright>True
+
+137)True or False. A vulnerability is a small piece of software code, part of a malformed data file, or a sequence – string - of commands created by an attacker to cause unintended or unanticipated behavior in a system or software.
+<variant>True
+<variantright>False
+
+138)Which remediation endpoint action disables all network access on compromised endpoints except for traffic to the Cortex XDR management console, preventing these endpoints from communicating with and potentially infecting other endpoints?
+<variantright>Isolate Endpoints
+<variant>Quarantine Files
+<variant>Block Executions
+<variant>Automated response
+<variant>Terminate Processes
+
+139)True of False. The principle of least privilege in network security requires that only the permission or access rights necessary to perform an authorized task is denied.
+<variant>True
+<variantright>False
+
+140)Which Prisma Access Architecture Layer provides SD-WAN, VPN, ZTNA, and QoS capabilities?
+<variant>Zero Trust Network Access
+<variantright>Network-as-a-service
+<variant>Management
+<variant>Public Cloud
+<variant>Security-as-a-service
+
+141)Select the phrase below that best fills in the blank in the following sentence - A successful SASE deployment employs a ____________________ approach, as it services a company's need to provide application resources for a hybrid work demand.
+<variantright>cloud first
+<variant>restricted
+<variant>mobile
+<variant>mobility
+<variant>proprietary
+
+142)Sanctioned SaaS applications fulfill a legitimate business need, but certain usage restrictions may be necessary to reduce risk.
+<variantright>False
+<variant>True
+
+143)The CI/CD pipeline integrates Development and Operations teams to improve productivity by automating infrastructure and workflows as well as continuously measuring application performance.
+<variantright>True
+<variant>False
+
+144)An IPv6 address is structured with how many bits?
+<variant>32
+<variantright>128
+<variant>1024
+<variant>256
+<variant>64
+
+145)Which VPN technology is currently considered the preferred method for securely connecting a remote endpoint device back to an enterprise network?
+<variant>Internet Protocol Security - IPSEC
+<variant>None of them
+<variantright>Secure Socket Layer - SSL
+<variant>Point-to-point Tunneling protocol - PPTP
+<variant>Secure Socket tunneling protocol - SSTP
+
+146)Which of the following are not examples of an endpoint?
+<variant>Point of Sale Terminal - POS
+<variant>Desktop
+<variantright>None of them
+<variant>Smartphone
+<variant>Mainframe
+
+147)Which SOC tool allows an organization to define incident analysis and response procedures in a digital workflow format.
+<variant>DLP
+<variant>SOLAR
+<variantright>SOAR
+<variant>EDR
+<variant>SIEM
+
+148)True or False. Someone with limited hacking and/or programming skills that uses malicious programs (malware:written by others to attack a computer or network is known as a newbie.
+<variant>True
+<variantright>False
+
+149)Which layer of the hierarchical networking model is responsible for high-speed routing and switching? Routers and switches at this layer are designed for high-speed packet routing and forwarding.
+<variant>Distribution
+<variant>Server
+<variant>Access
+<variant>Internet
+<variantright>Core
+
+150)Which subnetwork is 192.168.25.50/28 on?
+<variant>192.168.25.64
+<variant>192.168.25.0
+<variant>192.168.25.50
+<variant>192.168.0.0
+<variantright>192.168.25.48
+
+151)The term “cloud native” refers to an approach to building and running applications that takes full advantage of a cloud computing delivery model instead of an on-premises data center.
+<variantright>True
+<variant>False
+
+152)LLM supervised learning requires _____________.
+<variantright>data labels and classifications
+<variant>bias
+<variant>prompts
+<variant>natural language
+<variant>transformers
+
+153)Which of the following is NOT one of the 10 Tenets of an Effective SASE Solution?
+<variant>Agility
+<variant>None of them
+<variantright>Complexity
+<variant>Monitoring and Reporting
+<variant>Cost Reduction
+
+154)The cloud computing service model in which a provider’s applications run on a cloud infrastructure and the consumer does not manage or control the underlying infrastructure is known as:
+<variant>Identity as a Service
+<variantright>Software as a Service
+<variant>Infrastructure as a Service
+<variant>Desktop as a Service
+<variant>Platform as a Service
+
+155)Which Cortex XDR WIldfire analysis technique detonates previously unknown submissions in a custom- built, evasion-resistant virtual environment to determine real-world effects and behavior?
+<variantright>Dynamic
+<variant>Data Lake
+<variant>Virtual
+<variant>Bare-Metal
+<variant>Static
+
+156)SOC playbooks coordinate across technologies, security teams, and external users for centralized data visibility and action.
+<variantright>True
+<variant>False
+
+157)Which Security Operating Platform capability supports a coordinated security platform that accounts for the full scope of an attack, across the various security controls that compose the security posture. This allows organizations to quickly identify and block known threats.
+<variant>Reduce the attack surface.
+<variantright>Prevent all known threats, fast.
+<variant>None of them.
+<variant>Full Visibility.
+<variant>Detect and prevent new, unknown threats with automation.
+
+158)Which security-as-a-service layer in Prisma Access SASE capability provides visibility into SaaS application usage, understands where their sensitive data resides, enforces company policies for user access, and protects their data from hackers.
+<variant>Data Loss Prevention - DLP
+<variant>Secure Web Gateway - SWG
+<variantright>Cloud Access Security Broker - CASB
+<variant>Threat Prevention
+<variant>Access management
+
+159)Which application identification technique determines whether the initially detected application protocol is the "real one" or if it is being used as a tunnel to hide the actual application - for example, _Tor _might run inside HTTPS.
+<variant>Application signatures
+<variantright>Application protocol decoding
+<variant>Application protocol detection and decryption
+<variant>Application protocol decryption
+<variant>Heuristics
+
+160)Which of the following are not important characteristics and capabilities of advanced malware?
+<variantright>None of them
+<variant>Hiding techniques such as polymorphism and metamorphism
+<variant>Hiding techniques such as obfuscation
+<variant>Distributed, fault-tolerant architecture
+<variant>Multi-functionality
+
+161)Which of the following statements is the best way to describe Zero Trust?
+<variant>Never Trust - Never Verify
+<variantright>Never Trust - Always Verify
+<variant>Always Trust - Always Verify
+<variant>Zero Trust endpoint applications are automatically verified
+<variant>Always Trust - Never Verify
+
+162)Which SecOps Investigate function provides the data needed to perform the different types of investigation from severity triage to detailed analysis and hunting?
+<variantright>Forensics and Telemetry
+<variant>Processes
+<variant>Detailed Analysis
+<variant>Breach Response
+<variant>Change Control
+
+163)Which SecOps Identify function defines the event prioritization based on impact to the business to help guide the analyst’s actions through the incident response lifecycle?
+<variant>Content Engineering
+<variant>Investigate
+<variantright>Severity Triage
+<variant>Initial Research
+<variant>Escalation Process
+
+164)Identify the broadcast address from the following.
+<variant>192.168.0.255/16
+<variant>214.19.21.255/14
+<variantright>192.168.12.127/25
+<variant>10.24.36.48/28
+<variant>23.45.78.34/51
+
+165)Which Prisma Access capability offers simplified workflows with secure out-of-the-box configurations?
+<variantright>Cloud Management
+<variant>Best-in-Class-Security
+<variant>Security Protection
+<variant>Identity Security
+<variant>Access and Protection
+
+166)Which tenet is a core component of SASE, creating a single platform for administrators to manage security controls for all application types?
+<variant>Data Loss Prevention - DLP
+<variant>Software Defined - Wide Area Network - SD-WAN
+<variant>Autonomous Digital Experience Monitoring - ADEM
+<variantright>Cloud Access Security Broker - CASB
+<variant>Zero Trust Network Access - ZTNA
+
+167)Which OSI layer is responsible for setting up, maintaining, and ending ongoing information exchanges across a network?
+<variant>3
+<variant>7
+<variantright>5
+<variant>4
+<variant>6
+
+168)Which of the following would NOT be an element for discussion in a Prisma Access SASE design review?
+<variant>None of them
+<variant>Service Connections
+<variant>Authentication Capabilities
+<variant>Default Routes
+<variantright>Website Enrollments
+
+169)Which area network separates the control and management processes from the underlying networking hardware, making them available as software that can be easily configured and deployed?
+<variant>VLAN
+<variant>LAN
+<variantright>SD-WAN
+<variant>CAN
+<variant>WAN
+
+170)Which key capability of Cortex Cloud identity security decouples workload identity from IP addresses?
+<variant>UEBA
+<variantright>Machine Identity
+<variant>IAM Security
+<variant>KFU
+<variant>Access Management
+
+171)The cloud computing service model in which a provider’s applications run on a cloud infrastructure and the consumer does not manage or control the underlying infrastructure is known as:
+<variant>Identity as a Service -IDaaS
+<variantright>Software as a Service - SaaS
+<variant>Platform as a Service - PaaS
+<variant>None of them
+<variant>Infrastructure as a Service - IaaS
+
+172)One problem with LLMs is _____________ , which can result from model training associating data with a particular demographic.
+<variantright>bias
+<variant>hallucination
+<variant>overreliance
+<variant>manipulation
+<variant>facsimile
+
+173)What is one significant benefit of automating the implementation of security controls?
+<variant>The physical layout and ergonomics of the SOC workspace.
+<variantright>Enhanced scalability, allowing security configurations to be rapidly deployed and updated across a growing and dynamic IT environment.
+<variant>The elimination of compliance requirements.
+<variant>Making the security configuration less flexible to changes.
+<variant>A reduction in the variety of security tools needed.
+
+174)True or False. The Security Operating Platform consists of a tightly integrated system of components and services, including a partner ecosystem, that delivers consistent security across the network, endpoints, and cloud.
+<variant>False
+<variantright>True
+
+175)Which of the following best describes the "People" pillar in SOC operations?
+<variant>The end-users whose activity the SOC monitors.
+<variant>The vendors who supply security tools to the SOC.
+<variantright>The skilled cybersecurity professionals (analysts, engineers, managers: responsible for executing SOC functions, their expertise, and ongoing training.
+<variant>All of them
+<variant>The individuals responsible for the physical security of the SOC facility.
+
+176)A Zero Trust network security model is based on which of the following security principles?
+<variant>Due Diligence
+<variantright>Least privilege
+<variant>Negative Control
+<variant>Logic Bomb
+<variant>Non-repudiation
+
+177)What is the primary advantage of leveraging automation and AI for SecOps configuration and implementation?
+<variantright>To free up skilled security personnel from repetitive, manual tasks, allowing them to focus on more strategic initiatives, threat hunting, and complex incident analysis.
+<variant>To increase the complexity of the security stack.
+<variant>To ensure that security configurations are never changed once implemented.
+<variant>To make the SecOps team smaller by replacing most human roles.
+<variant>None of them
+
+178)In the serverless model, applications rely on managed services that abstract away the need to manage, patch, and secure infrastructure and virtual machines.
+<variant>False
+<variantright>True
+
+179)Which SASE tenet provides segment-wise insights across the entire service delivery path, allowing real and synthetic traffic analysis that enables organizations to proactively drive remediation of digital experience problems?
+<variant>Zero Trust Network Access - ZTNA
+<variantright>Autonomous Digital Experience Monitoring - ADEM
+<variant>Cloud Access Security Broker - CASB
+<variant>Software Defined - Wide Area Network - SD-WAN
+<variant>Secure Web Gateway - SWG
+
+180)Which Security Operating Platform capability allows organizations to exert positive control based on applications, users, and content, with support for open communication, orchestration, and visibility?
+<variant>Detect and prevent new, unknown threats with automation
+<variant>Provide full visibility
+<variantright>Reduce the attack surface
+<variant>Prevent all known threats, fast
+<variant>None of them
+
+181)GKE has logging and monitoring functions built in.
+<variant>False
+<variantright>True
+
+182)You are a cloud engineer at Cymbal Bank. You need to share the auditing and compliance standards with your CTO that cover controls over financial reporting and both public and private controls over security, availability, and confidentiality. Which compliance standard covers this?
+<variant>TCP IP
+<variant>GDPR
+<variantright>SOX
+<variant>FIPs 140-2
+<variant>PCI-DSS
+
+183)What is the primary benefit to a Google Cloud customer of using resources in several zones within a region?
+<variant>For expanding services to customers in new areas
+<variantright>For improved fault tolerance
+<variant>For centralized management and administrative control over all resources in a region
+<variant>For getting discounts on other zones
+<variant>For better performance
+
+184)Which ONE of the following statements is TRUE when discussing the SSL capabilities of Google Cloud Load Balancer?
+<variant>You must use one of the 3 pre-configured “Google-managed profiles” to specify the level of compatibility appropriate for your application.
+<variant>Google Cloud Load Balancers require, and will only accept, a Google-managed SSL Cert.
+<variant>If no SSL policy is set, the SSL policy is automatically set to the most constrained policy, which is RESTRICTED.
+<variant>None of them
+<variantright>The Google-managed profile, COMPATIBLE, allows clients which support out-of-date SSL features.
+
+185)To set up hybrid deployments for DNS resolution, which type of DNS policy should you use?
+<variantright>Server policy
+<variant>Routing policy
+<variant>All of them
+<variant>Traffic policy
+<variant>Response policy
+
+186)Which ONE of the following statement is TRUE regarding regulatory compliance on Google Cloud?
+<variant>None of them
+<variant>Proper configuration of encryption and firewalls is the only requirement for achieving regulatory compliance.
+<variant>Google has no plans at this time to expand its already-extensive portfolio of regulatory compliance certifications.
+<variant>Contacting your regulatory compliance certification agency is the only way to find out whether Google currently supports that particular standard.
+<variantright>Google's Cloud products regularly undergo independent verification of security, privacy, and compliance controls.
+
+187)You are an administrator for Cymbal Bank’s Mobile Development Team. You want to control how long different users can access the Google Cloud console, the Cloud SDK, and any applications that require user authorization for Google Cloud scopes without having to reauthenticate. More specifically, you want users with elevated privileges (project owners and billing administrators) to reauthenticate more frequently than regular users at the organization level. What should you do?
+<variantright>In the Admin console, select Google Cloud session control and set a reauthentication policy that requires reauthentication. Choose the reauthentication frequency from the drop-down list.
+<variant>Create a custom role for project owners and billing administrators at the organization level in the Google Cloud console. Add the reauthenticationRequired permission to this role. Assign this role to each project owner and billing administrator.
+<variant>Create a custom role for project owners and billing administrators at the organization level in the Google Cloud console. Add the reauthenticationRequired permission to this role. Create a Google Group that contains all billing administrators and project owners. Apply the custom role to the group.
+<variant>Navigate to IAM in the Google Cloud Console, assign a custom IAM policy to project owners and billing administrators that specifies a reauthentication frequency, and apply it at the organization level.
+<variant>Open all Google Cloud projects that belong to Cymbal Bank’s Mobile Development team. Find each project’s Google Cloud session control setting, and configure a reauthentication policy that requires reauthentication. Choose the reauthentication frequency from the drop-down list.
+
+188)In the Network Connectivity Center, what are the two main types of spokes that can be connected to a hub?
+<variant>Global spokes and Hybrid spokes
+<variant>Regional spokes and Global spokes
+<variant>VPC spokes and Global spokes
+<variant>None of them
+<variantright>VPC spokes and Hybrid spokes
+
+189)Which ONE of the following is IAM Objects that can be used to organize resources in Google Cloud?
+<variant>Container
+<variantright>Project
+<variant>Bucket
+<variant>Role
+<variant>Member
+
+190)You want to improve network performance. You are not comfortable using the public internet to route traffic. Which service tier is the best fit?
+<variant>Free version
+<variant>Pro version
+<variant>Prime tier
+<variant>Standard tier
+<variantright>Premium tier
+
+191)Which IAM role contains permissions to create, modify, and delete networking resources, except for firewall rules and SSL certificates?
+<variant>Security viewer
+<variant>Network viewer
+<variant>Security administrator
+<variant>Network operator
+<variantright>Network administrator
+
+192)Cymbal Bank experienced a recent security issue. A rogue employee with admin permissions for Compute Engine assigned existing Compute Engine users some arbitrary permissions. You are tasked with finding all these arbitrary permissions. What should you do to find these permissions most efficiently?
+<variant>Use Event Threat Detection and configure Continuous Exports to filter and write only Firewall logs to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by evasion: Iam, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>All of them
+<variantright>Use Event Threat Detection and trigger the IAM Anomalous grants detector. Publish results to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by category: iam, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>Use Event Threat Detection and trigger the IAM Anomalous Grant detector. Publish results to Cloud Logging. In the Security Command Center, select Cloud Logging as the source, filter by category: anomalies, and sort to find the attack time window. Click on Persistence: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+<variant>Use Event Threat Detection and configure Continuous Exports to filter and write only Firewall logs to the Security Command Center. In the Security Command Center, select Event Threat Detection as the source, filter by category: anomalies, and sort to find the attack time window. Click on Evasion: IAM Anomalous Grant to display Finding Details. View the Source property of the Finding Details section.
+
+193)What feature will allow Cymbal Bank to delete or change the storage class of objects in Cloud Storage buckets?
+<variant>Object versioning
+<variantright>Lifecycle management rules
+<variant>Rotation periods
+<variant>Use signed URLs to temporarily grant access to objects, and manually delete or change storage class after access
+<variant>Retention policies
+
+194)What is the primary purpose of Packet Mirroring in network security?
+<variantright>To create a duplicate copy of network traffic for analysis.
+<variant>None of them
+<variant>To redirect traffic to a different network interface.
+<variant>To encrypt network traffic for privacy.
+<variant>To filter out unwanted traffic from a network.
+
+195)Which feature of Google Cloud will Cymbal Bank use to prevent unauthorized container images from being deployed into production environments?
+<variantright>Binary Authorization
+<variant>VPN
+<variant>Cloud Monitoring
+<variant>Audit logs
+<variant>Cloud Build
+
+196)The loan application from Cymbal Bank’s lending department collects credit reports that contain credit payment information from customers. According to bank policy, the PDF reports are stored for six months in Cloud Storage, and access logs for the reports are stored for three years. You need to configure a cost-effective storage solution for the access logs. What should you do?
+<variant>Set up a logging export dataset in BigQuery to collect data from Cloud Logging and the Security Command Center. Create table expiry rules to delete logs after three years.
+<variant>Set up a logging export dataset in BigQuery to collect data from Cloud Logging and Cloud Monitoring. Create table expiry rules to delete logs after three years.
+<variant>None of them
+<variantright>Set up a logging export bucket in Cloud Storage to collect data from Cloud Audit Logs. Configure object lifecycle management rules to delete logs after three years.
+<variant>Set up a logging export bucket in Cloud Storage to collect data from the Security Command Center. Configure object lifecycle management rules to delete logs after three years.
+
+197)Order these IAM role types from broadest to finest-grained.
+<variant>Predefined roles, custom roles, basic roles
+<variantright>Basic roles, predefined roles, custom roles
+<variant>Custom roles, basic roles, predefined roles
+<variant>Custom roles, predefined roles, basic roles
+<variant>Predefined roles, basic roles, custom roles
+
+198)Why might a Google Cloud customer use resources in several regions around the world?
+<variant>To earn discounts
+<variant>To offer localized application versions in different regions
+<variant>For improved fault tolerance
+<variantright>To bring their applications closer to users around the world, and for improved fault tolerance
+<variant>To improve security
+
+199)Which of the following best practices help optimize load balancing cost?
+<variant>Overprovisioning load balancer resources to handle peak traffic loads.
+<variant>All of them
+<variantright>Implementing a caching layer with a content delivery network (CDN).
+<variant>Selecting the most expensive load balancer type for maximum performance.
+<variant>Ignoring load balancer health checks to avoid additional API calls.
+
+200)Which ONE of the following vulnerability is scanned for when you use Web Security Scanner?
+<variant>User data in images.
+<variant>Insecure logins.
+<variantright>Mixed content.
+<variant>All of them
+<variant>Personalized data in object names.
+
+201)Why would a customer consider the Coldline storage class?
+<variantright>To save money on storing infrequently accessed data.
+<variant>To store high-performance, low-latency data.
+<variant>To save money on storing frequently accessed data.
+<variant>To use the Coldline Storage API.
+<variant>To improve security.
+
+202)Cymbal Bank has suffered a remote botnet attack on Compute Engine instances in an isolated project. The affected project now requires investigation by an external agency. An external agency requests that you provide all admin and system events to analyze in their local forensics tool. You want to use the most cost-effective solution to enable the external analysis. What should you do?
+<variantright>Use Cloud Audit Logs. Filter Admin Activity audit logs for only the affected project. Use a Pub/Sub topic to stream the logs from Cloud Audit Logs to the external agency’s forensics tool.
+<variant>Use Event Threat Detection. Trigger the IAM Anomalous Grant detector to detect all admins and users with admin or system permissions. Export these logs to the Security Command Center. Give the external agency access to the Security Command Center.
+<variant>Use Cloud Monitoring and Cloud Logging. Filter Cloud Monitoring to view only system and admin logs. Expand the system and admin logs in Cloud Logging. Use Pub/Sub to export the findings from Cloud Logging to the external agency’s forensics tool or storage.
+<variant>None of them
+<variant>Use the Security Command Center. Select Cloud Logging as the source, and filter by category: Admin Activity and category: System Activity. View the Source property of the Finding Details section. Use Pub/Sub topics to export the findings to the external agency’s forensics tool.
+
+203)What is a Kubernetes pod?
+<variant>A group of clusters
+<variant>A group of nodes
+<variant>A group of VMs
+<variant>A group of applications
+<variantright>A group of containers
+
+204)How does VPC Peering exchange routing information between two peered VPCs?
+<variant>It uses Border Gateway Protocol (BGP) to dynamically exchange routes.
+<variant>None of them
+<variant>It relies on the default route table to forward traffic between the VPCs.
+<variantright>It automatically discovers and propagates routes through the Google Cloud Router.
+<variant>It requires manual configuration of static routes in each VPC's route table.
+
+205)What is the correct use case for Cloud Storage?
+<variant>None of them
+<variant>Cloud Storage is well suited to providing data warehousing services.
+<variantright>Cloud Storage is well suited to providing durable and highly available object storage.
+<variant>Cloud Storage is well suited to providing the root file system of a Linux virtual machine.
+<variant>Cloud Storage is well suited to providing RDBMS services.
+
+206)Cymbal Bank has a Cloud SQL instance that must be shared with an external agency. The agency’s developers will be assigned roles and permissions through a Google Group in Identity and Access Management (IAM). The external agency is on an annual contract and will require a connection string, username, and password to connect to the database. How would you configure the group’s access?
+<variant>None of them
+<variant>Use Secret Manager. Use the resource attribute to set a key-value pair with key as duration and values as expiry period one year from now. Add secretmanager.viewer role for the group that contains external developers.
+<variant>Use Secret Manager for the connection string and username, and use Cloud Key Management Service for the password. Use tags to set the expiry period to the timestamp one year from now. Add secretmanager.secretVersionManager and secretmanager.secretAccessor roles for the group that contains external developers.
+<variant>Use Cloud Key Management Service. Use the destination IP address and Port attributes to provide access for developers at the external agency. Remove the IAM access after one year and rotate the shared keys. Add cloudkms.cryptoKeyEncryptorDecryptor role for the group that contains the external developers.
+<variantright>Use Secret Manager. Use the duration attribute to set the expiry period to one year. Add the secretmanager.secretAccessor role for the group that contains external developers.
+
+207)Cymbal Bank needs to statistically predict the days customers delay the payments for loan repayments and credit card repayments. Cymbal Bank does not want to share the exact dates a customer has defaulted or made a payment with data analysts. Additionally, you need to hide the customer name and the customer type, which could be corporate or retail. How do you provide the appropriate information to the data analysts?
+<variant>Generalize all dates to year and month with date shifting. Use a predefined infoType for customer name. Use a custom infoType for customer type with regular expression.
+<variant>None of them
+<variantright>Generalize all dates to year and month with date shifting. Use a predefined infoType for customer name. Use a custom infoType for customer type with a custom dictionary.
+<variant>Generalize all dates to year and month with bucketing. Use the built-in infoType for customer name. Use a custom infoType for customer type with a custom dictionary.
+<variant>Generalize all dates to year and month with bucketing. Use the built-in infoType for customer name. Use a custom infoType for customer type with regular expression.
+
+208)You are designing a Google Cloud network for a large financial services company with strict security requirements. The network needs to isolate sensitive customer data from other resources and limit communication between specific network segments. Which of the following network topologies would be most suitable for this scenario?
+<variantright>Gated ingress and egress
+<variant>Tree
+<variant>Hub-and-spoke
+<variant>Mesh
+<variant>Mirrored
+
+209)How will Cymbal Bank be able to determine who performed a particular administrative action and when?
+<variant>VPC service controls
+<variant>VPC flow logs
+<variantright>Audit logs
+<variant>Cloud Monitoring
+<variant>Binary Authorization
+
+210)Which tool will Cymbal Bank use to synchronize their identities from their on-premise identity management system to Google Cloud?
+<variant>Active Directory
+<variant>Service Accounts
+<variantright>Google Cloud Directory Sync
+<variant>Google Cloud Identity Synchronization Tool (GCSync)
+<variant>Cloud Identity
+
+211)Why might a Google Cloud customer choose to use Cloud Run functions?
+<variantright>Their application contains event-driven code that they don't want to provision compute resources for.
+<variant>Their application has a legacy monolithic structure that they want to separate into microservices.
+<variant>Cloud Run functions is a free service for hosting computer operations.
+<variant>Cloud Run functions are specifically designed for long-running tasks and batch processing.
+<variant>Cloud Run functions are the primary way to run C++ applications in Google Cloud.
+
+212)You are designing a web application for Cymbal Bank so that customers who have credit card issues can contact dedicated support agents. Customers may enter their complete credit card number when chatting with or emailing support agents. You want to ensure compliance with PCI-DSS and prevent support agents from viewing this information in the most cost-effective way. What should you do?
+<variant>Use customer-supplied encryption keys (CSEK) and Cloud Key Management Service (KMS) to detect and encrypt sensitive information.
+<variant>Use customer-managed encryption keys (CMEK) and Cloud Key Management Service (KMS) to detect and encrypt sensitive information.
+<variant>Detect sensitive information with Cloud Natural Language API.
+<variantright>Implement Cloud Data Loss Prevention using its REST API.
+<variant>None of them
+
+213)How can you avoid hallucinations when using a large language model?
+<variant>Train the model to operate with very few constraints.
+<variantright>Train the model on a clean, curated dataset.
+<variant>None of them
+<variant>Do not add any context to your prompts.
+<variant>Train the LLM on a smaller dataset.
+
+214)You have recently joined Cymbal Bank as a cloud engineer. You created a custom VPC network, selecting to use the automatic subnet creation mode and nothing else. The default network still exists in your project. You create a new Linux VM instance and select the custom VPC as the network interface. You try to SSH into your instance, but you are getting a “connection failed” error. What answer best explains why you cannot SSH into the instance?
+<variant>You did not assign an external IP address to your Linux VM. Since your custom VPC network does not provide any external IPs by default, you cannot SSH into the instance.
+<variant>You should have deleted the default network. When you have multiple VPCs in your project, Compute Engine can’t allow you to connect because overlapping IP ranges prevent the API from establishing a root connection.
+<variant>You should have used the default network when setting up your instance. While custom networks support instance creation, they should only be used for internal communication.
+<variant>You should have used custom subnet creation mode. Since the default VPC still exists, automatic mode created subnets in the same regions, which led to overlapping IP addresses.
+<variantright>You did not set up any firewall rules on your custom VPC network. While the default VPC comes with a predefined firewall rule that allows SSH traffic, these need to be added to any custom VPCs.
+
+215)When you use the internal IP address of the forwarding rule to specify an internal Network Load Balancer next hop, the load balancer can only be:
+<variant>None of them
+<variant>In the same subnet as the next hop route or a Shared VPC network.
+<variant>In the same subnet as the next hop route.
+<variant>In the same VPC network as the next hop route.
+<variantright>In the same VPC network as the next hop route or in a peered VPC network.
+
+216)In Google Cloud VPCs, what scope do subnets have?
+<variantright>Regional
+<variant>Zonal
+<variant>Global
+<variant>Multi-regional
+<variant>Private
+
+217)In regards to VPC Flow Logs, which of the following statements is correct?
+<variant>There is a delay and performance penalty in routing logged IP packets.
+<variant>None of them
+<variant>Logs cannot be analyzed in BigQuery or visualized in Looker Studio.
+<variantright>Logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
+<variant>Log updates are provided every 5 minutes.
+
+218)Cloud Interconnect or Cloud VPN can be used to securely extend your data center network into Google Cloud projects.
+<variant>False
+<variantright>True
+
+219)Which of the following approaches to multi-project networking uses a centralized network administration model?
+<variantright>Shared VPC
+<variant>None of them
+<variant>VPC Network Peering
+<variant>Cloud VPN
+<variant>Cloud VPN and Shared VPC
+
+220)Cymbal Bank is releasing a new loan management application using a Compute Engine managed instance group. External users will connect to the application using a domain name or IP address protected with TLS 1.2. A load balancer already hosts this application and preserves the source IP address. You are tasked with setting up the SSL certificate for this load balancer. What should you do?
+<variant>Create a Google-managed SSL certificate. Attach a global dynamic external IP address to the internal Application Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an HTTPS proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variant>Create a self-managed SSL certificate. Attach a global static external IP address to the internal Application Load Balancer. Create a forwarding rule that routes incoming requests to the proxy.
+<variant>Import a self-managed SSL certificate. Attach a global static external IP address to the external proxy Network Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an SSL proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variant>Import a self-managed SSL certificate. Attach a global static external IP address to the external proxy Network Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create a TCP proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+<variantright>Create a Google-managed SSL certificate. Attach a global static external IP address to the global external Application Load Balancer. Validate that an existing URL map will route the incoming service to your managed instance group backend. Load your certificate and create an HTTPS proxy routing to your URL map. Create a global forwarding rule that routes incoming requests to the proxy.
+
+221)Generative AI is a type of artificial intelligence that can ____.
+<variantright>Generate text, images, or other data using generative models.
+<variant>Generate responses on real-time data.
+<variant>Perform complex calculations and mathematical operations.
+<variant>Make predictions about future events.
+<variant>None of them
+
+222)How will Cymbal Bank enable resources with only internal IP addresses to make requests to the Internet?
+<variant>Shared VPC
+<variantright>Cloud NAT
+<variant>Dedicated Interconnect
+<variant>Google private access
+<variant>VPN
+
+223)Which ONE of the following is NOT a security best practice on Kubernetes.
+<variant>Restrict access between pods.
+<variant>Upgrade your GKE infrastructure.
+<variantright>Disable Workload Identity.
+<variant>Use shielded GKE nodes.
+<variant>Allow unrestricted communication between all pods
+
+224)Which of the following describes a Virtual Private Cloud (VPC)?
+<variant>A cloud-based content delivery network that caches data at Google’s PoPs.
+<variant>A fully distributed, software-defined, managed service for traffic distribution.
+<variant>A service that routes traffic through a Google Point of Presence (PoP).
+<variant>An option that allows one or more direct, private connections to Google.
+<variantright>A secure, individual, private cloud-computing network hosted within a public cloud.
+
+225)Your company is located in a city where Google Cloud does not have a Dedicated Interconnect location, but you need a private connection to your Google Cloud Virtual Private Cloud (VPC). Which Cloud Interconnect option is most suitable for this scenario?
+<variant>Network Connectivity Center
+<variantright>Partner Interconnect
+<variant>Carrier Peering
+<variant>Dedicated Interconnect
+<variant>None of them
+
+226)Which of the following is not a good practice for constructing prompts?
+<variantright>Include long and detailed sentences.
+<variant>Keep it short and simple.
+<variant>None of them
+<variant>Vary your prompts.
+<variant>Avoid ambiguity.
+
+227)Cymbal Bank has compliance requirements to ensure certain data is stored, processed, and never transferred or used outside of Europe. Which Google Cloud feature can help them achieve this?
+<variantright>Organization policy constraints
+<variant>VPN
+<variant>Audit logs
+<variant>VPC service controls
+<variant>Sensitive Data Protection
+
+228)Cymbal Bank has a compliance requirement to have control over key lifecycle and rotation periods. Which Google Cloud feature can they leverage to satisfy that requirement?
+<variant>Audit logs
+<variant>VPN
+<variantright>CMEK with Cloud KMS
+<variant>VPC service controls
+<variant>PCI-DSS compliance
+
+229)Cymbal Bank recently discovered service account key misuse in one of the teams during a security audit. As a precaution, going forward you do not want any team in your organization to generate new external service account keys. You also want to restrict every new service account’s usage to its associated Project. What should you do?
+<variant>Run the gcloud resource-manager org-policies allow command with the boolean constraints iam.disableServiceAccountKeyCreation and iam.disableCrossProjectServiceAccountUsage with Organization ID.
+<variant>Navigate to the IAM & Admin section in Google Cloud Console. Under Service Accounts, select all service accounts, and then disable key generation and cross-project usage.
+<variant>Navigate to Organizational policies in the Google Cloud Console. Select your organization. Select iam.disableServiceAccountKeyCreation. Under Policy Enforcement, select Merge with parent. Click Save. Repeat the process for iam.disableCrossProjectServiceAccountLienRemoval.
+<variant>Run the gcloud resource-manager org-policies enable-enforce command with the constraints iam.disableServiceAccountKeyCreation, and iam.disableCrossProjectServiceAccountUsage and the Project IDs you want the constraints to apply to.
+<variantright>Navigate to Organizational policies in the Google Cloud Console. Select your organization. Select iam.disableServiceAccountKeyCreation. Customize the applied to property, and set Enforcement to ‘On’. Click Save. Repeat the process for iam.disableCrossProjectServiceAccountUsage.
+
+230)Which of the following practices is LEAST likely to improve network security in Google Cloud?
+<variant>Enabling VPC flow logs to monitor network traffic.
+<variantright>Assigning public IP addresses to all virtual machines in a VPC.
+<variant>Implementing network firewall rules to control traffic.
+<variant>Regularly reviewing and updating IAM (Identity and Access Management) permissions.
+<variant>None of them
+
+231)Which feature of Google Cloud will Cymbal Bank use to control the source locations and times that authorized identities will be able to access resources?
+<variant>VPN
+<variant>Service Accounts
+<variant>Identity-aware Proxy
+<variant>IAM Roles
+<variantright>IAM Conditions
+
+232)To enable Private Google Access for a VPC network:
+<variant>Enable it on all desired subnets and on Cloud Router.
+<variant>None of them
+<variant>Enable it on the VPC network, on the desired subnets, and on Cloud Router.
+<variant>Enable it on the VPC network.
+<variantright>Enable it on all desired subnets in the VPC network.
+
+233)Which tool will Cymbal Bank use to enforce authentication and authorization for services deployed to Google Cloud?
+<variant>Firewall rules
+<variant>Google Cloud Armor
+<variant>VPN
+<variantright>Identity-Aware proxy
+<variant>Application Load Balancer
+
+234)Utilizing projects and IAM roles to control access to your VMs is considered a best practice
+<variantright>True
+<variant>False
+
+235)You are designing a virtual machine in the cloud to act as a network gateway between an external public network and a private internal network. To ensure strong security and traffic separation, what technology can you implement?
+<variant>Premium Tier IPs
+<variant>Cloud VPN
+<variant>VLAN tagging within a single NIC
+<variant>SOX
+<variantright>Multiple Network Interface Cards (NICs)
+
+236)Cymbal Bank uses Google Kubernetes Engine (GKE) to deploy its Docker containers. You want to encrypt the boot disk for a cluster running a custom image so that the key rotation is controlled by the Bank. GKE clusters will also generate up to 1024 randomized characters that will be used with the keys with Docker containers. What steps would you take to apply the encryption settings with a dedicated hardware security layer?
+<variant>In the Google Cloud console, navigate to Google Kubernetes Engine. Select your cluster and the boot node inside the cluster. Enable customer-managed encryption. Use Cloud HSM to generate random bytes and provide an additional layer of security.
+<variantright>Create a new GKE cluster with customer-managed encryption and HSM enabled. Deploy the containers to this cluster. Delete the old GKE cluster. Use Cloud HSM to generate random bytes and provide an additional layer of security.
+<variant>Create a new key ring using Cloud Key Management Service. Extract this key to a certificate. Use the Google Cloud Console to update the Kubernetes configuration. Validate using MAC digital signatures, and use a startup script to generate random bytes.
+<variant>Create a new key ring using Cloud Key Management Service. Extract this key to a certificate. Use the kubectl command to update the Kubernetes configuration. Validate using MAC digital signatures, and use a startup script to generate random bytes.
+<variant>Import the spreadsheets into Cloud Storage and create NoSQL tables. Use App Engine cron jobs to run monthly for Sales and quarterly for Marketing. Use a separate job to delete the data after 1 year.
+
+237)How does global Cloud Load Balancing allow you to balance HTTP-based traffic?
+<variant>Across multiple subnets in a single Virtual Private Cloud (VPC)
+<variantright>Across multiple Compute Engine regions.
+<variant>Across multiple virtual machine instances in a single Compute Engine region.
+<variant>Across multiple Google Cloud services.
+<variant>Across multiple physical machines in a single data center.
+
+238)For which of these interconnect options is a Service Level Agreement available?
+<variant>Direct Peering
+<variant>Premium Network Tier
+<variant>Standard Network Tier
+<variantright>Dedicated Interconnect
+<variant>Carrier Peering
+
+239)Which Google Cloud service provides defense against infrastructure and application Distributed Denial of Service (DDoS) attacks?
+<variant>Cloud DNS
+<variantright>Google Cloud Armor
+<variant>VPN
+<variant>Cloud Load Balancing
+<variant>Cloud CDN
+
+240)Which of the following statements is TRUE for the use of Cloud Identity?
+<variantright>Cloud Identity can work with any domain name that is able to receive email.
+<variant>A Google Workspace or Cloud Identity account can be associated with more than one Organization.
+<variant>All of them
+<variant>You cannot use both Cloud Identity and Google Workspace services to manage your users across your domain.
+<variant>Your organization must use Google Workspace services in order to use Cloud Identity.
+
+241)Which ONE of the following statements is TRUE concerning Google's built-in security measures?
+<variant>None of them
+<variantright>To guard against phishing attacks, all Google employee accounts require the use of U2F compatible security keys.
+<variant>An organization's on-premises resources are not allowed to connect to Google Cloud in order to lower the risk of DDoS attacks.
+<variant>Only Google-managed encryption keys are allowed to be used within Google Cloud.
+<variant>Customers always have the option to configure their instances to encrypt all of their data while it is "at rest" within Google Cloud.
+
+242)Where do the resources used to build Google Kubernetes Engine clusters come from?
+<variant>Cloud Functions
+<variant>App Engine
+<variantright>Compute Engine
+<variant>Cloud Storage
+<variant>Bare-metal servers
+
+243)You are tasked with developing an AI system on Google Cloud for a telecommunications business. This AI system will conduct sentiment analysis on conversations agents have with customers, and provide conversational recommendations to improve customer satisfaction in the future. What AI/ML-specific security controls do you need to plan for when developing this system?
+<variant>Select Google Cloud AI services that leverage a PaaS model. These are the only ones that can guarantee a secure-by-design foundation.
+<variant>Leverage an AI model-specific threat detection scanner. Threats between AI systems and non-AI systems have very little in common.
+<variant>Deploy your AI solution using managed instance groups (MIGs). These have baked in security controls specific to running AI workloads.
+<variant>None of them
+<variantright>AI systems are more interconnected than non-AI systems. Prepare for new attack vectors, as attackers can exploit vulnerabilities in one system to attack another.
+
+244)"Kubernetes service account" and "Google service account" are different names for the same type of service account.
+<variant>True
+<variantright>False
+
+245)You can use hybrid load balancing to connect these environments:
+<variant>VPN
+<variant>Google Cloud, AWS, and on-premises
+<variant>Google Cloud and on-premises
+<variant>Google Cloud and AWS
+<variantright>Google Cloud, other public clouds, and on-premises
+
+
+</script>
+
+<script>{
+const SUBJECTS=[
+ {id:'ai',name:'Искусственный интеллект в кибербезопасности'},
+ {id:'net',name:'Безопасность и автоматизация корпоративных сетей'},
+ {id:'itpm',name:'Управление IT-продуктами (Minor)'},
+ {id:'crypto',name:'Криптографические методы защиты информации'},
+ {id:'db',name:'Организация систем управления базами данных'},
+ {id:'phil',name:'Философия'},
+ {id:'info',name:'Теория информации'}];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// Format: question lines, then <variant>/<variantright> options; option text may span lines until a blank line.
+function parse(txt){
+  const qs=[];let cur=null,inOpt=true,blank=false;
+  // each tag on its own line, so files with several tags per line also parse
+  txt=txt.replace(/^﻿/,'').replace(/([^\s])[ \t]*(<(?:variantright|variant|question\d*)>)/gi,'$1\n$2');
+  // few blank lines => the file doesn't separate questions by them, so text after options starts a new question
+  const noSep=(txt.match(/\n[ \t]*\r?\n/g)||[]).length<(txt.match(/<variantright>/gi)||[]).length/2;
+  for(const raw of txt.split(/\r?\n/)){
+    let s=raw.replace(/\s+$/,'');
+    if(!s.trim()){blank=true;continue}
+    // a new question starts after a blank line, at a <question> tag, or at a numbered line ("12." / "12)")
+    const qt=/^\s*<question\d*>/i.test(s);
+    if(qt){s=s.replace(/^\s*<question\d*>\s*/i,'');inOpt=true;blank=true;if(!s)continue}
+    if(noSep||/^\s*\d+\s*[.)]/.test(s))blank=true;
+    const m=s.match(/^\s*<(variantright|variant)>(.*)$/i);
+    if(m&&cur){cur.o.push({t:m[2].trim(),ok:m[1].toLowerCase()==='variantright'});inOpt=true}
+    else if(m)continue;
+    else if(inOpt&&(blank||!cur)){cur={q:s.replace(/^\s*\d+\s*[.)]\s*/,''),o:[]};qs.push(cur);inOpt=false}
+    else if(inOpt)cur.o[cur.o.length-1].t+='\n'+s;
+    else cur.q+='\n'+s;
+    blank=false;
+  }
+  return qs.filter(q=>q.o.length>1&&q.o.some(o=>o.ok));
+}
+const imports=load('trn-imports',{});
+const bases={};
+for(const s of SUBJECTS){
+  const el=document.getElementById('base-'+s.id);
+  const txt=imports[s.id]||(el&&el.textContent.replace(/<\\\/script/gi,'</script'));
+  if(txt)bases[s.id]=parse(txt);
+}
+const nParts=load('trn-nparts',{});
+const defN=id=>bases[id].length>=120?4:3,nOf=id=>Math.min(nParts[id]||defN(id),bases[id].length);
+// default split keeps the old record keys, so saved results stay attached
+const pk=(id,i)=>nOf(id)===defN(id)?id+'-'+i:id+'-'+nOf(id)+'-'+i;
+const plural=n=>n%10===1&&n%100!==11?'часть':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'части':'частей';
+const partsOf=id=>{const L=bases[id].length,n=nOf(id),r=[];for(let i=0;i<n;i++){const a=Math.floor(i*L/n),b=Math.floor((i+1)*L/n);r.push(Array.from({length:b-a},(_,k)=>a+k))}return r};
+const best=load('trn-best',{}),wrong=load('trn-wrong',{}),bestPts=load('trn-bestpts',{});
+const BASE=100,STEP=50,MAX=300; // +50 за каждый верный подряд, потолок 300
+
+function home(){
+  app.innerHTML=`<h1>Тренажёр к сессии</h1><p class="sub">Выбери предмет. Каждая база делится на части, чтобы учить по кусочкам.</p>
+  <p><a class="navlink" href="/search/">Поиск по своим .txt файлам →</a></p>
+  <div class="subj">${SUBJECTS.map(s=>bases[s.id]
+   ?`<button data-s="${s.id}"><span>${esc(s.name)}</span><span class="tag">${bases[s.id].length} вопр.</span></button>`
+   :`<label class="row btn"><span>${esc(s.name)}</span><span class="tag">+ загрузить .txt</span><input type="file" accept=".txt,text/plain" data-imp="${s.id}"></label>`).join('')}</div>
+  <p class="sub" style="margin-top:20px;font-size:14px">База — .txt: вопрос, ниже варианты с &lt;variant&gt;, правильный с &lt;variantright&gt;, между вопросами пустая строка. Загруженная база хранится только в этом браузере.</p>
+  <p id="msg" class="err"></p>`;
+}
+function subject(id){
+  const qs=bases[id],P=partsOf(id),w=wrong[id]||[];
+  app.innerHTML=`<button class="back" data-go="home">← Все предметы</button>
+  <h2>${esc(SUBJECTS.find(s=>s.id===id).name)}</h2><p class="sub">${qs.length} вопросов · ${P.length} ${plural(P.length)} по ~${P[0].length}</p>
+  <div class="nsel" role="group" aria-label="На сколько частей разделить"><span class="tag">Разделить на:</span>${Array.from({length:Math.min(10,qs.length)},(_,k)=>k+1).map(n=>`<button data-n="${n}" aria-pressed="${n===nOf(id)}" class="${n===nOf(id)?'pri':''}">${n}</button>`).join('')}</div>
+  <div class="parts">${P.map((p,i)=>{const b=best[pk(id,i)]||0;return`<div class="part"><b>Часть ${i+1}</b>
+   <span class="tag">вопросы ${p[0]+1}–${p[p.length-1]+1} · лучший ${b}% · рекорд ${bestPts[pk(id,i)]||0} б.</span><div class="bar"><i style="width:${b}%"></i></div>
+   <div class="acts"><button class="pri" data-quiz="${i}">Тест</button><button data-learn="${i}">Заучить</button></div></div>`}).join('')}</div>
+  <div class="extra"><button data-quiz="all">Все вопросы вперемешку</button>
+  ${w.length?`<button data-quiz="wrong">Работа над ошибками (${w.length})</button>`:''}
+  ${imports[id]?`<button data-del="${id}">Удалить загруженную базу</button>`:''}</div>`;
+  app.dataset.s=id;sSearch();
+}
+function learn(id,pi){
+  const qs=bases[id],idx=partsOf(id)[pi];
+  app.innerHTML=`<button class="back" data-go="subj">← Назад</button><h2>Часть ${pi+1}: ответы</h2>
+  <div class="learn">${idx.map(i=>`<div><p>${i+1}. ${esc(qs[i].q)}</p><span>✓ ${esc(qs[i].o.filter(o=>o.ok).map(o=>o.t).join(' / '))}</span></div>`).join('')}</div>
+  <div class="extra"><button class="pri" data-quiz="${pi}">Пройти тест по этой части</button></div>`;
+  scrollTo(0,0);
+}
+let Q=null;
+function quiz(id,which){
+  const qs=bases[id];
+  const idx=which==='all'?qs.map((_,i)=>i):which==='wrong'?(wrong[id]||[]).filter(i=>i<qs.length):partsOf(id)[which];
+  Q={id,which,list:shuffle(idx),pos:0,score:0,pts:0,streak:0,maxStreak:0,wrongs:[]};
+  card();
+}
+function card(){
+  const {id,list,pos}=Q,q=bases[id][list[pos]];
+  Q.opts=shuffle(q.o);
+  app.innerHTML=`<div class="qhead"><button class="back" data-go="subj">← Выйти</button><button class="stog" data-side>${sideOpen?'Скрыть поиск':'Поиск ответов'}</button></div>
+  <div class="top"><span>Вопрос ${pos+1} из ${list.length}</span><span id="streak" class="streak${Q.streak>1?' on':''}">Серия ${Q.streak}</span><span id="pts" class="pts">${Q.pts} баллов</span></div>
+  <div class="bar"><i style="width:${pos/list.length*100}%"></i></div>
+  <div class="card"><p class="q">${esc(q.q)}</p><div class="opts">${Q.opts.map((o,i)=>`<button data-a="${i}">${esc(o.t)}</button>`).join('')}</div></div>
+  <p id="gain" class="gain"></p><div id="next"></div>`;
+}
+function answer(i){
+  const {id,list,pos}=Q,qi=list[pos],btns=app.querySelectorAll('[data-a]'),right=Q.opts[i].ok;
+  btns.forEach((b,k)=>{b.disabled=true;if(Q.opts[k].ok)b.classList.add('ok')});
+  const w=new Set(wrong[id]||[]);
+  let gain=0;
+  if(right){Q.score++;Q.streak++;Q.maxStreak=Math.max(Q.maxStreak,Q.streak);gain=Math.min(BASE+STEP*(Q.streak-1),MAX);Q.pts+=gain;w.delete(qi)}
+  else{btns[i].classList.add('bad');w.add(qi);Q.streak=0;Q.wrongs.push({qi,pick:Q.opts[i].t})}
+  wrong[id]=[...w];save('trn-wrong',wrong);
+  document.getElementById('pts').textContent=Q.pts+' баллов';
+  const st=document.getElementById('streak');st.textContent='Серия '+Q.streak;st.classList.toggle('on',Q.streak>1);
+  const next=Math.min(BASE+STEP*Q.streak,MAX);
+  document.getElementById('gain').innerHTML=right?`<b class="plus">+${gain}</b> ${Q.streak>1?`серия ${Q.streak} подряд, следующий верный даст ${next}`:`следующий верный даст ${next}`}`:`<b class="minus">Серия сброшена</b> следующий верный даст ${BASE}`;
+  const last=pos===list.length-1;
+  document.getElementById('next').innerHTML=`<button class="pri" data-next style="width:100%;text-align:center">${last?'Результат':'Дальше →'}</button>`;
+  app.querySelector('[data-next]').focus();
+}
+function result(){
+  const {id,which,list,score,pts,maxStreak,wrongs}=Q,pct=Math.round(score/list.length*100),qs=bases[id];
+  if(typeof which==='number'){const k=pk(id,which);best[k]=Math.max(best[k]||0,pct);save('trn-best',best)}
+  const bk=typeof which==='number'?pk(id,which):id+'-'+which,rec=pts>(bestPts[bk]||0);if(rec){bestPts[bk]=pts;save('trn-bestpts',bestPts)}
+  app.innerHTML=`<h2>Готово</h2><div class="big">${pts}</div><p class="sub">баллов${rec?' · новый рекорд':` · рекорд ${bestPts[bk]}`} · лучшая серия ${maxStreak}</p>
+  <div class="split"><i class="g" style="width:${pct}%"></i><i class="r" style="width:${100-pct}%"></i></div>
+  <div class="legend"><span><b class="okc">${score}</b> выучено (${pct}%)</span><span><b class="err">${list.length-score}</b> с ошибкой</span></div>
+  ${wrongs.length?`<h2 style="margin-top:28px">Ошибки</h2><div class="learn">${wrongs.map(w=>`<div><p>${w.qi+1}. ${esc(qs[w.qi].q)}</p><span class="err">✗ ${esc(w.pick)}</span><br><span>✓ ${esc(qs[w.qi].o.filter(o=>o.ok).map(o=>o.t).join(' / '))}</span></div>`).join('')}</div>`:'<p class="sub">Без единой ошибки.</p>'}
+  <div class="extra"><button class="pri" data-quiz="${which}">Ещё раз</button>${(wrong[id]||[]).length?`<button data-quiz="wrong">Работа над ошибками (${wrong[id].length})</button>`:''}<button data-go="subj">К частям</button></div>`;
+  Q=null;
+}
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset,id=app.dataset.s;
+  if(d.s)subject(d.s);
+  else if(d.go==='home')home();
+  else if(d.go==='subj')subject(id);
+  else if(d.quiz){const w=d.quiz==='all'||d.quiz==='wrong'?d.quiz:+d.quiz;if(w==='wrong'&&!(wrong[id]||[]).length)return subject(id);quiz(id,w)}
+  else if(d.learn)learn(id,+d.learn);
+  else if('side' in d)setSide(!sideOpen);
+  else if(d.n){nParts[id]=+d.n;save('trn-nparts',nParts);subject(id)}
+  else if(d.a&&!t.disabled)answer(+d.a);
+  else if('next' in d){if(++Q.pos<Q.list.length)card();else result()}
+  else if(d.del){delete imports[d.del];save('trn-imports',imports);delete bases[d.del];home()}
+});
+app.addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0],id=e.target.dataset.imp;if(!f)return;
+  f.text().then(txt=>{const qs=parse(txt);
+    if(!qs.length){document.getElementById('msg').textContent='В файле не нашлось вопросов с <variantright>.';return}
+    bases[id]=qs;imports[id]=txt;save('trn-imports',imports);subject(id)});
+});
+document.addEventListener('keydown',e=>{
+  if(!Q||!app.querySelector('[data-a]'))return;
+  const n=+e.key;if(n>=1&&n<=9){const b=app.querySelectorAll('[data-a]')[n-1];if(b&&!b.disabled)answer(n-1)}
+});
+// side search panel: looks up answers in the current subject's base while taking a quiz
+const side=document.getElementById('side'),sq=document.getElementById('sq'),sres=document.getElementById('sres');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+let sideOpen=load('trn-side',false);
+function setSide(v){sideOpen=v;save('trn-side',v);side.hidden=!v;document.body.classList.toggle('sopen',v);
+  const t=app.querySelector('[data-side]');if(t)t.textContent=v?'Скрыть поиск':'Поиск ответов';if(v){sSearch();sq.focus()}}
+function hl(text,words){let h=esc(text);for(const w of words){if(w.length<3)continue;const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('('+e+')(?![^<]*>)','gi'),'<mark>$1</mark>')}return h}
+function sSearch(){
+  const qs=bases[app.dataset.s];if(!qs||side.hidden)return;
+  const words=norm(sq.value).split(/\s+/).filter(Boolean);
+  if(!words.length){document.getElementById('scount').textContent=qs.length+' вопр. в базе';sres.innerHTML='';return}
+  const found=qs.map((x,i)=>({...x,n:i+1})).filter(x=>{const h=norm(x.q+'\n'+x.o.map(o=>o.t).join('\n'));return words.every(w=>h.includes(w))});
+  document.getElementById('scount').textContent='Найдено: '+found.length+(found.length>30?' (первые 30)':'');
+  sres.innerHTML=found.slice(0,30).map(x=>`<div class="scard"><p>${x.n}. ${hl(x.q,words)}</p><ul>${x.o.map(o=>`<li class="${o.ok?'ok':''}">${hl(o.t,words)}</li>`).join('')}</ul></div>`).join('')||'<p class="tag">Ничего не найдено.</p>';
+}
+sq.addEventListener('input',sSearch);
+document.getElementById('sclose').addEventListener('click',()=>setSide(false));
+document.getElementById('scur').addEventListener('click',()=>{const p=app.querySelector('.q');if(!p)return;sq.value=p.textContent.split(/\s+/).slice(0,8).join(' ');sSearch()});
+setSide(sideOpen);
+home();
+}</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</body></html>
