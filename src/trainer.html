@@ -33,6 +33,10 @@ button:hover{border-color:var(--g)}
 .bar{height:6px;background:var(--mist);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1;text-align:center}
 .nsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}.nsel button{min-width:44px;text-align:center;padding:8px 0}
+.part .tag{white-space:normal}
+.pick{min-height:36px;padding:6px 12px;font-size:14px;text-align:center;color:var(--mute)}.pick.on{border-color:var(--g);color:var(--g);font-weight:600}
+.combo{margin-top:12px;border:2px solid var(--g);border-radius:14px;padding:14px 16px;display:grid;gap:10px;background:var(--mist)}
+button:disabled{opacity:.55;cursor:default}
 .extra{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .card{background:var(--mist);border-radius:18px;padding:clamp(18px,4vw,32px);margin:12px 0 16px}
 .q{font-size:19px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}
@@ -130,6 +134,9 @@ const defN=id=>bases[id].length>=120?4:3,nOf=id=>Math.min(nParts[id]||defN(id),b
 // default split keeps the old record keys, so saved results stay attached
 const pk=(id,i)=>nOf(id)===defN(id)?id+'-'+i:id+'-'+nOf(id)+'-'+i;
 const plural=n=>n%10===1&&n%100!==11?'часть':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'части':'частей';
+// combined parts ("c0,1") depend on the split, so their key carries the part count
+const comboKey=(id,w)=>typeof w==='number'?pk(id,w):id+'-'+nOf(id)+'-'+w;
+const sel=new Set();
 const partsOf=id=>{const L=bases[id].length,n=nOf(id),r=[];for(let i=0;i<n;i++){const a=Math.floor(i*L/n),b=Math.floor((i+1)*L/n);r.push(Array.from({length:b-a},(_,k)=>a+k))}return r};
 const best=load('trn-best',{}),wrong=load('trn-wrong',{}),bestPts=load('trn-bestpts',{});
 const BASE=100,STEP=50,MAX=300; // +50 за каждый верный подряд, потолок 300
@@ -150,7 +157,10 @@ function subject(id){
   <div class="nsel" role="group" aria-label="На сколько частей разделить"><span class="tag">Разделить на:</span>${Array.from({length:Math.min(10,qs.length)},(_,k)=>k+1).map(n=>`<button data-n="${n}" aria-pressed="${n===nOf(id)}" class="${n===nOf(id)?'pri':''}">${n}</button>`).join('')}</div>
   <div class="parts">${P.map((p,i)=>{const b=best[pk(id,i)]||0;return`<div class="part"><b>Часть ${i+1}</b>
    <span class="tag">вопросы ${p[0]+1}–${p[p.length-1]+1} · лучший ${b}% · рекорд ${bestPts[pk(id,i)]||0} б.</span><div class="bar"><i style="width:${b}%"></i></div>
-   <div class="acts"><button class="pri" data-quiz="${i}">Тест</button><button data-learn="${i}">Заучить</button></div></div>`}).join('')}</div>
+   <div class="acts"><button class="pri" data-quiz="${i}">Тест</button><button data-learn="${i}">Заучить</button></div>
+   <button class="pick${sel.has(i)?' on':''}" data-pick="${i}" aria-pressed="${sel.has(i)}">${sel.has(i)?'✓ В наборе':'+ В набор'}</button></div>`}).join('')}</div>
+  ${sel.size?(()=>{const c=[...sel].sort((a,b)=>a-b),k=comboKey(id,'c'+c);return`<div class="combo"><span>Набор: части ${c.map(i=>i+1).join(' + ')} · ${c.reduce((n,i)=>n+P[i].length,0)} вопр.${best[k]?` · лучший ${best[k]}% · рекорд ${bestPts[k]||0} б.`:''}</span>
+   <div class="acts"><button class="pri" data-quiz="c${c}" ${c.length<2?'disabled':''}>${c.length<2?'Выбери ещё часть':'Пройти набор'}</button><button data-pick="clear">Сбросить</button></div></div>`})():''}
   <div class="extra"><button data-quiz="all">Все вопросы вперемешку</button>
   ${w.length?`<button data-quiz="wrong">Работа над ошибками (${w.length})</button>`:''}
   ${imports[id]?`<button data-del="${id}">Удалить загруженную базу</button>`:''}</div>`;
@@ -166,7 +176,8 @@ function learn(id,pi){
 let Q=null;
 function quiz(id,which){
   const qs=bases[id];
-  const idx=which==='all'?qs.map((_,i)=>i):which==='wrong'?(wrong[id]||[]).filter(i=>i<qs.length):partsOf(id)[which];
+  const idx=which==='all'?qs.map((_,i)=>i):which==='wrong'?(wrong[id]||[]).filter(i=>i<qs.length)
+   :String(which)[0]==='c'?which.slice(1).split(',').flatMap(i=>partsOf(id)[+i]||[]):partsOf(id)[which];
   Q={id,which,list:shuffle(idx),pos:0,score:0,pts:0,streak:0,maxStreak:0,wrongs:[]};
   card();
 }
@@ -197,8 +208,8 @@ function answer(i){
 }
 function result(){
   const {id,which,list,score,pts,maxStreak,wrongs}=Q,pct=Math.round(score/list.length*100),qs=bases[id];
-  if(typeof which==='number'){const k=pk(id,which);best[k]=Math.max(best[k]||0,pct);save('trn-best',best)}
-  const bk=typeof which==='number'?pk(id,which):id+'-'+which,rec=pts>(bestPts[bk]||0);if(rec){bestPts[bk]=pts;save('trn-bestpts',bestPts)}
+  if(typeof which==='number'||which[0]==='c'){const k=comboKey(id,which);best[k]=Math.max(best[k]||0,pct);save('trn-best',best)}
+  const bk=typeof which==='number'||which[0]==='c'?comboKey(id,which):id+'-'+which,rec=pts>(bestPts[bk]||0);if(rec){bestPts[bk]=pts;save('trn-bestpts',bestPts)}
   app.innerHTML=`<h2>Готово</h2><div class="big">${pts}</div><p class="sub">баллов${rec?' · новый рекорд':` · рекорд ${bestPts[bk]}`} · лучшая серия ${maxStreak}</p>
   <div class="split"><i class="g" style="width:${pct}%"></i><i class="r" style="width:${100-pct}%"></i></div>
   <div class="legend"><span><b class="okc">${score}</b> выучено (${pct}%)</span><span><b class="err">${list.length-score}</b> с ошибкой</span></div>
@@ -208,13 +219,14 @@ function result(){
 }
 app.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset,id=app.dataset.s;
-  if(d.s)subject(d.s);
+  if(d.s){sel.clear();subject(d.s)}
   else if(d.go==='home')home();
   else if(d.go==='subj')subject(id);
-  else if(d.quiz){const w=d.quiz==='all'||d.quiz==='wrong'?d.quiz:+d.quiz;if(w==='wrong'&&!(wrong[id]||[]).length)return subject(id);quiz(id,w)}
+  else if(d.quiz){const w=/^\d+$/.test(d.quiz)?+d.quiz:d.quiz;if(w==='wrong'&&!(wrong[id]||[]).length)return subject(id);quiz(id,w)}
   else if(d.learn)learn(id,+d.learn);
   else if('side' in d)setSide(!sideOpen);
-  else if(d.n){nParts[id]=+d.n;save('trn-nparts',nParts);subject(id)}
+  else if(d.pick){if(d.pick==='clear')sel.clear();else{const i=+d.pick;sel.has(i)?sel.delete(i):sel.add(i)}subject(id)}
+  else if(d.n){sel.clear();nParts[id]=+d.n;save('trn-nparts',nParts);subject(id)}
   else if(d.a&&!t.disabled)answer(+d.a);
   else if('next' in d){if(++Q.pos<Q.list.length)card();else result()}
   else if(d.del){delete imports[d.del];save('trn-imports',imports);delete bases[d.del];home()}

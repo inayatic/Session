@@ -1,6 +1,6 @@
 // Offline cache: the app files are stored on first visit; afterwards pages open from
 // the cache at once and are refreshed in the background when the network is there.
-const CACHE = 'session-c3866c10e4';
+const CACHE = 'session-66058c6b59';
 const SHELL = ['/', '/search/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
